@@ -27,6 +27,12 @@ Like SOABM, the RunModel.bat script uses entry tokens to run different processes
 | VISUM_Runner.py | transit_skim | Initial transit skim without assignment |
 | VISUM_Runner.py | bike_skim | Initial bike skim |
 | VISUM_Runner.py | walk_skim | Initial walk skim |
+| modelRunner.R   | jemnr     | Demand model, including University, CVM, Externals |
+| modelRunner.R   | buildmat  | Write demand matrices to OMX |
+| VISUM_Runner.py | auto_assign | Assign Auto and update skims |
+| VISUM_Runner.py | transit_assign | Assign transit and update skims |
+| modelRunner.R   | convergence | Check for convergence |
+| modelRunner.R   | reporting | Run model reporting script |
 
 
 ## Model Flow
