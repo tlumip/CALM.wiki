@@ -6,7 +6,7 @@ This model requires a dependencies folder that should be unzipped in the top-lev
 
 Model settings are defined mostly in `inputs/Settings.csv` as in the original CALM implementation of JEMNR. Other settings that may need to be adjusted include:
 - The maximum number of model iterations allowed in the feedback loop is set in `RunModel.bat` with a default of 3
-- The names of input and output VISUM version and procedure sequence files are in `VISUM_Runner.py`
+- The names of input and output VISUM version and procedure sequence files are in `VISUM_Runner.py` as relative paths
 
 ## Running the Model
 
