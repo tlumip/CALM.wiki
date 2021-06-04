@@ -8,14 +8,6 @@ Model settings are defined mostly in `inputs/Settings.csv` as in the original CA
 - The maximum number of model iterations allowed in the feedback loop is set in `RunModel.bat` with a default of 3
 - The names of input and output VISUM version and procedure sequence files are in `VISUM_Runner.py`
 
-## Adjustments/Calibration
-
-- Emme VDFs and transit perception factors were transferred to VISUM.
-- In VISUM, walking between zones on transit links is not permitted for PuT trips. However, the separate Walk mode is allowed on transit connectors.
-- In VISUM there is a global setting for connector speed. The default is 31mph for auto connectors and 2mph walking speed. The walking speed was increased to 3mph to match Emme settings, but the variable auto connector speeds could not be implemented.
-- In VISUM, there is an additional 5min time penalty for each transfer in a transit journey. This is to reduce the total unlinked trips assigned by discouraging unneccessary transfers.
-- When running with peak/off-peak transit enabled, peak/off-peak skims and networks will still be saved, but no demand will be assigned. This is to generate peak/off-peak skims for the Park and Ride mode.
-
 ## Running the Model
 
 - To run the model, double-click `RunModel.bat`
@@ -48,6 +40,15 @@ Like SOABM, the RunModel.bat script uses entry tokens to run different processes
 7. After convergence is reached or the final iteration is complete, the R model reporting script is run to produce the HTML model report.
 
 ## Errors
-	- If non-existent modules are called via the `modelRunner.r` script, there is an R error, or a VISUM error caught by the Python runner, the command line will show a "Model Failed" error, along with any error messages passed from other scripts.
-	- These R scripts should only be run using the version of R software in the dependencies package, which is currently 3.4.1. Running in R versions 3.5 or later may cause new format RData files to be written that are not backwards-compatible. This may cause issues when trying to run the model later via batch script with R version 3.4.1. Output RData files can still be read in later versions of R.
+
+- If non-existent modules are called via the `modelRunner.r` script, there is an R error, or a VISUM error caught by the Python runner, the command line will show a "Model Failed" error, along with any error messages passed from other scripts.
+- These R scripts should only be run using the version of R software in the dependencies package, which is currently 3.4.1. Running in R versions 3.5 or later may cause new format RData files to be written that are not backwards-compatible. This may cause issues when trying to run the model later via batch script with R version 3.4.1. Output RData files can still be read in later versions of R.
+
+## Adjustments/Calibration
+
+- Emme VDFs and transit perception factors were transferred to VISUM.
+- In VISUM, walking between zones on transit links is not permitted for PuT trips. However, the separate Walk mode is allowed on transit connectors.
+- In VISUM there is a global setting for connector speed. The default is 31mph for auto connectors and 2mph walking speed. The walking speed was increased to 3mph to match Emme settings, but the variable auto connector speeds could not be implemented.
+- In VISUM, there is an additional 5min time penalty for each transfer in a transit journey. This is to reduce the total unlinked trips assigned by discouraging unneccessary transfers.
+- When running with peak/off-peak transit enabled, peak/off-peak skims and networks will still be saved, but no demand will be assigned. This is to generate peak/off-peak skims for the Park and Ride mode.
 
