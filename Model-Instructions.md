@@ -56,5 +56,5 @@ Like SOABM, the RunModel.bat script uses entry tokens to run different processes
 - In VISUM, walking between zones on transit links is not permitted for PuT trips. However, the separate Walk mode is allowed on transit connectors.
 - In VISUM there is a global setting for connector speed. The default is 31mph for auto connectors and 2mph walking speed. The walking speed was increased to 3mph to match Emme settings, but the variable auto connector speeds could not be implemented.
 - In VISUM, there is an additional 5min time penalty for each transfer in a transit journey. This is to reduce the total unlinked trips assigned by discouraging unneccessary transfers.
-- When running with peak/off-peak transit enabled, peak/off-peak skims and networks will still be saved, but no demand will be assigned. This is to generate peak/off-peak skims for the Park and Ride mode.
+- When running with peak/off-peak transit disabled, peak/off-peak skims and networks will still be saved, but no demand will be assigned. This is to generate peak/off-peak skims for the Park and Ride mode.
 
