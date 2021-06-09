@@ -4,9 +4,10 @@ This model requires a dependencies folder that should be unzipped in the top-lev
 
 ## Settings
 
-Model settings are defined mostly in `inputs/Settings.csv` as in the original CALM implementation of JEMNR. Other settings that may need to be adjusted include:
+Model settings are defined mostly in `inputs/settings.csv` as in the original CALM implementation of JEMNR. Other settings that may need to be adjusted include:
 - The maximum number of model iterations allowed in the feedback loop is set in `RunModel.bat` with a default of 3
 - The names of input and output VISUM version and procedure sequence files are in `VISUM_Runner.py` as relative paths
+- The full path to the referenceRun in [settings.csv](https://github.com/RSGInc/CALM/blob/main/inputs/settings.csv#L19) should be updated to a valid local path in order to allow the Reporting script to run. This may also be set to NA, but Reporting will not run. 
 
 ## Running the Model
 
