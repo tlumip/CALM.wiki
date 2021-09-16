@@ -20,7 +20,7 @@ Auto capacities (`CapPrT`) are calculated before assignment in a procedure seque
 
 `t0forPuT` is a procedure-calculated attribute for transit speed. See [Transit Skim/Assignment Settings](#transit-skimassignment-settings).
 
-`TCURFORPUT` is not used
+`TCURFORPUT` is not used.
 
 ## Turns
 
@@ -63,7 +63,7 @@ Transit skimming and assignment uses VISUM's **Headway** method. Each line's tim
 
 ![](images/VISUM-transit-headway-assignment.png)
 
-We tried multiple combinations of settings and passenger strategies, including the "constant headways" option. "None - Optimal strategies" matched Emme skim results best. This means that passengers do not have information about their estimated wait, but
+We tried multiple combinations of settings and passenger strategies, including the "constant headways" option. "None - Optimal strategies" matched Emme skim results best. This means that passengers do not have information about their expected wait and headways are exponentially distributed rather than being constant, according to the VISUM 2020 Manual. A property of this is "memorylessness", meaning in this case that the expected wait time is not dependent on the last arrival.
 
 The network in Emme relied on transit time factors to calculate transit run times on links. The transit run time is meant to include dwell times, per the JEMnR documentation, by increasing time and decreasing speed for the transit mode:
 
