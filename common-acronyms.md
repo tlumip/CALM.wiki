@@ -1,0 +1,14 @@
+- CALM = Corvallis-Albany-Lebanon Model
+- CSV = Comma Separated Values, a text file format
+- IVT = In-Vehicle Time
+- JEMNR = Joint Estimation Model in R
+- OMX = Open Matrix file format
+- PNR = Park-and-Ride transit
+- SOABM = Southern Oregon Activity-based Model
+- SWIM = Statewide Integrated Model
+- TAZ =  Transportation Analysis Zone
+- TLFD = Trip Length Frequency Distribution
+- TPAU = ODOT Transportation Planning Analysis Unit
+- UEC = Utility Expression Calculator
+- VDF = Volume Delay Function
+- ZMX = Zipped Matrix file format

@@ -1,3 +1,5 @@
+_This is a temporary page while the full wiki is developed. This information will be moved to [Getting Started](Getting-started)._
+
 ## Installation
 
 This model requires a dependencies folder that should be unzipped in the top-level directory. PTV VISUM 2020 software is also required.
@@ -7,7 +9,7 @@ This model requires a dependencies folder that should be unzipped in the top-lev
 Model settings are defined mostly in `inputs/settings.csv` as in the original CALM implementation of JEMNR. Other settings that may need to be adjusted include:
 - The maximum number of model iterations allowed in the feedback loop is set in `RunModel.bat` with a default of 3
 - The names of input and output VISUM version and procedure sequence files are in `VISUM_Runner.py` as relative paths
-- The full path to the referenceRun in [settings.csv](https://github.com/RSGInc/CALM/blob/main/inputs/settings.csv#L19) should be updated to a valid local path in order to allow the Reporting script to run. This may also be set to NA, but Reporting will not run. 
+- The full path to the referenceRun in [settings.csv](https://github.com/RSGInc/CALM/blob/main/inputs/settings.csv#L19) should be updated to a valid local path in order to allow the Reporting script to run. This may also be set to NA, but Reporting will not run.
 
 ## Running the Model
 
@@ -24,14 +26,10 @@ Like SOABM, the RunModel.bat script uses entry tokens to run different processes
 
 | File | Token | Process |
 |----|-------|-----------|
-| VISUM_Runner.py | auto_skim | Initial auto skim without assignment |
-| VISUM_Runner.py | transit_skim | Initial transit skim without assignment |
-| VISUM_Runner.py | bike_skim | Initial bike skim |
-| VISUM_Runner.py | walk_skim | Initial walk skim |
+| VISUM_Runner.py | skims | Initial auto, transit, bike, and walk skims without assignment |
 | modelRunner.R   | jemnr     | Demand model, including University, CVM, Externals |
 | modelRunner.R   | buildmat  | Write demand matrices to OMX |
-| VISUM_Runner.py | auto_assign | Assign Auto and update skims |
-| VISUM_Runner.py | transit_assign | Assign transit and update skims |
+| VISUM_Runner.py | assignment | Assign Auto and Transit and update skims |
 | modelRunner.R   | convergence | Check for convergence |
 | modelRunner.R   | reporting | Run model reporting script |
 
@@ -58,4 +56,3 @@ Like SOABM, the RunModel.bat script uses entry tokens to run different processes
 - In VISUM there is a global setting for connector speed. The default is 31mph for auto connectors and 2mph walking speed. The walking speed was increased to 3mph to match Emme settings, but the variable auto connector speeds could not be implemented.
 - In VISUM, there is an additional 5min time penalty for each transfer in a transit journey. This is to reduce the total unlinked trips assigned by discouraging unneccessary transfers.
 - When running with peak/off-peak transit disabled, peak/off-peak skims and networks will still be saved, but no demand will be assigned. This is to generate peak/off-peak skims for the Park and Ride mode.
-
