@@ -8,7 +8,7 @@ The network had already been projected in the OGIC coordinate system. The VISUM 
 
 ## Transport Systems (Modes)
 
-Bike and Walk modes were added to allow for separate bike and walk skims based on links where.
+Bike and Walk modes were added to allow for separate bike and walk skims based on links where these modes are allowed.
 
 ## Link Types
 
