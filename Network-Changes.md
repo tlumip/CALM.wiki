@@ -18,7 +18,7 @@ Modified VDFs (each link type uses one VDF) to match Emme.
 
 Auto capacities (`CapPrT`) are calculated before assignment in a procedure sequence, which converts the Emme per-lane capacity to directional capacity for VISUM.
 
-`t0forPuT` is a procedure-calculated attribute for transit speed. See [Transit Skim/Assignment Settings](#Transit-Skim-Assignment-Settings).
+`t0forPuT` is a procedure-calculated attribute for transit speed. See [Transit Skim/Assignment Settings](#transit-skimassignment-settings).
 
 `TCURFORPUT` is not used
 
