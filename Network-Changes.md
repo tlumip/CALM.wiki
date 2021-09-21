@@ -1,5 +1,3 @@
-# Network Changes
-
 ODOT delivered a VISUM version file containing links, nodes, zone centroids, connectors, and transit routes from Emme. No geographic edits were made to links/nodes. The following attributes and settings were modified:
 
 ## Geographic Projection
@@ -12,7 +10,7 @@ Bike and Walk modes were added to allow for separate bike and walk skims based o
 
 ## Link Types
 
-Modified VDFs (each link type uses one VDF) to match Emme.
+Modified [Volume Delay Functions](Auto-Network#volume-delay-functions) (each link type uses one VDF) to match Emme.
 
 ## Link Attributes
 
@@ -21,6 +19,17 @@ Auto capacities (`CapPrT`) are calculated before assignment in a procedure seque
 `t0forPuT` is a procedure-calculated attribute for transit speed. See [Transit Skim/Assignment Settings](#transit-skimassignment-settings).
 
 `TCURFORPUT` is not used.
+
+## Additional Links
+
+In VISUM, all links have a complementary link in the opposite direction, regardless of whether that link is needed in the network. Transport systems should be removed from these links if necessary. There are 410 of these links added in the VISUM network:
+
+- 307 walk to transit links, which allow walking connections in downtown transit hubs
+- 38 freeway links, which are wrong-way I-5 links
+- 1 minor arterial link, which is the wrong-way in a slip lane
+- 64 ramp links, which are wrong-way I-5 ramps
+
+The auto mode has been removed where travel in the added direction is not allowed. These links should not impact auto assignment. However, walk links added in the opposite direction some may allow some faster walk paths.
 
 ## Turns
 

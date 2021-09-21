@@ -1,8 +1,8 @@
-CALM settings are found in several different files, but core settings are defined in the main model batch file and Settings CSV file.
+CALM settings are found in a few different files, but core settings are defined in the main model batch file and Settings CSV file.
 
 ## RunModel.bat
 
-RunModel.bat is the main batch file that runs all model processes and contains the model's feedback loop. This sections steps through some parts of the batch file.
+RunModel.bat contains the `MAX_ITER` setting, which sets the maximum number of iterations to run. If the model assignment results do not converge before the maximum number of iterations, the feedback loop will stop.
 
 ```batch
 :: setup iteration sample rate
@@ -22,16 +22,6 @@ The batch file also specifies the location of required packages in the `JAVA_PAT
 ```batch
 SET JAVA_PATH=%~dp0..\..\dependencies\jdk1.8.0_111\bin\java.exe
 ```
-
-{TODO: move to batch file page}
-
-```batch
-rem # All skims
-%PYTHON% VISUM_Runner.py skims
-IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
-```
-
-This part runs all initial model skims to generate zone-to-zone skim matrices to input into the JEMnR demand model. `%PYTHON%` calls the dependency package's Python 3.7 to run `VISUM_Runner.py` with the token `skims`. VISUM_Runner tokens are listed {TODO: another page}.  
 
 ## inputs/Settings.csv
 

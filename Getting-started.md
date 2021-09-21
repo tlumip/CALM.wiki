@@ -79,14 +79,6 @@ template/
 
 ```
 
-## Running the Model
-
-Make sure to edit any inputs in the inputs folder if needed. Navigate to the desired folder in File Explorer (a.k.a. Windows Explorer), clear the location bar, then type `cmd` and hit enter to launch the command prompt in this location. This eliminates typing long paths. In the command prompt type  `RunModel.bat` and hit enter:  
-
-```
-# In the scenario directory, type:
-RunModel.bat
-```
 
 ## Creating and Running a new Scenario
 
