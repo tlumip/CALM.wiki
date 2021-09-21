@@ -6,7 +6,7 @@ The network had already been projected in the OGIC coordinate system. The VISUM 
 
 ## Transport Systems (Modes)
 
-Bike and Walk modes were added to allow for separate bike and walk skims based on links where these modes are allowed.
+The `TSysSet` field in VISUM specifies which, if any, transportation modes are allowed to use a particular link. Most links allow a (auto), b (bus), Walk, and Bike modes. Some links provide connectivity to transit nodes, which is represented by the w (walk to transit) mode. The a, b, and w modes are preserved from Emme while the Walk and Bike modes allow for non-motorized skimming in VISUM. Walk is allowed regardless of one-way vehicle operation on non-freeway links. Similarly, Bike is allowed on most auto links in the allowed direction, but not on freeway links.
 
 ## Link Types
 

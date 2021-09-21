@@ -1,16 +1,8 @@
-The CALM auto network was transferred from Emme to VISUM and contains 5,396 links representing Interstates, highways, and arterial roads in the region.
+The CALM auto network was [transferred from Emme](Network-Changes) to VISUM and contains 5,396 links representing Interstates, highways, and arterial roads in the region.
 
-## Changes from Emme
+## VISUM Auto Network Attributes
 
-Changes to the VISUM network to match the Emme implementation are documented on the [Network Changes](Network-Changes) page.
-
-### Allowed Modes
-
-The `TSysSet` field in VISUM specifies which, if any, transportation modes are allowed to use a particular link. Most links allow a (auto), b (bus), Walk, and Bike modes. Some links provide connectivity to transit nodes, which is represented by the w (walk to transit) mode. The a, b, and w modes are preserved from Emme while the Walk and Bike modes allow for non-motorized skimming in VISUM. Walk is allowed regardless of one-way vehicle operation on non-freeway links. Similarly, Bike is allowed on most auto links in the allowed direction, but not on freeway links.
-
-## VISUM Network Attributes
-
- - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes
+ - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes and determines the [VDF](#volume-delay-functions)
  - **TSysSet** - set of allowed transportation systems/modes
  - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The capacity is calculated automatically from Emme's per-lane capacity.
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
