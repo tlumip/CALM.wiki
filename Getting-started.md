@@ -5,7 +5,7 @@ The model is a collection of travel modeling components.  The core components of
   - Commercial vehicle model (CVM) – ODOT’s trip-based commercial vehicle model implemented in R.
   - External model – ODOT’s external travel model based on select link analysis flows from SWIM at each model external station location, implemented in R.
 
-The model system is run from a DOS batch program, RunModel.bat
+The model system is run from a DOS batch program, [RunModel.bat](RunModel-batch-file).
 
 ### Hardware Requirements
 
@@ -98,4 +98,4 @@ To create and run a new model scenario (run), do the following:
 5. Model setup – If desired, set the number of feedback iterations in the RunModel.bat file.
 6. (_TODO: Check for CALM applicability_) If the scenario is for a different year, the user needs to update the year value in [config\swim_ext\SWIM_External_Properties.csv](https://github.com/RSGInc/SOABM/blob/master/template/config/swim_ext/SWIM_External_Properties.csv) to the correct scenario year.
 7. Open a DOS command prompt in the scenario folder: clear the location bar, then type `cmd` and hit enter to launch the command prompt or via Shift + Right click then Open Command Window Here (or "Open PowerShell Window Here")
-8. Type `RunModel.bat` in the DOS window and hit enter to run the model (if in PowerShell type .\RunModel.bat). Prior to running the RunModel.bat file the user can consider if any changes to the bat file are needed such as the number of iterations. More information on making changes to the bat file can be found on the [Run Model](RunModel) page.
+8. Type `RunModel.bat` in the DOS window and hit enter to run the model (if in PowerShell type .\RunModel.bat). Prior to running the RunModel.bat file the user can consider if any changes to the bat file are needed such as the number of iterations. More information on making changes to the bat file can be found on the [RunModel batch file](RunModel-batch-file) page.

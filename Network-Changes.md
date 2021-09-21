@@ -45,24 +45,9 @@ Connector free-flow times (`t0`) were updated using connector speeds from the Em
 
 ## Time Profiles (Transit)
 
-`EMME_TTF_FACTOR` is an attribute in each line's time profile, which is used in setting transit run times.
+`EMME_HEADWAY` is an additional attribute in each line's time profile, which defines the headway.
 
-It is originally specified as a factor to be multiplied by the auto free-flow time:
-
-_from the JEMnR Model User's Guide:_
-
-| Attribute | Description | Value | Notes |
-|-----------|-------------------------------------------------|-----------------------------------------------------------------------|-----------------------------|
-| ttf       | Transit time function number on links and turns | 0 – Use default speed<br/> 1 – 1.11\*Auto time<br/> 2 – 1.33\*Auto time | Specify the transit travel time function to reflect the level of roadway congestion on transit travel times. Usually it is set to<br/> 1 – for Interstate and State Highways<br/> 2 – for all other facility types<br/> Set to zero if default speed is to be used. |
-
-As imported from Emme and implemented, however, the inverse is used:
-
-```
-  1 - [Auto t0] / 0.90
-  2 - [Auto t0] / 0.75
-```
-
-The effect is the same as originally specified.
+`EMME_TTF_FACTOR` is another attribute, used in [setting transit run times](Transit-Network#transit-time-functions).
 
 ## Transit Skim/Assignment Settings
 
@@ -80,20 +65,10 @@ The network in Emme relied on transit time factors to calculate transit run time
 
 _JEMnR User's Guide (p. 55)_
 
-`t0forPuT` is calculated in minutes as `((miles / mph) * 60) / TTF`:
+The Transit Time Factors are described in the _JEMnR Model User's Guide:_
 
-```
-  IF(
-    [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR] > 0,                           # if Emme TTF is set (there may be multiple Line Route Items per link)
-    (([LENGTH] / [V0PRT]) * 60) / [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR], # then, calculate free-flow speed divided by the max of Emme TTF
-    ([LENGTH] / [V0PRT]) * 60                                           # else, calculate free-flow speed without factor
-    )
-```
+| Attribute | Description | Value | Notes |
+|-----------|-------------------------------------------------|-----------------------------------------------------------------------|-----------------------------|
+| ttf       | Transit time function number on links and turns | 0 – Use default speed<br/> 1 – 1.11\*Auto time<br/> 2 – 1.33\*Auto time | Specify the transit travel time function to reflect the level of roadway congestion on transit travel times. Usually it is set to<br/> 1 – for Interstate and State Highways<br/> 2 – for all other facility types<br/> Set to zero if default speed is to be used. |
 
-Then the **Set Run and Dwell Times** procedure is run with these settings:
-
-![](images/VISUM-transit-run-times.png)
-
-Link run times are set by converting `t0forPuT` (in minutes) to seconds.
-
-Stop dwell times are set by using the `EMME_DWELL` (likely actually in minutes) in seconds.
+The transit run times with TTF applied and the dwell times are used to update time profiles in the **Set Run and Dwell Times** procedure.
