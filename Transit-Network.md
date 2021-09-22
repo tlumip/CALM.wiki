@@ -5,7 +5,7 @@ The CALM transit network was [transferred from Emme](Network-Changes) to VISUM a
  - **TSysSet** - set of allowed transportation systems/modes
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
  - **EMME_HEADWAY** - headway, in minutes, from Emme network used in [Time Profiles](#time-profiles)
- - **EMME_DWELL** - dwell time, in minutes, from Emme network for each [Line Route Item](#time-profiles)
+ - **EMME_DWELL** - dwell time, in minutes, from Emme network for each [Line Route Item](#line-routes)
  - **EMME_TTF_FACTOR** - factor from Emme network used in [Transit Time Functions](#transit-time-functions)
 
 ## Stop Points and Stop Areas
@@ -14,7 +14,7 @@ Stops, stop points, and stop areas define locations where boarding and alighting
 
 ## Line Routes
 
-Line Routes define each transit route as an ordered list of stops and route points. Each line has at least one line route, but may have more than one. Line Routes have their own attributes, such as the name of the route, and a time profile. Additionally, Line Routes have items (stops) along the route. The Line Route Items hold information about dwell time, boardings, alightings, and continuing passengers.
+Line Routes define each transit route as an ordered list of stops and route points. Each line has at least one line route, but may have more than one. Line Routes have their own attributes, such as the name of the route, and a time profile. Additionally, Line Routes have items that are segments between stops. The Line Route Items hold information about dwell time, boardings, alightings, and continuing passengers.
 
 ## Time Profiles
 
@@ -49,3 +49,5 @@ Then the **Set Run and Dwell Times** procedure is run with these settings:
 Link run times are set by converting `t0forPuT` (in minutes) to seconds.
 
 Stop dwell times are set by using the `EMME_DWELL` (likely actually in minutes) in seconds.
+
+Although dwell times are likely represented in minutes, using `60 * EMME_DWELL` as the dwell time resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell times, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.
