@@ -9,10 +9,10 @@
 
 ## Model Description
 
-- System Design
-- Model Inputs
+- [System Design](System-Design)
+- [Model Inputs](Model-Inputs)
 - Properties
-- Model Outputs
+- [Model Outputs](Model-Outputs)
 - JEMnR
 - CVM
 - University Model

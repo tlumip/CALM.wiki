@@ -6,6 +6,22 @@ As shown in this diagram, the [batch file](RunModel-batch-file) coordinates mode
 
 ![](images/CALM-flowchart.png)
 
+## Software Dependencies
+
+This model uses the same software dependencies as SOABM, which are:
+
+- Java JDK 1.8.0_111
+- ~~Pandoc~~ _(SOABM visualizer requirement, but not used in CALM)_
+- Python 2.7.3
+- Python 3.7.4
+- R 3.4.1
+
+Instructions for obtaining the dependencies are in the [Getting Started guide](Getting-started#setup).
+
+### Additional Software
+
+**7-zip** is required to be installed in order to generate ZMX matrix files for the University model. The path to the 7-zip executable is specified in the [ZMX R API](https://github.com/RSGInc/CALM/blob/393182514e7ffd56b87190a8e63b191ff8e021be/template/rcode/OMX/ZMX.R#L49).
+
 ## VISUM Version Files
 
 All VISUM operations start with the input version file, which contains all network objects but has no matrices or procedures loaded. When needed by the VISUM Runner script, procedure sequences for skimming and assignment are loaded from XML files and matrices are loaded from OMX files.
@@ -19,12 +35,16 @@ Loaded networks by time period are saved to:
 
 ## JEMnR
 
-The JEMnR model includes several components that can be enabled/disabled via settings, including the Commercial Vehicle Model and University Model. Inputs are typically in CSV format, intermediate and final data is written to RData files. JEMnR saves output matrices to RData files, which are then converted to OMX matrices in the `WriteToOMX.R` script.
+The [JEMnR model](JEMnR) includes several components that can be enabled/disabled via settings, including the Commercial Vehicle Model, External Model, and University Model. Inputs are typically in CSV format, intermediate and final data is written to RData files. JEMnR saves output matrices to RData files, which are then converted to OMX matrices in the `WriteToOMX.R` script.
 
 ## Commercial Vehicle Model
 
-A Commercial Vehicle Model is responsible for modeling non-household commercial vehicles, including four-tire commercial vehicles (FTCVs),  Single-unit Trucks (SUT) and Multi-unit Trucks (MUT). These vehicles have different travel patterns than household vehicles.
+The [Commercial Vehicle Model](CVM) is responsible for modeling non-household commercial vehicles, including four-tire commercial vehicles (FTCVs),  Single-unit Trucks (SUT) and Multi-unit Trucks (MUT). These vehicles have different travel patterns than household vehicles. The CVM is run within JEMnR as an R script
 
 ## University Model
 
-The University Model is a Java component run from within the JEMnR R scripts.
+The [University Model](University-Model) is a Java component run from within the JEMnR R scripts. It is a tour-based model that estimates the travel behavior of OSU students, faculty, and staff.
+
+## External Model
+
+The External Model applies link flows from the [Statewide Integrated Model (SWIM)](https://github.com/tlumip/tlumip/wiki) to the model's external stations.

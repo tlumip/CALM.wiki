@@ -50,4 +50,4 @@ Link run times are set by converting `t0forPuT` (in minutes) to seconds.
 
 Stop dwell times are set by using the `EMME_DWELL` (likely actually in minutes) in seconds.
 
-Although dwell times are likely represented in minutes, using `60 * EMME_DWELL` as the dwell time resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell times, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.
+Although dwell times are likely represented in minutes, using `60 * EMME_DWELL` (converting to seconds) as the dwell time resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell times, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.

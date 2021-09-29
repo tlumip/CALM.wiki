@@ -35,7 +35,16 @@ git clone https://github.com/RSGInc/CALM.git
 
 The CALM repository is currently private and requires user authentication to be cloned. When using the command line, [GitHub requires users to authenticate](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line) using a Personal Access Token over HTTPS or public/private keys via SSH. Username and Password authentication is no longer allowed.
 
-## Setup
+## Software Dependencies
+
+In addition to VISUM, this model requires specific versions of common software kept in a "dependency package." This ensures that the correct version of software is always available to the model directory regardless of software installed elsewhere on the computer. CALM uses the same dependency package developed for Southern Oregon Activity-based Model (SOABM), which includes the following software packages:
+
+- Java JDK 1.8.0_111
+- ~~Pandoc~~ _(SOABM visualizer requirement, but not used in CALM)_
+- Python 2.7.3
+- Python 3.7.4
+- R 3.4.1
+
 Neither git clone nor the GitHub ZIP file include the contents of the `dependencies` folder. The dependencies are the same as those in SOABM and can be copied if available locally or obtained from the [SOABM](https://github.com/RSGInc/SOABM) GitHub repository. A direct download of [`dependencies.zip`](https://github.com/RSGInc/SOABM/blob/master/dependencies.zip) is available as well.
 
 On initial checkout/download, the user will need to:
@@ -43,6 +52,9 @@ On initial checkout/download, the user will need to:
   - Expand `dependencies.zip` into a directory at the same level as the `template` folder since it will be used by multiple scenarios.
   - Create and rename a copy of the `template` folder to create a new scenario.
 
+### Additional Software
+
+**7-zip** is required to be installed in order to generate ZMX matrix files for the University model.
 
 ## File Structure
 The [template directory](https://github.com/RSGInc/CALM/tree/main/template) should have a file structure as shown below (all paths relative to the installation location):
@@ -86,7 +98,7 @@ To create and run a new model scenario (run), do the following:
 1. Ensure the required dependencies folder is in place. See [Setup](#setup) for details.
 2. Create a scenario folder by duplicating `template` and renaming the new folder. Every scenario is contained within its own folder, with a unique name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.
 3. Edit the necessary input files for the scenario:
-   1. Network – If there are network revisions for the scenario, edit the `visum/CALM.ver` file in VISUM. (_Currently CALM_turns.ver_)
+   1. Network – If there are network revisions for the scenario, edit the `visum/CALM.ver` file in VISUM.
    2. TAZ land use data – If there are population, employment, or other zone related revisions, edit `inputs/taz.csv`
    3. If any edits are made in the version file, the user should ensure that the revised version file passes all relevant Network checks under the Calculate -> Network check function in Visum.  All checks may not be necessary. Typically the user should be able to ensure the follow checks complete without issue:
       - Isolated nodes
