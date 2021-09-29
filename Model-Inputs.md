@@ -18,7 +18,7 @@ Traffic Analysis Zone (TAZ) data is stored in 3 CSV files:
 |:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
 |taz.csv                 |JEMnR TAZs                | inputs/         | CSV       | [Link](#taz-data-dictionary) |
 |taz_census.csv          |JEMnR TAZs                | inputs/         | CSV       | [Link](#taz-data-dictionary) |
-|tazData.csv             |University model TAZs     | unimodel/       | CSV       | [Link](#unviersity-taz-data-dictionary) |
+|tazData.csv             |University model TAZs     | unimodel/       | CSV       | [Link](#university-taz-data-dictionary) |
 
 To update TAZ data for a scenario run, all 3 files must be updated and any existing copies of `SynPop_StdLst.RData` and `SynPop_StdFacLst.RData` in the `inputs` folder need to be deleted before running. Not doing this can result in TAZ data being overwritten by older data.
 
@@ -52,7 +52,7 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 |ss11hRVMPOwithzeros.csv |2011 ACS PUMS Household File | unimodel/       | CSV       | Link            |
 |persons.csv             |Synthetic population person file | unimodel/       | CSV       | Link            |
 |households.csv          |Synthetic population household file | unimodel/       | CSV       | Link            |
-|tazData.csv             |University model TAZs | unimodel/       | CSV       | [Link](#unviersity-taz-data-dictionary)    |
+|tazData.csv             |University model TAZs | unimodel/       | CSV       | [Link](#university-taz-data-dictionary)    |
 |Parking_Capacity.csv    |Parking Capacity data file | unimodel/       | CSV       | [Link](#university-parking-capacity-data-dictionary) |
 
 ## Commercial Vehicle Model Inputs
