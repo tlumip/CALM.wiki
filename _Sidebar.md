@@ -11,7 +11,7 @@
 
 - [System Design](System-Design)
 - [Model Inputs](Model-Inputs)
-- Properties
+- [Properties](Properties)
 - [Model Outputs](Model-Outputs)
 - JEMnR
 - CVM
