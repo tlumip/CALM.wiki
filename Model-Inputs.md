@@ -44,20 +44,48 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 
 ## JEMnR Inputs
 
+| File Name              | Description              | Folder Location | File Type | Data Dictionary |
+|:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
+|settings.csv            | Model Settings           | inputs/         | CSV       | Link            |
+|ModeCalib.csv           | Mode Choice constants    | inputs/         | CSV       | Link            |
+|pandrBusPeriodFactors.csv| Park-n-Ride Bus Period Factors| inputs/   | CSV       | Link            |
+|pandrVehiclePeriodFactors.csv| Park-n-Ride Vehicle Period Factors| inputs/   | CSV       | Link    |
+
+
 ## University Model Inputs
 
 | File Name              | Description              | Folder Location | File Type | Data Dictionary |
 |:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
 |ss11pRVMPOwithzeros.csv |2011 ACS PUMS Person File | unimodel/       | CSV       | Link            |
 |ss11hRVMPOwithzeros.csv |2011 ACS PUMS Household File | unimodel/       | CSV       | Link            |
-|persons.csv             |Synthetic population person file | unimodel/       | CSV       | Link            |
-|households.csv          |Synthetic population household file | unimodel/       | CSV       | Link            |
+|persons.csv             |Synthetic population person file | unimodel/       | CSV       | [Link](#university-person-file)            |
+|households.csv          |Synthetic population household file | unimodel/       | CSV       | [Link](#university-household-file)             |
 |tazData.csv             |University model TAZs | unimodel/       | CSV       | [Link](#university-taz-data-dictionary)    |
 |Parking_Capacity.csv    |Parking Capacity data file | unimodel/       | CSV       | [Link](#university-parking-capacity-data-dictionary) |
 
 ## Commercial Vehicle Model Inputs
 
+| File Name              | Description              | Folder Location | File Type | Data Dictionary |
+|:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
+| nonWorkAttr.csv        |Non-work Trip Attraction Rates | inputs/cvm/      | CSV       | [Link](#commercial-vehicle-trip-production-and-attraction-rates)   |
+| nonWorkFriction.csv    |Non-work Friction Factors | inputs/cvm/       | CSV       | [Link](#commercial-vehicle-friction-factors)            |
+| nonWorkProd_IntraTrips.csv |Non-work Trip Production Rates | inputs/cvm/      | CSV       | [Link](#commercial-vehicle-trip-production-and-attraction-rates)            |
+| TOD_Car.csv |Car Time-of-Day distribution | inputs/cvm/       | CSV       | [Link](#commercial-vehicle-tod-distribution)            |
+| TOD_MUTruck.csv |MUT Time-of-Day distribution | inputs/cvm/       | CSV       | [Link](#commercial-vehicle-tod-distribution)          |
+| TOD_SUTruck.csv |SUT Time-of-Day distribution | inputs/cvm/       | CSV       | [Link](#commercial-vehicle-tod-distribution)          |
+| workAttr.csv        |Work Trip Attraction Rates | inputs/cvm/      | CSV       | [Link](#commercial-vehicle-trip-production-and-attraction-rates)          |
+| workFriction.csv    |Work Friction Factors | inputs/cvm/       | CSV       | [Link](#commercial-vehicle-friction-factors)             |
+| workProd_IntraTrips.csv |Work Trip Production Rates  | inputs/cvm/       | CSV       | [Link](#commercial-vehicle-trip-production-and-attraction-rates)    |
+
 ## External Model Inputs
+
+| File Name              | Description              | Folder Location | File Type | Data Dictionary |
+|:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
+| TOD_Periods.csv        | Time of Day period definitions | inputs/   | CSV       | Link     |
+| selectLinks.csv        | External Station traffic counts | inputs/externalModel/   | CSV       | [Link](#external-model-traffic-counts)     |
+| SWIM_JEMnR_TAZ_CW.csv  | SWIM zone to TAZ crosswalk | inputs/externalModel/ | CSV | [Link](#external-model-zone-crosswalk) |
+| InternalZones.txt | SWIM zones in JEMnR subarea | inputs/externalModel/ | Text | One zone per line (no header) |
+
 
 ## Miscellaneous Inputs
 
@@ -126,6 +154,16 @@ For 4-year Universities: `2.5 * total enrollment`
 
 For 2-year Community College: `1.5 * total enrollment`
 
+### University Person File
+
+| Attribute | Definition | Source |
+|-----------|------------|--------|
+
+### University Household File
+
+| Attribute | Definition | Source |
+|-----------|------------|--------|
+
 ### University TAZ Data Dictionary
 
 | Attribute | Definition | Source |
@@ -177,6 +215,88 @@ University parking lots are coded in the Parking_Capacity.csv file. Each row def
 | spaces | Number of Spaces |
 | terminalTime | Terminal Time (in minutes) |
 
+### Commercial Vehicle Trip Production and Attraction Rates
+
+All of the work and non-work trip production and attraction rate files use the following format:
+
+|(blank)|Car|SU Truck|MU Truck|
+|---------------|-----|-----|-----|
+|Agr_Forest     ||||
+|Mining         ||||
+|Construction   ||||
+|Manufacturing  ||||
+|Transp_Comm_PU ||||
+|Wholesale      ||||
+|Retail         ||||
+|Financial      ||||
+|Service        ||||
+|Government     ||||
+
+### Commercial Vehicle Friction Factors
+
+The CVM friction factor is caclulated as:
+
+![](images/CVM-friction-eq.png)
+
+where _b_, _r_, _s_, _q_ are friction factors from the input file, _t_ is skimmed travel time between zone _i_ and _j_.
+
+The work and non-work friction factor input files use this format:
+
+|(blank)|Car|SU Truck|MU Truck|
+|-------|---|--------|--------|
+| b ||||
+| r ||||
+| s ||||
+| q ||||
+
+### Commercial Vehicle TOD Distribution
+
+The Time-of-Day distribution files use the following format:
+
+| Time | From Work to Visit | From Visit to Work | Visit to Visit |
+|------|--------------------|--------------------|----------------|
+| 0 ||||
+|30 ||||
+|100 ||||
+|130 ||||
+| _in 30-minute increments_ ||||
+|2300||||
+|2330||||
+
+
+### External Model Time of Day Periods
+
+| Attribute | Definition |
+|-----------|------------|
+| Period    | Text period name |
+| StartTime | Period start in HHMM format [00-23][00-59] |
+| EndTime   | Period end in HHMM format |
+| Description | Text description |
+
+
+### External Model Traffic Counts
+
+| Attribute | Definition |
+|-----------|------------|
+|FROMNODE   | A node ID  |
+|TONODE     | B node ID  |
+|DIRECTION  | "IN" or "OUT" |
+|STATIONNUMBER | Count Station |
+|AutoAWDT| Auto Count |
+|TruckAWDT| Truck Count |
+|AWDT_YEAR| Count Year |
+|GrowthRate| Growth Rate |
+|pm1^DirPdFactor| PM Peak factor |
+
+### External Model Zone Crosswalk
+
+| Attribute | Definition |
+|-----------|------------|
+| SWIMZONE  | SWIM Zone ID |
+| LOCALZONE | JEMnR TAZ ID |
+| LOCALPCT  | |
+| SWIMPCT   | |
+
 ### Sqft Data Dictionary
 
 sqft.csv contains a list of regionally-significant shopping centers.
@@ -215,3 +335,9 @@ Hotel room data is stored in lodging.csv. Each record is a different hotel.
 | NAME      | Hotel Name |
 | ROOMS     | Number of Guest Rooms |
 | TAZ       | TAZ ID |
+
+## PUMS Inputs
+
+### PUMS Variable Data Dictionary
+
+PUMS variables and codes can be found at the Census Bureau [PUMS website](https://www.census.gov/programs-surveys/acs/microdata/documentation.html).
