@@ -234,11 +234,11 @@ All of the work and non-work trip production and attraction rate files use the f
 
 ### Commercial Vehicle Friction Factors
 
-The CVM friction factor is caclulated as:
+The CVM friction factor is calculated as:
 
 ![](images/CVM-friction-eq.png)
 
-where _b_, _r_, _s_, _q_ are friction factors from the input file, _t_ is skimmed travel time between zone _i_ and _j_.
+where _b_, _r_, _s_, _q_ are friction factors from the input file and _t_ is skimmed travel time between zone _i_ and _j_.
 
 The work and non-work friction factor input files use this format:
 
@@ -259,7 +259,7 @@ The Time-of-Day distribution files use the following format:
 |30 ||||
 |100 ||||
 |130 ||||
-| _in 30-minute increments_ ||||
+| _in half-hour increments_ ||||
 |2300||||
 |2330||||
 
@@ -294,8 +294,8 @@ The Time-of-Day distribution files use the following format:
 |-----------|------------|
 | SWIMZONE  | SWIM Zone ID |
 | LOCALZONE | JEMnR TAZ ID |
-| LOCALPCT  | |
-| SWIMPCT   | |
+| LOCALPCT  | % of local zone in SWIM zone |
+| SWIMPCT   | % of SWIM zone overlapping local zone |
 
 ### Sqft Data Dictionary
 

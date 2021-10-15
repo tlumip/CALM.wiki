@@ -14,7 +14,6 @@
 - [Properties](Properties)
 - [Model Outputs](Model-Outputs)
 - JEMnR
-- CVM
+- [Commercial Vehicle Model](Commercial-Vehicle-Model)
 - University Model
-- Data Dictionary
 - Troubleshooting and Debugging
