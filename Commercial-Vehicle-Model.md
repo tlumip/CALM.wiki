@@ -10,5 +10,6 @@ In order to run the model, input files should be checked and the following entri
 
   - _runCommercialVehicleModel_ should be set to TRUE.
   - _maxIter_Commercial_ should be set to the desired number of iterations. The default in the JEMnR documentation is 5 iterations and CALM currently runs 20 iterations.
+  - _CVMFactor_ is a single factor used to multiply CVM trips.
 
 The model runs as part of the normal JEMnR model flow.
