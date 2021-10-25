@@ -30,7 +30,7 @@ JEMnR settings are stored in a CSV file in `inputs/settings.csv`.
 |NO|Number|
 |setting|Setting Name|
 |value|Setting Value|
-|Units|String, Integer, Boolean, or Numeric type <br/>Others include "mph" and "minutes" |
+|Units|String, Integer, Boolean, or Numeric (float) type <br/>Others include "mph" and "minutes" |
 |RCodeUse|Files using the setting. Multiple files are enclosed in quotes and separated with a comma.|
 |group|Group or process the setting is part of|
 |Notes|Notes and additional description|
@@ -111,7 +111,26 @@ The current CALM settings file is as follows:
 |74|shopEmpFactor|3|Estimated employees per 1000 sqft|tripDist.R|Factor|Boosts Retail employment in trip distribution for non work related purposes|
 |75|CVMFactor|1.0654|A factor for total CVM trips|CVM.r|Factor|NA|
 
+## Added Settings
+The input VISUM Version file is specified in the Settings.csv file as a relative path (string) to the .ver file from the `/template` or `/scenario-name` folder.
+
+```
+98,visumInputFile,"visum/CALM.ver",string,VISUM_Runner.py,Visum,relative path to input version file
+```
+The 7-Zip program is an additional dependency for converting OMX files to ZMX files that can be read by the University model. The path to the 7-Zip executable is specified in the Settings.csv file as a full path (string).
+
+```
+99,path7zipexe,"C:/Program Files/7-Zip/7z.exe",string,ZMX.r,university.r,path to 7-zip executable
+```
+
+Also, calculation of centroid connector times in VISUM can be enabled or disabled in Settings.CSV. This setting is read in Python, but follows R conventions for consistency. A value of "TRUE" will evaluate to Python True and other values including "FALSE" will evaluate to Python False.
+
+```
+100,setConnectorTimes,TRUE,Boolean,VISUM_Runner.py,Visum,Enable/disable connector times procedure
+```
 ## University Model settings file
+
+The University model uses a properties file to store file paths and defaults.
 
 ## VDFs
 

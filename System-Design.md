@@ -6,6 +6,19 @@ As shown in this diagram, the [batch file](RunModel-batch-file) coordinates mode
 
 ![](images/CALM-flowchart.png)
 
+1. The batch file first gets initial skims using the VISUM Runner. Skims are saved as OMX files in `outputs/matrices`.
+2. The batch file begins the feedback loop and launches JEMnR (modelModules.R).
+3. JEMnR reads in input files, settings, and the OMX skims.
+4. If enabled, the University model is called.
+5. If enabled, the Commercial Vehicle Model is called.
+6. If the University model is not enabled, the Pre-Generation step is run.
+7. The household trip generation, distribution, and mode choice steps are run.
+8. The external model is run, with inputs from SWIM if enabled.
+9. Demand matrices (RData files) are written to OMX. (writeToOMX.R)
+10. VISUM reads in the demand matrices and performs assignment by time period (daily and PM peak).
+11. If the model is not converged and the maximum number of iterations have not yet run, the loop begins again (#3) using the congested travel time skims.
+12. After the final iteration, the JEMnR Reporting script is run.
+
 ## Software Dependencies
 
 This model uses the same software dependencies as SOABM, which are:

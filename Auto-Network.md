@@ -30,3 +30,25 @@ In VISUM, VDFs are stored alongside the skimming and assignment procedure sequen
 5. Expand the **PrT settings** section and click on **Links VD Functions**.
   - ![](images/VISUM-VDF-dialog.png)
 6. Save any changes to the _procedure sequence_ by clicking on the save icon within the procedure sequence window. Generally, ensure that settings are the same between skimming and assignment procedures. **Do not save the version file.** The procedure sequence within the version file should remain empty to avoid issues with future model runs and prevent accidental modifications to output files, such as accidentally running an assignment procedure.
+
+## Centroid Connector Times
+
+VISUM offers a global speed setting for centroid connector links with a default speed of 31 mph. Centroid connectors had individually-set custom speeds in the Emme implementation of CALM. To replicate this in VISUM, connector times can be calculated based on a per-connector speed variable.
+
+In the centroid connectors list, the `EMMEDATA1` variable is the connector speed in miles per hour transferred from Emme. The Connector Times procedure calculates connector times in seconds using this speed for autos:
+
+```
+Auto connector speed = ([LENGTH]/[EMME_DATA1])*60*60
+```
+
+Length (in miles) divided by speed (in miles per hour) yields travel time in hours, which is then multiplied by 60 to yield minutes and again multiplied by 60 yields time in seconds.
+
+Connector times for other modes use fixed speeds of 10 mph for bikes and 3 mph for walking:
+
+```
+Bike connector speed = ([LENGTH]/10)*60*60
+WalkToTransit connector speed = ([LENGTH]/3)*60*60
+Walk connector speed = ([LENGTH]/3)*60*60
+```
+
+The automatic calculation of centroid connector speeds can be turned off in the [Settings file](Properties#Added-settings) by setting `setConnectorTimes` to FALSE.
