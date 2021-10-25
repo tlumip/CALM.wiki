@@ -15,5 +15,5 @@
 - [Model Outputs](Model-Outputs)
 - JEMnR
 - [Commercial Vehicle Model](Commercial-Vehicle-Model)
-- University Model
+- [University Model](University-Model)
 - Troubleshooting and Debugging
