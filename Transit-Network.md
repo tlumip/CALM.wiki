@@ -12,6 +12,10 @@ The CALM transit network was [transferred from Emme](Network-Changes) to VISUM a
 
 Stops, stop points, and stop areas define locations where boarding and alighting is allowed. These objects are connected to zones and walk links by walk connectors.
 
+### Walk Connectors
+
+Walk connectors are used to created paths to and from transit stops. Walk speeds on these connectors are typically set at 3 mph, but [Centroid Connector times](Auto-Network#centroid-connector-times) may be updated manually per connector.
+
 ## Line Routes
 
 Line Routes define each transit route as an ordered list of stops and route points. Each line has at least one line route, but may have more than one. Line Routes have their own attributes, such as the name of the route, and a time profile. Additionally, Line Routes have items that are segments between stops. The Line Route Items hold information about dwell time, boardings, alightings, and continuing passengers.

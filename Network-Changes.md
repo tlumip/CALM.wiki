@@ -37,7 +37,7 @@ U-Turns (type 4) were prohibited in the network by removing the `a` mode (Auto) 
 
 ## Connectors
 
-Connector free-flow times (`t0`) were updated using connector speeds from the Emme network. This allows for custom speeds on connectors rather than a global speed setting for connectors.
+Connector free-flow times (`t0`) were updated using connector speeds from the Emme network. This allows for custom speeds on connectors rather than a global speed setting for connectors. This is described on the [Auto Network](Auto-Network#centroid-connector-times) page.
 
 ## Line Route Items (Transit)
 
