@@ -43,6 +43,18 @@ SET PROJECT_DIRECTORY_FORWARD=%PROJECT_DIRECTORY:\=/%
 ECHO PROJECT_DIRECTORY_FORWARD: %PROJECT_DIRECTORY_FORWARD%
 
 ```
+## Model Tokens
+
+The Model Runner (R) and VISUM Runner (Python) scripts accept a token as an argument for which component to run:
+
+| Runner | Token | Component |
+|--------|-------|-----------|
+| VISUM_Runner.py | skims | Initial auto, transit, bike, and walk skims |
+| VISUM_Runner.py | assignment | Assign auto and transit demand and save congested skims |
+| modelRunner.R | jemnr | Run the model modules in JEMnR (University, CVM, household trip models, External model)  |
+| modelRunner.R | buildmat | Build OMX demand matrices from JEMnR's RData matrices |
+| modelRunner.R | convergence | Check the last assignment for model convergence  |
+| modelRunner.R | report | Run the JEMnR reporting script  |
 
 ## Skimming
 
@@ -97,7 +109,7 @@ rem # assign JEMNR demand
 IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 ```
 
-After each assignment run, zone-to-zone travel times are checked against previous runs for convergence: 
+After each assignment run, zone-to-zone travel times are checked against previous runs for convergence:
 
 ```
 rem # check convergence
