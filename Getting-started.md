@@ -95,7 +95,7 @@ template/
 ## Creating and Running a new Scenario
 
 To create and run a new model scenario (run), do the following:  
-1. Ensure the required dependencies folder is in place. See [Setup](#setup) for details.
+1. Ensure the required dependencies folder is in place. See [Software Dependencies](#software-dependencies) for details.
 2. Create a scenario folder by duplicating `template` and renaming the new folder. Every scenario is contained within its own folder, with a unique name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.
 3. Edit the necessary input files for the scenario:
    1. Network – If there are network revisions for the scenario, edit the `visum/CALM.ver` file in VISUM.
@@ -108,6 +108,5 @@ To create and run a new model scenario (run), do the following:
       - Links without succeed. link (for all auto modes)
       - Links with Capacity PrT = 0 or V<sub>0</sub> = 0
 5. Model setup – If desired, set the number of feedback iterations in the RunModel.bat file.
-6. (_TODO: Check for CALM applicability_) If the scenario is for a different year, the user needs to update the year value in [config\swim_ext\SWIM_External_Properties.csv](https://github.com/RSGInc/SOABM/blob/master/template/config/swim_ext/SWIM_External_Properties.csv) to the correct scenario year.
 7. Open a DOS command prompt in the scenario folder: clear the location bar, then type `cmd` and hit enter to launch the command prompt or via Shift + Right click then Open Command Window Here (or "Open PowerShell Window Here")
 8. Type `RunModel.bat` in the DOS window and hit enter to run the model (if in PowerShell type .\RunModel.bat). Prior to running the RunModel.bat file the user can consider if any changes to the bat file are needed such as the number of iterations. More information on making changes to the bat file can be found on the [RunModel batch file](RunModel-batch-file) page.

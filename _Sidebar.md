@@ -13,7 +13,7 @@
 - [Model Inputs](Model-Inputs)
 - [Properties](Properties)
 - [Model Outputs](Model-Outputs)
-- JEMnR
+- [JEMnR](JEMnR)
 - [Commercial Vehicle Model](Commercial-Vehicle-Model)
 - [University Model](University-Model)
-- Troubleshooting and Debugging
+- [Troubleshooting and Debugging](Troubleshooting)

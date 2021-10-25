@@ -29,11 +29,11 @@ This model uses the same software dependencies as SOABM, which are:
 - Python 3.7.4
 - R 3.4.1
 
-Instructions for obtaining the dependencies are in the [Getting Started guide](Getting-started#setup).
+Instructions for obtaining the dependencies are in the [Getting Started guide](Getting-started#software-dependencies).
 
 ### Additional Software
 
-**7-zip** is required to be installed in order to generate ZMX matrix files for the University model. The path to the 7-zip executable is specified in the [ZMX R API](https://github.com/RSGInc/CALM/blob/393182514e7ffd56b87190a8e63b191ff8e021be/template/rcode/OMX/ZMX.R#L49).
+**7-zip** is required to be installed in order to generate ZMX matrix files for the University model. The path to the 7-zip executable is specified in the [Settings.csv](Properties#added-settings) file.
 
 ## VISUM Version Files
 
@@ -52,7 +52,7 @@ The [JEMnR model](JEMnR) includes several components that can be enabled/disable
 
 ## Commercial Vehicle Model
 
-The [Commercial Vehicle Model](CVM) is responsible for modeling non-household commercial vehicles, including four-tire commercial vehicles (FTCVs),  Single-unit Trucks (SUT) and Multi-unit Trucks (MUT). These vehicles have different travel patterns than household vehicles. The CVM is run within JEMnR as an R script
+The [Commercial Vehicle Model](CVM) is responsible for modeling non-household commercial vehicles, including four-tire commercial vehicles (FTCVs),  Single-unit Trucks (SUT) and Multi-unit Trucks (MUT). These vehicles have different travel patterns than household vehicles. The CVM is run within JEMnR as an R script.
 
 ## University Model
 
