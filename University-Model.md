@@ -6,9 +6,43 @@ The University model uses its own TAZ data file and several Utility Expression C
 
 Inputs are documented in [memo 4.2](https://github.com/RSGInc/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.2.pdf) starting on page 73 and on the [Model Inputs](Model-Inputs#university-model-inputs) page.
 
+Skim matrices provided to the University model from VISUM and JEMnR are listed on the [Model Outputs page](Model-Outputs#skims-and-demand-matrices). However, not all skims are actually used by the model. This is dictated by which skims are defined and used in calculations in the UEC files.
+
+For example, while looking into University model errors, we found that bike and walk distance skims were not used in calculating zone-to-zone bike and walk travel time in the University Model.
+
+![](/images/University-bike-walk-skim.png)
+
+Instead, the UEC entries above show skimmed auto distance is multiplied by the speed in minutes per mile to calculate travel time in minutes. (20 minutes per mile for a 3mph walk speed, 6 minutes per mile for a 10 mph bike speed)
+
 ### UEC Calibration
 
-The University model mode choice was calibrated as part of the migration to VISUM. TODO
+The University model mode choice was calibrated as part of the migration to VISUM.
+
+This line was added to the University tab in `/unimodel/ctlfiles/UniversityTourModeChoice.xls`:
+
+![](images/University-mode-choice-calib.png)
+
+| Field | Value | Explanation |
+|-------|-------|-------------|
+| No | 280 | Next integer in sequence, should be unique value |
+| Token | (blank) | Not defining a token |
+| Description | VISUM calibration adjustment||
+| Filter | (blank) | applies to all markets/modes |
+| Formula for variable | 1.0 | no variables used |
+| DRIVEALONEFREE | 0.1663 | DA calibration adjustment |
+| DRIVEALONEPAY | 0.1663 | _same as above_ |
+| SHARED2GP | 0.1557 | HOV 2 calibration adjustment |
+| SHARED2PAY | 0.1557 | _same as above_ |
+| SHARED3GP | 0.0599 | HOV 3 calibration adjustment |
+|SHARED3PAY | 0.0599 | _same as above_ |
+| WALK | 0.0928 | Walk calibration adjustment |
+| BIKE | -0.1810 | Bike calibration adjustment |
+| WALK_LOC | -1.5564 | Walk to Local Bus calibration adjustment|
+| WALK_PRM | 0.00 | Not used |
+| PNR | 0.00 | Not used |
+| KNR | 0.00 | Not used |
+
+The calibrated values are the result of an iterative process. Initially, the values on this line are the natural log of the target mode share for University model trips (from the Emme model) divided by the current mode share. After updating the UEC, the model is run again and new adjustments are calculated using current mode shares from the latest run. The number used in the UEC is the sum of the adjustments from each iteration, so that the 2nd iteration uses the sum of adjustments from iterations 1 and 2 and so on.
 
 ## Model Flow
 
