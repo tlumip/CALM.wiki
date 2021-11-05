@@ -6,9 +6,13 @@ The University model uses its own TAZ data file and several Utility Expression C
 
 Inputs are documented in [memo 4.2](https://github.com/RSGInc/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.2.pdf) starting on page 73 and on the [Model Inputs](Model-Inputs#university-model-inputs) page.
 
+### UEC Calibration
+
+The University model mode choice was calibrated as part of the migration to VISUM. TODO
+
 ## Model Flow
 
-The University model, if enabled, is run from the JEMnR R scripts via a batch file, which specifies the model paths and launches the Java executable. VISUM skims in OMX format are first converted to ZMX format, which the University model can read without modifications, and saved to the `unimodel/emmemat` folder. The model outputs a trip table in CSV format, which is processed into a matrix and saved as an RData file.
+The University model, if enabled, is run from the JEMnR R scripts via a batch file, which specifies the model paths and launches the Java executable. [VISUM skims](Model-Outputs#skims-and-demand-matrices) in OMX format are first converted to ZMX format, which the University model can read without modifications, and saved to the `unimodel/emmemat` folder. The model outputs a trip table in CSV format, which is processed into a matrix and saved as an RData file.
 
 See the [model flow diagram](System-Design#model-flow) for the full model flow.  
 

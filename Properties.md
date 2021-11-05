@@ -35,13 +35,15 @@ JEMnR settings are stored in a CSV file in [inputs/settings.csv](https://github.
 |group|Group or process the setting is part of|
 |Notes|Notes and additional description|
 
-Each setting is available in R in a variable named after the Setting Name, defined as the Setting Value, such as:
+Each setting is available in R in a variable named after the Setting Name, defined as the Setting Value. For a CSV setting named `runUniversityModel` with a value of `TRUE`, the variable would be defined in the R envrionment as:
 
 ```
 runUniversityModel <- TRUE
 ```
 
-These two components are especially important while the other fields are for reference. The RCodeUse field must be enclosed with quotes if it contains commas.
+The same is true for strings, integers, and real numbers.
+
+These two components (setting name and value) are thus especially important while the other fields are for reference. The RCodeUse field must be enclosed with quotes if it contains commas.
 
 ## Important Settings
 
@@ -82,7 +84,15 @@ Also, calculation of centroid connector times in VISUM can be enabled or disable
 ```
 ## University Model settings file
 
-The University model uses a properties file to store file paths and defaults.
+The University model uses a properties file (`unimodel/ctlfiles/tpau_tbm.properties`) to store file paths, UEC definitions, and constants.
+
+The `%project.folder%` token used in this file is passed to the University model as a [command line argument](https://github.com/RSGInc/CALM/blob/497c6eff276877c678c0c3f26c0f23d4755d8a73/template/rcode/university/university.r#L55) and is set to `/unimodel`.
+
+Any changes to file paths (input file name, for example) should be updated in the properties file.
+
+### University Model UEC Example
+
+For an example of calibrating a Utility Expression Calculator (UEC) file, see the [University Model page](University-Model#uec-calibration).
 
 ## VISUM Assignment Settings
 

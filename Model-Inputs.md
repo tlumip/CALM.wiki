@@ -7,7 +7,7 @@ This page lists input files and their data dictionaries (if applicable) for the 
 - [University Model Inputs](#university-model-inputs)
 - [Commercial Vehicle Model Inputs](#commercial-vehicle-model-inputs)
 - [External Model Inputs](#external-model-inputs)
-- [Miscellaneous Inputs](#miscellaneous-inputs)
+- [Skims](#skims)
 
 
 ## TAZ Inputs
@@ -46,10 +46,10 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 
 | File Name              | Description              | Folder Location | File Type | Data Dictionary |
 |:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
-|settings.csv            | Model Settings           | inputs/         | CSV       | Link            |
-|ModeCalib.csv           | Mode Choice constants    | inputs/         | CSV       | Link            |
-|pandrBusPeriodFactors.csv| Park-n-Ride Bus Period Factors| inputs/   | CSV       | Link            |
-|pandrVehiclePeriodFactors.csv| Park-n-Ride Vehicle Period Factors| inputs/   | CSV       | Link    |
+|settings.csv            | Model Settings           | inputs/         | CSV       | See [Properties](Properties#jemnr-settings-file) |
+|ModeCalib.csv           | Mode Choice constants    | inputs/         | CSV       | [Link](#jemnr-mode-choice-constants) |
+|pandrBusPeriodFactors.csv| Park-n-Ride Bus Period Factors| inputs/   | CSV       | [Link](#jemnr-pnr-bus-factors) |
+|pandrVehiclePeriodFactors.csv| Park-n-Ride Vehicle Period Factors| inputs/   | CSV       | [Link](#jemnr-pnr-vehicle-factors) |
 
 
 ## University Model Inputs
@@ -87,7 +87,9 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 | InternalZones.txt | SWIM zones in JEMnR subarea | inputs/externalModel/ | Text | One zone per line (no header) |
 
 
-## Miscellaneous Inputs
+## Skims
+
+Skimmed network distances and travel times from VISUM are an input to the demand model. Skim matrices are stored in `outputs/matrices` in files named by mode and time of day. See the [Model Outputs](Model-Outputs#skims-and-demand-matrices) page for details.
 
 ## Input File Data Dictionaries
 
@@ -154,6 +156,41 @@ For 4-year Universities: `2.5 * total enrollment`
 
 For 2-year Community College: `1.5 * total enrollment`
 
+### JEMnR Mode Choice Constants
+
+The ModeCalib.csv file uses the following format:
+
+| (blank) | hbw | hbs | hbr | hbo | nhbw | nhbnw | hbcoll |
+|---------|-----|-----|-----|-----|------|-------|--------|
+| driveAlone ||||||||
+| drivePass ||||||||
+| pass ||||||||
+| busWalklowInc ||||||||
+| busWalkmidInc ||||||||
+| busWalkhighInc ||||||||
+| bike ||||||||
+| walk ||||||||
+| driveAlonelowInc ||||||||
+| driveAlonemidInc ||||||||
+| driveAlonehighInc ||||||||
+| drivePasslowInc ||||||||
+| drivePassmidInc ||||||||
+| drivePasshighInc ||||||||
+| passlowInc ||||||||
+| passmidInc ||||||||
+| passhighInc ||||||||
+| parkAndRideBuslowInc ||||||||
+| parkAndRideBusmidInc ||||||||
+| parkAndRideBushighInc ||||||||
+
+This file can be used to further calibrate JEMnR model mode shares. To adjust from current mode share to a target mode share, an appropriate adjustment is the current constant plus the natural log of the target mode share (percent) divided by the current share. To double the bike mode share in scenario testing, ln(2) was added to each constant in the bike row of this file.  
+
+For the University model, a similar calibration can be performed inside [Utility Expression Calculator (UEC)](University-Model#uec-calibration) files.
+
+### JEMnR PNR Bus Factors
+
+### JEMnR PNR Vehicle Factors
+
 ### University Person File
 
 | Attribute | Definition | Source |
@@ -201,11 +238,11 @@ For 2-year Community College: `1.5 * total enrollment`
 |universitySqFtOffice |Number of square feet of OSU office space |University land-use inventory |
 |universitySqFtRec |Number of square feet of OSU recreational space |University land-use inventory |
 
-Source: _JEMnR Model User's Guide, Table F-4_
+Source: _[JEMnR Model User's Guide](https://github.com/RSGInc/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf), Table F-4_
 
 ### University Parking Capacity Data Dictionary
 
-University parking lots are coded in the Parking_Capacity.csv file. Each row defines spaces in a TAZ by lot type and space type. There can be multiple kinds of lots or spaces allocated to different groups (multiple rows) in a TAZ.
+University parking lots are coded in the Parking_Capacity.csv file. Each row defines spaces in a TAZ by lot type and space type. There can be multiple kinds of lots or spaces allocated to different groups in a TAZ (many rows to one TAZ).
 
 | Attribute | Definition |
 |-----------|------------|
@@ -259,7 +296,7 @@ The Time-of-Day distribution files use the following format:
 |30 ||||
 |100 ||||
 |130 ||||
-| _in half-hour increments_ ||||
+| _in half-hour increments, 24-hour HHMM format_ ||||
 |2300||||
 |2330||||
 

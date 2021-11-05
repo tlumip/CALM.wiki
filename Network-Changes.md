@@ -63,7 +63,7 @@ The network in Emme relied on transit time factors to calculate transit run time
 
 > Because the dwell time at stops and layover times are reflected in the average speed, the dwt and lay attributes are set to the minimum values of .01 and 0, respectively.
 
-_JEMnR User's Guide (p. 55)_
+_[JEMnR User's Guide](https://github.com/RSGInc/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf) (p. 55)_
 
 The Transit Time Factors are described in the _JEMnR Model User's Guide:_
 
