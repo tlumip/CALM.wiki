@@ -14,7 +14,13 @@ Stops, stop points, and stop areas define locations where boarding and alighting
 
 ### Walk Connectors
 
-Walk connectors are used to created paths to and from transit stops. Walk speeds on these connectors are typically set at 3 mph, but [Centroid Connector times](Auto-Network#centroid-connector-times) may be updated manually per connector.
+Walk connectors are used to create paths to and from transit stops. These are required to access the transit system from zones when VISUM assignment settings do not allow using other walk links to access transit stops.
+
+Walk speeds on these connectors are typically set at 3 mph, but [Centroid Connector times](Auto-Network#centroid-connector-times) may be updated manually per connector.
+
+As calibrated to match skimming and assignment in Emme, the CALM model currently does not allow walking between zones to access transit stops. This setting can be found in the general procedure sequence settings in `/visum/procedures/put_skim.xml` and `put_assignment.xml` under PuT Settings > Assignment > Walk Links.
+
+![](images/VISUM-transit-walk-links.png)
 
 ## Line Routes
 
