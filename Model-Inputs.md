@@ -56,8 +56,8 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 
 | File Name              | Description              | Folder Location | File Type | Data Dictionary |
 |:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
-|ss11pRVMPOwithzeros.csv |2011 ACS PUMS Person File | unimodel/       | CSV       | [Link](#university-pums-file)         |
-|ss11hRVMPOwithzeros.csv |2011 ACS PUMS Household File | unimodel/       | CSV       | [Link](#university-pums-file)             |
+|ss11pRVMPOwithzeros.csv |2011 ACS PUMS Person File | unimodel/       | CSV       | [Link](#university-pums-files)         |
+|ss11hRVMPOwithzeros.csv |2011 ACS PUMS Household File | unimodel/       | CSV       | [Link](#university-pums-files)             |
 |persons.csv             |Synthetic population person file | unimodel/       | CSV       | [Link](#university-person-file)            |
 |households.csv          |Synthetic population household file | unimodel/       | CSV       | [Link](#university-household-file)             |
 |tazData.csv             |University model TAZs | unimodel/       | CSV       | [Link](#university-taz-data-dictionary)    |

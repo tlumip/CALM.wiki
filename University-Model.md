@@ -10,7 +10,8 @@ Skim matrices provided to the University model from VISUM and JEMnR are listed o
 
 For example, while looking into University model errors, we found that bike and walk distance skims were not used in calculating zone-to-zone bike and walk travel time in the University Model.
 
-![](/images/University-bike-walk-skim.png)
+![](images/University-bike-walk-skim.png)
+
 
 Instead, the UEC entries above show skimmed auto distance is multiplied by the speed in minutes per mile to calculate travel time in minutes. (20 minutes per mile for a 3mph walk speed, 6 minutes per mile for a 10 mph bike speed)
 
