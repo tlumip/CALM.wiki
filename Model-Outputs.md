@@ -33,6 +33,18 @@ Because the peak and off-peak Emme matrix numbers are the same for both transit 
 
 ### Derived Skims
 
+Skims calculated from other skims are listed by their JEMnR variable name (also the name of the matrix RData file in `/inputs/RData`, unless noted).
+
+| JEMnR Matrix | Formula | Description |
+|:------------:|:-------:|:-----------:|
+| lnAutoDist   | log(autoDist) | natural log of auto distance |
+| lnTranDist   | log(tranDist) | natural log of transit distance |
+| lnWalkDist   | log(walkDist) | natural log of walk distance |
+| lnBikeDist   | log(bikeDist) | natural log of bike distance |
+| walkTimewalk | walkDist / walkSpeed * 60 | Walk time using `walkSpeed` setting, up to `maxWalkDistance`. NA if longer than max. walk distance. |
+| bikeTime     | bikeDist / bikeSpeed * 60 | Bike time using `bikeSpeed` setting, up to `maxBikeDistance`. NA if longer than max. bike distance. |
+
+
 ## University Model Outputs
 
 The University model outputs in CSV format can be found in `/unimodel/outputs`. Outputs for each iteration are saved in their respective folders (iter0, iter1, etc.) and the final iteration outputs, `iter1` in this case, are copied to the top level of the `outputs` directory.

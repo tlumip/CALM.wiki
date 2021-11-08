@@ -52,7 +52,7 @@ The [JEMnR model](JEMnR) includes several components that can be enabled/disable
 
 ## Commercial Vehicle Model
 
-The [Commercial Vehicle Model](CVM) is responsible for modeling non-household commercial vehicles, including four-tire commercial vehicles (FTCVs),  Single-unit Trucks (SUT) and Multi-unit Trucks (MUT). These vehicles have different travel patterns than household vehicles. The CVM is run within JEMnR as an R script.
+The [Commercial Vehicle Model](Commercial-Vehicle-Model) is responsible for modeling non-household commercial vehicles, including four-tire commercial vehicles (FTCVs),  Single-unit Trucks (SUT) and Multi-unit Trucks (MUT). These vehicles have different travel patterns than household vehicles. The CVM is run within JEMnR as an R script.
 
 ## University Model
 

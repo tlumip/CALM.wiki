@@ -56,8 +56,8 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 
 | File Name              | Description              | Folder Location | File Type | Data Dictionary |
 |:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
-|ss11pRVMPOwithzeros.csv |2011 ACS PUMS Person File | unimodel/       | CSV       | Link            |
-|ss11hRVMPOwithzeros.csv |2011 ACS PUMS Household File | unimodel/       | CSV       | Link            |
+|ss11pRVMPOwithzeros.csv |2011 ACS PUMS Person File | unimodel/       | CSV       | [Link](#university-pums-file)         |
+|ss11hRVMPOwithzeros.csv |2011 ACS PUMS Household File | unimodel/       | CSV       | [Link](#university-pums-file)             |
 |persons.csv             |Synthetic population person file | unimodel/       | CSV       | [Link](#university-person-file)            |
 |households.csv          |Synthetic population household file | unimodel/       | CSV       | [Link](#university-household-file)             |
 |tazData.csv             |University model TAZs | unimodel/       | CSV       | [Link](#university-taz-data-dictionary)    |
@@ -81,7 +81,7 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 
 | File Name              | Description              | Folder Location | File Type | Data Dictionary |
 |:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
-| TOD_Periods.csv        | Time of Day period definitions | inputs/   | CSV       | Link     |
+| TOD_Periods.csv        | Time of Day period definitions | inputs/   | CSV       | [Link](#external-model-time-of-day-periods)     |
 | selectLinks.csv        | External Station traffic counts | inputs/externalModel/   | CSV       | [Link](#external-model-traffic-counts)     |
 | SWIM_JEMnR_TAZ_CW.csv  | SWIM zone to TAZ crosswalk | inputs/externalModel/ | CSV | [Link](#external-model-zone-crosswalk) |
 | InternalZones.txt | SWIM zones in JEMnR subarea | inputs/externalModel/ | Text | One zone per line (no header) |
@@ -189,19 +189,112 @@ For the University model, a similar calibration can be performed inside [Utility
 
 ### JEMnR PNR Bus Factors
 
+Directional/time-of-day factors for park-and-ride transit mode class by trip purpose.
+
+| purpose | pkad | opad | daily |
+|---------|------|------|-------|
+| hbwpa |0.2472|0.2544|0.5 |
+| hbwap |0.244|0.2544|0.5 |
+| hbspa |0.167|0.3485|0.5 |
+| hbsap |0.136|0.3485|0.5 |
+| hbrpa |0.167|0.3485|0.5 |
+| hbrap |0.136|0.3485|0.5 |
+| hbopa |0.167|0.3485|0.5 |
+| hboap |0.136|0.3485|0.5 |
+| nhbwpa |0.2663|0.31105|0.5 |
+| nhbwap |0.1116|0.31105|0.5 |
+| nhbnwpa |0.10045|0.39955|0.5 |
+| nhbnwap |0.10045|0.39955|0.5 |
+| hbcollpa |0.3574|0.29415|0.5 |
+| hbcollap |0.0543|0.29415|0.5 |
+| hbschpa |0.3634|0.2722|0.5 |
+| hbschap |0.0922|0.2722|0.5 |
+
+Daily (or peak and off-peak) park-and-ride trips are multiplied by these factors to create PA and AP transit matrices. The `/peaking/<ToD>pandrBusTransit` matrix is the sum of the PA and transposed AP matrix. Note that daily PA + AP factors equal 1 and PA + AP peak (pkad) and off-peak (opad) factors equal 1. If this is not true, trips will be lost in this process.
+
+
 ### JEMnR PNR Vehicle Factors
+
+Directional/time-of-day factors for park-and-ride vehicle mode class by trip purpose.
+
+
+|purpose|daily|pm1|
+|-------|-----|---|
+|hbwpa|0.5|0.016698951|
+|hbwap|0.5|0.15402734|
+|hbspa|0.5|0.057233875|
+|hbsap|0.5|0.059933296|
+|hbrpa|0.5|0.03924890|
+|hbrap|0.5|0.072759164|
+|hbopa|0.5|0.045257217|
+|hboap|0.5|0.069100042|
+|nhbwpa|0.5|0.028810621|
+|nhbwap|0.5|0.013505167|
+|nhbnwpa|0.5|0.053507445|
+|nhbnwap|0.5|0.046678726|
+|hbcollpa|0.5|0.056447388|
+|hbcollap|0.5|0|
+|hbschpa|0.5|0.003933589|
+|hbschap|0.5|0.010858277|
+
+Daily (or peak and off-peak) park-and-ride trips are multiplied by these factors to create PA and AP vehicle matrices. The `/peaking/<ToD>pandrBusVehicle` matrix is the sum of the PA and transposed AP matrix. Daily AP + PA factors equal 1, but PM peak (pm1) do not sum to 1. PM trips are a subset of daily trips.
+
+### University PUMS Files
+
+The University model requires both disaggregate households and persons files created by an outside population synthesis model (PopSynIII) plus PUMS files used to generate the group quarters and university faculty/staff population.
+
+The PUMS person and household files are for Public Use Microdata Area (PUMA) 600, Linn and Benton counties in Oregon. PUMS data files, variables, and codes can be found at the Census Bureau [PUMS website](https://www.census.gov/programs-surveys/acs/microdata/documentation.html).
+
+The file path to the person and household files are stored in the [University model properties file](https://github.com/RSGInc/CALM/blob/8a25b63a1e94dc5e08591756672469cf960c0e54/template/unimodel/ctlfiles/tpau_tbm.properties#L71-L72), which should be updated if these file names change.
 
 ### University Person File
 
-| Attribute | Definition | Source |
-|-----------|------------|--------|
+The University disaggregate persons file comes from an outside population synthesis process (PopSynIII).
+
+| Attribute | Definition |
+|-----------|------------|
+|HHID | Unique household ID |
+|PERID | Unique person ID |
+|TEMPID | Unexpanded household ID |
+|REGION | District code (MPO Region) in which HH is located |
+|PUMA | PUMA code for HH record |
+|TAZ | TAZ code in which HH is located (Non-Sequential JEMnR TAZ) |
+|MAZ | MAZ code in which HH is located (Sequential JEMnR TAZ) |
+|WGTP | Housing Weight |
+|FINALPUMSID | Person ID generated during population synthesis |
+|FINALWEIGHT | Identical to FINALWEIGHT in household file (not used) |
+|N | Identical to N in household file (not used) |
+|SPORDER | Person number in HH |
+|EMPLOYED | Is person employed 0 = not employed, 1 = employed |
+|OCCP | Occupation code for this person (see Table F-16) |
+|UofOTag | University student record identifier |
+| * | _Other PUMS Person fields specified in PopSyn SQL scripts_ |
 
 ### University Household File
 
-| Attribute | Definition | Source |
-|-----------|------------|--------|
+The University disaggregate households file comes from an outside population synthesis process (PopSynIII).
+
+| Attribute | Definition |
+|-----------|------------|
+|HHID | Unique household ID |
+|TEMPID | Unexpanded household ID |
+|REGION | District code (MPO Region) in which HH is located |
+|PUMA | PUMA code for HH record |
+|TAZ | TAZ code in which HH is located (Non-sequential JEMnR TAZ) |
+|MAZ | MAZ code in which HH is located (Sequential JEMnR TAZ) |
+|WGTP | Initial PUMS Housing Weight (not used) |
+|FINALPUMSID | HH ID generated during population synthesis |
+|FINALWEIGHT | Final HH weight generated during population synthesis (not used) |
+|SERIALNO | Unique housing PUMS record identifier |
+|N | Used to expand households after synthesis to create final synthetic population (not used) |
+|NWRKRS_ESR | Number of workers in the household |
+|HHINCADJ | Household income in 2010 inflation adjusted dollars |
+|* | _Other PUMS HH fields specified in PopSyn SQL scripts_ |
+
 
 ### University TAZ Data Dictionary
+
+The University TAZ file is different from the JEMnR TAZ file, but should be based on the JEMnR TAZ data. For the University file, the JEMnR employment categories should be mapped to those used in the University model.
 
 | Attribute | Definition | Source |
 |-----------|------------|--------|
@@ -372,9 +465,3 @@ Hotel room data is stored in lodging.csv. Each record is a different hotel.
 | NAME      | Hotel Name |
 | ROOMS     | Number of Guest Rooms |
 | TAZ       | TAZ ID |
-
-## PUMS Inputs
-
-### PUMS Variable Data Dictionary
-
-PUMS variables and codes can be found at the Census Bureau [PUMS website](https://www.census.gov/programs-surveys/acs/microdata/documentation.html).
