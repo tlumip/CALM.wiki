@@ -9,7 +9,7 @@ The model system is run from a DOS batch program, [RunModel.bat](RunModel-batch-
 
 ### Hardware Requirements
 
-The modeling machine must be capable of running VISUM 20, but this model does not otherwise require extensive machine resources.
+The modeling machine must be capable of running VISUM, but this model does not otherwise require extensive machine resources.
 
 ### Software Requirements
 The model is configured to run on Windows, and uses VISUM, Python, Java, and R.  To ease installation and setup, complete installations of Python, Java, and R are included in a [software dependency package](#Software-Dependencies) and are used when running the model.
@@ -100,16 +100,16 @@ root/
 To create and run a new model scenario (run), do the following:  
 1. Ensure the required dependencies folder is in place. See [Software Dependencies](#software-dependencies) for details.
 2. Create a scenario folder by duplicating `template` and renaming the new folder. Every scenario is contained within its own folder, with a unique name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.
-3. Edit the necessary input files for the scenario:
-   1. Network – If there are network revisions for the scenario, edit the `visum/CALM.ver` file in VISUM. Set [connector times](Auto-Network#centroid-connector-times) with the included procedure or manually, or enable the [automated procedure](Properties#added-settings) in Settings by changing `setConnectorTimes` to TRUE.
-   2. TAZ land use data – If there are population, employment, or other zone related revisions, edit `inputs/taz.csv`
-   3. If any edits are made in the version file, the user should ensure that the revised version file passes all relevant Network checks under the Calculate -> Network check function in Visum.  All checks may not be necessary. Typically the user should be able to ensure the follow checks complete without issue:
+3. Edit the necessary input files for the scenario, which at a high level can be thought of as Network and Land Use changes:
+   1. Network – If there are network revisions for the scenario, edit the `visum/CALM.ver` file in VISUM. 
+   2. If any edits are made in the version file, the user should ensure that the revised version file passes all relevant Network checks under the Calculate -> Network check function in Visum.  All checks may not be necessary. Typically the user should be able to ensure the follow checks complete without issue:
       - Isolated nodes
       - Zones not connected for PrT
       - Check network consistency (for all auto modes)
       - Dead-end roads PrT (for all auto modes)
       - Links without succeed. link (for all auto modes)
       - Links with Capacity PrT = 0 or V<sub>0</sub> = 0
-5. Model setup – If desired, set the number of feedback iterations in the RunModel.bat file.
-7. Open a DOS command prompt in the scenario folder: clear the location bar, then type `cmd` and hit enter to launch the command prompt or via Shift + Right click then Open Command Window Here (or "Open PowerShell Window Here")
-8. Type `RunModel.bat` in the DOS window and hit enter to run the model (if in PowerShell type .\RunModel.bat). Prior to running the RunModel.bat file the user can consider if any changes to the bat file are needed such as the number of iterations. More information on making changes to the bat file can be found on the [RunModel batch file](RunModel-batch-file) page.
+   3. TAZ land use data – If there are population, employment, or other zone related revisions, edit `inputs/taz.csv`
+4. Run the Scenario
+   1. Open a DOS command prompt in the scenario folder: clear the location bar, then type `cmd` and hit enter to launch the command prompt or via Shift + Right click then Open Command Window Here (or "Open PowerShell Window Here")
+   2. Type `RunModel.bat` in the DOS window and hit enter to run the model (if in PowerShell type .\RunModel.bat). Prior to running the RunModel.bat file the user can consider if any changes to the bat file are needed such as the number of iterations. More information on making changes to the bat file can be found on the [RunModel batch file](RunModel-batch-file) page.
