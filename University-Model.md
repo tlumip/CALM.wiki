@@ -4,7 +4,7 @@ The University model is a tour-based model representing the travel decisions of 
 
 The University model uses its own TAZ data file and several Utility Expression Calculator (UEC) files, which specify how matrix and zonal inputs are used in the model.
 
-Inputs are documented in [memo 4.2](https://github.com/RSGInc/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.2.pdf) starting on page 73 and on the [Model Inputs](Model-Inputs#university-model-inputs) page.
+Inputs are documented in [memo 4.2](https://github.com/tlumip/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.2.pdf) starting on page 73 and on the [Model Inputs](Model-Inputs#university-model-inputs) page.
 
 Skim matrices provided to the University model from VISUM and JEMnR are listed on the [Model Outputs page](Model-Outputs#skims-and-demand-matrices). However, not all skims are actually used by the model. This is dictated by which skims are defined and used in calculations in the UEC files.
 
@@ -55,16 +55,16 @@ See the [model flow diagram](System-Design#model-flow) for the full model flow.
 
 The original model and updates are documented in 3 technical memos:
 
-- [Tour-Based University Student Travel Model Development and Use (4.2)](https://github.com/RSGInc/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.2.pdf) (Student market only) contains:
+- [Tour-Based University Student Travel Model Development and Use (4.2)](https://github.com/tlumip/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.2.pdf) (Student market only) contains:
   - Model Description
   - Model Estimation procedures
   - Inputs and Survey Processing
   - A User's Guide describing the input and output files
-- [Faculty/Staff Modeling Additions to University Model (4.3)](https://github.com/RSGInc/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.3.pdf) contains:
+- [Faculty/Staff Modeling Additions to University Model (4.3)](https://github.com/tlumip/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.3.pdf) contains:
   - Faculty/Staff survey processing
   - Descriptions of additional models for faculty/staff travel
   - Changes to the input and output files
-- [University Parking Lot Choice Model Development and OSU Model Calibration (4.4)](https://github.com/RSGInc/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.4.pdf) contains:
+- [University Parking Lot Choice Model Development and OSU Model Calibration (4.4)](https://github.com/tlumip/CALM/blob/main/_resources/documents/University%20Final%20Tech%20Memo%204.4.pdf) contains:
   - Input data, model estimation, and calibration of parking lot choice model
   - Instructions for running the model and creating/updating parking scenarios
 

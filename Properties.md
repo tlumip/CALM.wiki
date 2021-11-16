@@ -23,7 +23,7 @@ SET JAVA_PATH=%~dp0..\..\dependencies\jdk1.8.0_111\bin\java.exe
 
 ## JEMnR settings file
 
-JEMnR settings are stored in a CSV file in [inputs/settings.csv](https://github.com/RSGInc/CALM/blob/main/template/inputs/settings.csv).
+JEMnR settings are stored in a CSV file in [inputs/settings.csv](https://github.com/tlumip/CALM/blob/main/template/inputs/settings.csv).
 
 | Attribute | Description |
 |-----------|-------------|
@@ -86,7 +86,7 @@ Also, calculation of centroid connector times in VISUM can be enabled or disable
 
 The University model uses a properties file (`unimodel/ctlfiles/tpau_tbm.properties`) to store file paths, UEC definitions, and constants.
 
-The `%project.folder%` token used in this file is passed to the University model as a [command line argument](https://github.com/RSGInc/CALM/blob/497c6eff276877c678c0c3f26c0f23d4755d8a73/template/rcode/university/university.r#L55) and is set to `/unimodel`.
+The `%project.folder%` token used in this file is passed to the University model as a [command line argument](https://github.com/tlumip/CALM/blob/0e9a1d70e1d5be602596a5fe22053a8715c363e3/template/rcode/university/university.r#L55) and is set to `/unimodel`.
 
 Any changes to file paths (input file name, for example) should be updated in the properties file.
 

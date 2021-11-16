@@ -7,4 +7,4 @@ Model input files are described on the [Model Inputs](Model-Inputs) page.
 
 ## Documentation
 
-ODOT's [JEMnR Model Documentation](https://github.com/RSGInc/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf) is available on Github.
+ODOT's [JEMnR Model Documentation](https://github.com/tlumip/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf) is available on Github.

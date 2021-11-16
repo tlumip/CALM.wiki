@@ -65,7 +65,7 @@ The JEMnR scripts generate an HTML report (`/modelReport.html`) from the JEMnR d
 
 ### Calculating Overall Model Mode Share
 
-To calculate total model mode share with trips from the University model, the number of trips using each mode in JEMnR and the University model should be added together. An [R script](https://github.com/RSGInc/CALM/blob/main/_resources/scripts/CALM_mode_choice.R) is available to help make this calculation.
+To calculate total model mode share with trips from the University model, the number of trips using each mode in JEMnR and the University model should be added together. An [R script](https://github.com/tlumip/CALM/blob/main/_resources/scripts/CALM_mode_choice.R) is available to help make this calculation.
 
 ## Loaded VISUM Networks
 

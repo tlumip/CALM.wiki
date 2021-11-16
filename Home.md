@@ -1,6 +1,6 @@
 # Corvallis-Albany-Lebanon Regional Travel Demand Model
 
-The [Oregon Department of Transportation (ODOT)](http://www.oregon.gov/odot/Pages/index.aspx) Corvallis-Albany-Lebanon Model (CALM) is a regional trip-based travel demand model based on the Joint Estimation Model in R (JEMnR) framework. This region includes Oregon State University and its 30,000+ students. A tour-based major university model is included to estimate the travel behavior of the student, faculty, and staff population, including parking demand for campus lots.
+The [Oregon Department of Transportation (ODOT)](http://www.oregon.gov/odot/Pages/index.aspx) Corvallis-Albany-Lebanon Model (CALM) is a regional trip-based travel demand model built on the Joint Estimation Model in R ([JEMnR](JEMnR)) framework. This region includes Oregon State University and its 30,000+ students. A tour-based major university model is included to estimate the travel behavior of the student, faculty, and staff population, including parking demand for campus lots.
 
 ## Background
 

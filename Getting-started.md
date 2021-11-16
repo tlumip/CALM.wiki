@@ -1,7 +1,7 @@
-The model is a collection of travel modeling components.  The core components of the system are:
+The CALM model is a collection of different travel modeling components.  The core components of the model system are:
   - JEMnR – ODOT’s trip-based household travel demand model, implemented in R.
   - VISUM and Python – Zone and network data management, as well as network skimming and assignment procedures.
-  - University model - a tour-based model implemented in Java.
+  - University model - a tour-based model implemented in Java, using the CT-RAMP Common Modeling Framework (CMF) library of tools.
   - Commercial vehicle model (CVM) – ODOT’s trip-based commercial vehicle model implemented in R.
   - External model – ODOT’s external travel model based on select link analysis flows from SWIM at each model external station location, implemented in R.
 
@@ -12,16 +12,16 @@ The model system is run from a DOS batch program, [RunModel.bat](RunModel-batch-
 The modeling machine must be capable of running VISUM 20, but this model does not otherwise require extensive machine resources.
 
 ### Software Requirements
-The model is configured to run on Windows, and uses VISUM, Python, Java, and R.  To ease installation and setup, complete installations of Python, Java, and R are included in the model setup and are used when running the model.
+The model is configured to run on Windows, and uses VISUM, Python, Java, and R.  To ease installation and setup, complete installations of Python, Java, and R are included in a [software dependency package](#Software-Dependencies) and are used when running the model.
 
-* Python is VISUM’s preferred scripting tool, Java is used for the University model, and R is used for JEMnR, the commercial vehicle model, and the external model.  The installations include the third-party libraries required as well.  
+* Python is VISUM’s preferred scripting tool, Java is used for the University model, and R is used for JEMnR, the commercial vehicle model, and the external model.  The software dependency package includes the required third-party libraries as well.  
 * VISUM is a commercial transport modeling software package developed by PTV.
 
 ## Model Setup
 
-First, download the model program files from GitHub. It is best to clone the GitHub repository [CALM](https://github.com/RSGInc/CALM) to the machine that the model is going to be run, either via the [GitHub Desktop](https://desktop.github.com/) software or via command line with git installed. Cloning allows for easy updates by `pull`ing down newer changes or `push`ing up local changes. Alternatively, GitHub offers a simple [ZIP download](https://github.com/RSGInc/CALM/archive/refs/heads/main.zip) but this does not include git's version control features.
+First, download the model program files from GitHub. It is best to clone the GitHub repository [CALM](https://github.com/tlumip/CALM) to the machine that the model is going to be run, either via the [GitHub Desktop](https://desktop.github.com/) software or via command line with git installed. Cloning allows for easy updates by `pull`ing down newer changes or `push`ing up local changes. Alternatively, GitHub offers a simple [ZIP download](https://github.com/tlumip/CALM/archive/refs/heads/main.zip) but this does not include git's version control features.
 
-To clone with GitHub desktop, first sign in with a GitHub.com account with access to the repository. Click on File, then Clone a repository. Search for `RSGInc/CALM`, click on the correct result, and select a local folder location. Click Clone to start the download.
+To clone with GitHub desktop, first sign in with a GitHub.com account with access to the repository. Click on File, then Clone a repository. Search for `tlumip/CALM`, click on the correct result, and select a local folder location. Click Clone to start the download.
 
 ![](images/GitHub-Desktop-clone.png)
 
@@ -29,7 +29,7 @@ If using a command line, follow the directions below. Otherwise, skip to [Softwa
 
 ```
 # open a dos prompt, navigate to or create the desired directory, and type:
-git clone https://github.com/RSGInc/CALM.git
+git clone https://github.com/tlumip/CALM.git
 
 ```
 
@@ -37,7 +37,7 @@ The CALM repository is currently private and requires user authentication to be 
 
 ## Software Dependencies
 
-In addition to VISUM, this model requires specific versions of common software kept in a "dependency package." This ensures that the correct version of software is always available to the model directory regardless of software installed elsewhere on the computer. CALM uses the same dependency package developed for Southern Oregon Activity-based Model (SOABM), which includes the following software packages:
+Complete installations of specific versions of Python, Java, and R are kept in a "dependency package." This ensures that the correct version of software is always available to the model directory regardless of software installed elsewhere on the computer. CALM uses the same dependency package developed for Southern Oregon Activity-based Model (SOABM), which includes the following software packages:
 
 - Java JDK 1.8.0_111
 - ~~Pandoc~~ _(SOABM visualizer requirement, but not used in CALM)_
@@ -57,37 +57,40 @@ On initial checkout/download, the user will need to:
 **7-zip** is required to be installed in order to generate ZMX matrix files for the University model.
 
 ## File Structure
-The [template directory](https://github.com/RSGInc/CALM/tree/main/template) should have a file structure as shown below (all paths relative to the installation location):
-
+The directory structure for the CALM model consists of a software dependencies directory and a template model setup directory. The template directory can simply be copied to create a new scenario. The template directory structure is shown below. A brief description of the components of the directories follows.
 ### Template Model Directory
-![](images/Template_folder.png)
+The [template directory](https://github.com/tlumip/CALM/tree/main/template) should have a file structure as shown below (all paths relative to the root directory):
 
+![](images/Template-folder.png)
 
 Following is a description of each folder:
 ```
-dependencies/
-  jdk1.8.0_111/ – Java installation directory
-  Pandoc/ - used only in SOABM
-  Python27/ – Python 2.7 installation directory
-  Python37/ – Python 3.7 installation directory
-  R-3.4.1/ – R installation directory
-template/
-  RunModel.bat – Script used to run model
-  modelRunner.R - Script for running JEMnR model components
-  VISUM_Runner.py - Script for skimming and assignment via VISUM API
-  functiontable.csv - List of R scripts to source for necessary JEMnR functions
-  access/ - JEMnR intermediate files for accessibilities
-  inputs/ - JEMnR inputs including settings and TAZ data
-  modec/ - JEMnR intermediate files for mode choice
-  outputs/ - skims, demand matrices, and loaded VISUM networks
-  peaking/ - JEMnR intermediate files for P-A to O-D and TOD
-  pregen/ - JEMnR intermediate files
-  rcode/ - JEMnR source code
-  resultsAnalysis/ - support files for JEMnR HTML model report
-  tripdist/ - JEMnR intermediate files for trip distribution
-  tripgen/ - JEMnR intermediate files for trip generation
-  unimodel/ - University model inputs, scripts, Java binary
-  visum/ - input version file and procedures
+root/
+│
+├── dependencies/
+│   ├── jdk1.8.0_111/ – Java installation directory
+│   ├── Pandoc/ - used only in SOABM
+│   ├── Python27/ – Python 2.7 installation directory
+│   ├── Python37/ – Python 3.7 installation directory
+│   └── R-3.4.1/ – R installation directory
+│
+└── template/
+    ├── RunModel.bat – Script used to run model
+    ├── modelRunner.R - Script for running JEMnR model components
+    ├── VISUM_Runner.py - Script for skimming and assignment via VISUM API
+    ├── functiontable.csv - List of R scripts to source for necessary JEMnR functions
+    ├── access/ - JEMnR intermediate files for accessibilities
+    ├── inputs/ - JEMnR inputs including settings and TAZ data
+    ├── modec/ - JEMnR intermediate files for mode choice
+    ├── outputs/ - skims, demand matrices, and loaded VISUM networks
+    ├── peaking/ - JEMnR intermediate files for P-A to O-D and TOD
+    ├── pregen/ - JEMnR intermediate files
+    ├── rcode/ - JEMnR source code
+    ├── resultsAnalysis/ - support files for JEMnR HTML model report
+    ├── tripdist/ - JEMnR intermediate files for trip distribution
+    ├── tripgen/ - JEMnR intermediate files for trip generation
+    ├── unimodel/ - University model inputs, scripts, Java binary
+    └── visum/ - input version file and procedures
 
 ```
 

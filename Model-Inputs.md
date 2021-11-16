@@ -245,7 +245,7 @@ The University model requires both disaggregate households and persons files cre
 
 The PUMS person and household files are for Public Use Microdata Area (PUMA) 600, Linn and Benton counties in Oregon. PUMS data files, variables, and codes can be found at the Census Bureau [PUMS website](https://www.census.gov/programs-surveys/acs/microdata/documentation.html).
 
-The file path to the person and household files are stored in the [University model properties file](https://github.com/RSGInc/CALM/blob/8a25b63a1e94dc5e08591756672469cf960c0e54/template/unimodel/ctlfiles/tpau_tbm.properties#L71-L72), which should be updated if these file names change.
+The file path to the person and household files are stored in the [University model properties file](https://github.com/tlumip/CALM/blob/0e9a1d70e1d5be602596a5fe22053a8715c363e3/template/unimodel/ctlfiles/tpau_tbm.properties#L71-L72), which should be updated if these file names change.
 
 ### University Person File
 
@@ -331,7 +331,7 @@ The University TAZ file is different from the JEMnR TAZ file, but should be base
 |universitySqFtOffice |Number of square feet of OSU office space |University land-use inventory |
 |universitySqFtRec |Number of square feet of OSU recreational space |University land-use inventory |
 
-Source: _[JEMnR Model User's Guide](https://github.com/RSGInc/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf), Table F-4_
+Source: _[JEMnR Model User's Guide](https://github.com/tlumip/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf), Table F-4_
 
 ### University Parking Capacity Data Dictionary
 

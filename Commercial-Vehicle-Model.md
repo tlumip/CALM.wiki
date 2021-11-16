@@ -15,4 +15,4 @@ In order to run the model, input files should be checked and the following entri
 The model runs as part of the normal JEMnR model flow.
 
 ## Documentation
-The Commercial Vehicle Model is documented in the [JEMnR Model Documentation](https://github.com/RSGInc/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf) in Appendix E on page 149.
+The Commercial Vehicle Model is documented in the [JEMnR Model Documentation](https://github.com/tlumip/CALM/blob/main/_resources/documents/Final_JEMnR%20Model%20User's%20Guide.pdf) in Appendix E on page 149.

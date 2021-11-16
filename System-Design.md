@@ -56,7 +56,7 @@ The [Commercial Vehicle Model](Commercial-Vehicle-Model) is responsible for mode
 
 ## University Model
 
-The [University Model](University-Model) is a Java component run from within the JEMnR R scripts. It is a tour-based model that estimates the travel behavior of OSU students, faculty, and staff.
+The [University Model](University-Model) is a Java-based program implemented in the CT-RAMP framework run from within the JEMnR R scripts. It is a tour-based model that estimates the travel behavior of OSU students, faculty, and staff.
 
 ## External Model
 

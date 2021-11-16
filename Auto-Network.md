@@ -50,4 +50,4 @@ Bike connector speed = ([LENGTH]/10)*60*60
 WalkToTransit connector speed = ([LENGTH]/3)*60*60
 Walk connector speed = ([LENGTH]/3)*60*60
 ```
-There is an [existing procedure](https://github.com/RSGInc/CALM/blob/main/template/visum/procedures/connector_times.xml) for setting connector times in the model files. If `setConnectorTimes` in the [Settings file](Properties#Added-settings) is TRUE, this procedure will run before skimming and assignment. The procedure can also be run on the input version file or times can be updated manually. If this is the case, disable the automated procedure by setting `setConnectorTimes` to FALSE.
+There is an [existing procedure](https://github.com/tlumip/CALM/blob/main/template/visum/procedures/connector_times.xml) for setting connector times in the model files. If `setConnectorTimes` in the [Settings file](Properties#Added-settings) is TRUE, this procedure will run before skimming and assignment. The procedure can also be run on the input version file or times can be updated manually. If this is the case, disable the automated procedure by setting `setConnectorTimes` to FALSE.
