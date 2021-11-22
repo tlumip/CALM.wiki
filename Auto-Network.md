@@ -1,11 +1,27 @@
 The CALM auto network was [transferred from Emme](Network-Changes) to VISUM and contains 5,396 links representing Interstates, highways, and arterial roads in the region.
 
-## VISUM Auto Network Attributes
+## VISUM Link Attributes
+
+VISUM links have the following built-in attributes:
 
  - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes and determines the [VDF](#volume-delay-functions)
  - **TSysSet** - set of allowed transportation systems/modes
- - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The capacity is calculated automatically from Emme's per-lane capacity.
+ - **NumLanes** - number of lanes (in the A-B direction)
+ - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#emme-attributes) from Emme's per-lane capacity for peak or daily time periods.
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
+
+### Emme Attributes
+Some Emme attributes are carried over from the Emme network as VISUM user-defined attributes.
+
+| VISUM Attribute | Alias | Calculation |
+|-----------------|-------|-------------|
+| Emme_Data1 | FreeFlowSpeed | Auto connector speed = (Link Length/Emme_Data1)*60*60 (connectors only) |
+| Emme_Data2 | DailyPerLaneCap | Daily **CapPrT** = Emme_Data2 * NumLanes, up to 9999 |
+| Emme_Data3 | PeakPerLaneCap | Peak **CapPrT** = Emme_Data3 * NumLanes, up to 9999 |
+
+VISUM connectors don't have a built-in speed attribute (V<sub>0</sub>PrT on links), so we use the Emme auto free-flow speed (Emme_Data1) in the `connector_times.xml` procedure.
+
+Link capacities (CapPrT) change based on time period (daily or PM peak) and are set by running either `set_daily_capprt.xml` or `set_peak_capprt.xml` procedure before assignment. Daily capacity is the Emme daily per-lane capacity (Emme_Data2) multiplied by the number of lanes. Peak capacity is peak per-lane capacity (Emme_Data3) multiplied by the number of lanes.
 
 ## Volume Delay Functions
 
@@ -35,13 +51,13 @@ In VISUM, VDFs are stored alongside the skimming and assignment procedure sequen
 
 VISUM offers a global speed setting for centroid connector links with a default speed of 31 mph. Centroid connectors had individually-set custom speeds in the Emme implementation of CALM. To replicate this in VISUM, connector times can be calculated based on a per-connector speed variable.
 
-In the centroid connectors list, the `EMMEDATA1` variable is the connector speed in miles per hour transferred from Emme. The Connector Times procedure calculates connector times in seconds using this speed for autos:
+In the centroid connectors list, the `Emme_Data1` variable is the connector speed in miles per hour transferred from Emme. The Connector Times procedure calculates connector times in seconds using this speed for autos:
 
 ```
 Auto connector speed = ([LENGTH]/[EMME_DATA1])*60*60
 ```
 
-Length (in miles) divided by speed (in miles per hour) yields travel time in hours, which is then multiplied by 60 to yield minutes and again multiplied by 60 yields time in seconds.
+Length (in miles) divided by speed (in miles per hour) yields travel time in hours, which is then multiplied by 60*60 to yield time in seconds.
 
 Connector times for other modes use fixed speeds of 10 mph for bikes and 3 mph for walking:
 
@@ -50,4 +66,4 @@ Bike connector speed = ([LENGTH]/10)*60*60
 WalkToTransit connector speed = ([LENGTH]/3)*60*60
 Walk connector speed = ([LENGTH]/3)*60*60
 ```
-There is an [existing procedure](https://github.com/tlumip/CALM/blob/main/template/visum/procedures/connector_times.xml) for setting connector times in the model files. If `setConnectorTimes` in the [Settings file](Properties#Added-settings) is TRUE, this procedure will run before skimming and assignment. The procedure can also be run on the input version file or times can be updated manually. If this is the case, disable the automated procedure by setting `setConnectorTimes` to FALSE.
+There is an [existing procedure](https://github.com/RSGInc/CALM/blob/main/template/visum/procedures/connector_times.xml) for setting connector times in the model files. If `setConnectorTimes` in the [Settings file](Properties#Added-settings) is TRUE, this procedure will run before skimming and assignment. The procedure can also be run on the input version file or times can be updated manually. If this is the case, disable the automated procedure by setting `setConnectorTimes` to FALSE.

@@ -1,9 +1,15 @@
 The CALM transit network was [transferred from Emme](Network-Changes) to VISUM and contains 19 routes with 837 total stops.
 
 ## VISUM Transit Network Attributes
+VISUM links have the following built-in attributes that affect transit routing:
 
  - **TSysSet** - set of allowed transportation systems/modes
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
+
+### Emme Attributes
+
+These attributes were transferred from Emme (or created) to replicate Emme's transit implementation in VISUM:
+
  - **EMME_HEADWAY** - headway, in minutes, from Emme network used in [Time Profiles](#time-profiles)
  - **EMME_DWELL** - dwell time, in minutes, from Emme network for each [Line Route Item](#line-routes)
  - **EMME_TTF_FACTOR** - factor from Emme network used in [Transit Time Functions](#transit-time-functions)
