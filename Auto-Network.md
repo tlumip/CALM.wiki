@@ -6,7 +6,7 @@ VISUM links have the following built-in attributes:
 
  - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes and determines the [VDF](#volume-delay-functions)
  - **TSysSet** - set of allowed transportation systems/modes
- - **NumLanes** - number of lanes (in the A-B direction)
+ - **NumLanes** - number of lanes (in the direction of travel)
  - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#emme-attributes) from Emme's per-lane capacity for peak or daily time periods.
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
 
