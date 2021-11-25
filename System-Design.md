@@ -48,7 +48,7 @@ Loaded networks by time period are saved to:
 
 ## JEMnR
 
-The [JEMnR model](JEMnR) includes several components that can be enabled/disabled via settings, including the Commercial Vehicle Model, External Model, and University Model. Inputs are typically in CSV format, intermediate and final data is written to RData files. JEMnR saves output matrices to RData files, which are then converted to OMX matrices in the `WriteToOMX.R` script.
+The [JEMnR model](JEMnR) includes several components that can be enabled/disabled via settings, including the Commercial Vehicle Model, External Model, and University Model. Inputs are typically in CSV format, intermediate and final data is written to RData files. In inputsSave.R, the .OMX files are read in and converted to .ZMX.  Then they are further processed and saved as .RData.  In writeToOMX.r, the RData files are read in, processed and written out as .OMX files.
 
 ## Commercial Vehicle Model
 
