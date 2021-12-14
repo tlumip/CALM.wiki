@@ -12,11 +12,7 @@ These attributes were transferred from Emme (or created) to replicate Emme's tra
 
  - **EMME_HEADWAY** - headway, in minutes, from Emme network used in [Time Profiles](#time-profiles)
  - **EMME_DWELL** - dwell time, in minutes, from Emme network for each [Line Route Item](#line-routes)
- - **EMME_TTF_FACTOR** - factor from Emme network used in [Transit Time Functions](#transit-time-functions)
-
-## Stop Points and Stop Areas
-
-Stops, stop points, and stop areas define locations where boarding and alighting is allowed. These objects are connected to zones and walk links by walk connectors.
+ - **EMME_TTF_FACTOR** - factor from Emme network for each [Line Route Item](#line-routes), used in [Transit Time Functions](#transit-time-functions)
 
 ### Walk Connectors
 
@@ -62,8 +58,106 @@ Then the **Set Run and Dwell Times** procedure is run with these settings:
 
 ![](images/VISUM-transit-run-times.png)
 
-Link run times are set by converting `t0forPuT` (in minutes) to seconds.
+Link run times (in seconds) are set by converting `t0forPuT` (in minutes) to seconds.
 
-Stop dwell times are set by using the `EMME_DWELL` (likely actually in minutes) in seconds.
+Stop dwell times (in seconds) are set from the `EMME_DWELL` attribute.
 
 Although dwell times are likely represented in minutes, using `60 * EMME_DWELL` (converting to seconds) as the dwell time resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell times, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.
+
+## Adding a New Line or Route
+
+In VISUM, bus transit systems are based on an ordered list of stops along a route. Each bus route needs a Line object to set the course along network links to each stop. A line can have multiple line routes, which can be used to create 2 separate routes running in opposite directions (e.g., Northbound and Southbound). Lines can also have a single line route describing a full round trip.
+
+Open the input version file from the `template` or scenario folder. It is recommended to make a backup copy of the current version file when making network edits.
+
+When adding a new line or route, first ensure that the links on which the line will run exist in the network. Links along the route need to be open to the `b bus` transport system. Then add any necessary [stop points](#add-stop-points) along the new line or route. Stop points are the basis for creating line routes and need to exist before a new line route is added.
+
+There are a few way to add new line routes to a network:
+
+1. [Add a completely new Line](#add-a-line)
+2. [Create a new Line Route in the opposite direction of an existing route](#add-opposite-direction)
+3. [Create a new Line Route on an existing line](#add-a-line-route)
+
+### Add a Line
+
+Select the **Lines** network object to make it active, then click the plus sign in the Network Editor for Insert mode.
+
+VISUM asks whether to add a new Line or Line Route. Choose **Line** and click anywhere on the network to continue.
+
+![](images/VISUM-create-line-1.png)
+
+The Standard vehicle combination should be set to 1 bus.
+
+After creating the new Line object, follow directions for [adding a new Line Route](#add-a-line-route) to complete the process.
+
+### Add Opposite Direction
+
+To add a new Line Route in the opposite direction of an existing route, right-click the **Lines** network object, then open **Lists** and click on **Line Routes**.
+
+Right-click on the existing route and select **Create Opposite Direction**.
+
+![](images/VISUM-add-opposite-direction-1.png)
+
+Give the new route a name and select the opposite up/down direction. Up follows stops in their original ascending order while down follows stops in reverse order. The option to copy vehicle journeys is not necessary in this case as vehicle journeys are not used in Headway-based assignment.
+
+![](images/VISUM-add-opposite-direction-2.png)
+
+VISUM checks if links are open to the relevant transport system and reports any issues. This check could also indicate that the opposite route would run the wrong way on one-way links. Clicking OK will open links to the necessary transport system (b bus) anyway.
+
+![](images/VISUM-add-opposite-direction-3.png)
+
+
+### Add a Line Route
+
+Check that necessary [stop points](#add-stop-points) exist before adding a new line route.
+
+Select the **Lines** network object to make it active, then click the plus sign in the Network Editor for Insert mode.
+
+VISUM asks whether to add a new Line or Line Route. Choose **Line Route** and click anywhere on the network to continue.
+
+![](images/VISUM-add-line-route-1.png)
+
+Select the desired Line name, fill in a name for the new Line Route, and select the desired route direction, then click OK.
+
+VISUM opens the course editor window.
+
+To setup a route's course, click the stop point where the route will start and continue to click and drag the cursor along the route to the next stop(s). Click OK in the dialog box to save the route. VISUM may shift loops and turns to a more direct route, but this can be avoided by clicking to "fix" the last stop point, then continuing with the complex route.
+
+![](images/VISUM-add-line-route-2.png)
+
+### Add Stop Points
+
+To add Stop Points, click the **Stop Points** network object to make it active, then click the plus sign in the Network Editor for Insert mode.
+
+Click on any node or along any link to add a stop point. Stop points on nodes are sufficient for a travel demand modeling application. The b bus transport system should be allowed at the stop by default. No other attributes are necessary. VISUM automatically creates a stop area and a stop object associated with the new stop point.
+
+Link-based stop points can be placed on the near- or far-side of intersections, even to a specified distance from the intersection. This specificity is only necessary for transit operations planning or when the user plans to export the transit network for GPS or GTFS applications where the exact stop location is needed. Additionally, the VISUM manual recommends starting and ending line routes at stop points on nodes.
+
+## Modifying existing Lines and Stops
+
+### Delete a Stop Point
+
+Click on the **Stop Points** network object to activate it. In Edit mode (normal cursor), right-click a stop point and select Delete. VISUM will warn the user if this change will affect a line route that allows boarding/alighting at this stop point.
+
+### Add a Stop or Edit Route
+
+Adding a stop point along an existing line route will not automatically add this stop to the line route. Whether adding a stop along the same course or changing the course, follow these steps to update the course to add or remove stops from the route. As with adding a new route, add stop points and open the links used to the b bus transport system first. 
+
+Select the **Lines** network object to make it active. On the dialog box listing lines, choose the **Line Routes** radio button. Right-click on the line route and select **Edit Course**.
+
+![](images/VISUM-edit-line-route-1.png)
+
+The line route course and stop points are highlighted in red.
+
+![](images/VISUM-edit-line-route-2.png)
+
+Clicking and dragging on a given stop point might affect the entire course. To re-route a small section, click on a stop point to "fix" it in place before the re-route and click on another stop point to "fix" it in place after the re-route, then click and drag on the line between these points to adjust the course. This avoids unintended course edits. Click to finish the course edit.
+
+![](images/VISUM-edit-line-route-3.png)
+
+
+## PTV Training
+
+PTV offers a demonstration of adding new transit line routes on YouTube:
+
+[Getting to Know PTV Visum - Episode 4: Network Management at 14:40](https://youtu.be/7G1vxbsVd-A?t=880)

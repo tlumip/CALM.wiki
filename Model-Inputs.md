@@ -20,7 +20,8 @@ Traffic Analysis Zone (TAZ) data is stored in 3 CSV files:
 |taz_census.csv          |JEMnR TAZs                | inputs/         | CSV       | [Link](#taz-data-dictionary) |
 |tazData.csv             |University model TAZs     | unimodel/       | CSV       | [Link](#university-taz-data-dictionary) |
 
-To update TAZ data for a scenario run, all 3 files must be updated and any existing copies of `SynPop_StdLst.RData` and `SynPop_StdFacLst.RData` in the `inputs` folder need to be deleted before running. Not doing this can result in TAZ data being overwritten by older data.
+~~To update TAZ data for a scenario run, all 3 files must be updated and any existing copies of `SynPop_StdLst.RData` and `SynPop_StdFacLst.RData` in the `inputs` folder need to be deleted before running. Not doing this can result in TAZ data being overwritten by older data.~~
+(To be updated by ODOT)
 
 ### Zone IDs
 
@@ -40,7 +41,7 @@ To update TAZ data for a scenario run, all 3 files must be updated and any exist
 
 ## Networks
 
-The [highway network](Auto-Network) and [transit routes](Transit-Network) are stored in the input VISUM version file (`visum/CALM.ver`).
+The [highway network](Auto-Network) and [transit routes](Transit-Network) are stored in the input VISUM version file.
 
 ## JEMnR Inputs
 

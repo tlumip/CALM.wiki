@@ -12,22 +12,22 @@ OMX matrices from VISUM are identified by a matrix number, which shifts from the
 
 | OMX File | VISUM Skim Name | OMX Matrix Number | JEMnR Matrix | Emme Matrix Number | Description |
 |:--------:|:---:|:---------------:|:--:|:------------------:|:-----------:|
-| prt_daily_skim.omx | Trip Distance a | 3 in first iteration, then 5 | autoDist | mf21 | Auto distance skim |
-| put_daily_skim.omx | Journey distance PuT | 9, then 10 | tranDist | mf24 | Transit distance skim |
-| bike_skim.omx      | Trip distance Bike | 1 | bikeDist | mf23 | Bike distance skim |
-| walk_skim.omx      | Trip distance Walk | 1 | walkDist | mf22 | Walk distance skim |
-| prt_peak_skim.omx | t0 a | 1 | autoTimepeakdriveAlone, autoTimepeakdrivePass, autoTimepeakpass | mf20 | Peak Auto time  |
-| prt_daily_skim.omx | t0 a | 1 | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak Auto time  |
-| put_peak_skim.omx | In-vehicle time PuT | 1, then 2 | ivTimepeakbusWalk | mf9 | Peak In-vehicle time skim for Bus walk mode |
-| put_peak_skim.omx | Walk time PuT | 5, then 6 | walkTimepeakbusWalk | mf10 | Peak Walk time skim for Bus walk mode |
-| put_peak_skim.omx | Origin wait time PuT | 3, then 4 | waitTimeApeakbusWalk | mf11 | Peak First wait time skim for Bus walk mode |
-| put_peak_skim.omx | Transfer wait time PuT | 4, then 5 | waitTimeBpeakbusWalk | mf12 | Peak Second (transfer) wait time skim for Bus walk mode |
-| put_peak_skim.omx | Number of transfers PuT | 8, then 9 | boardingspeakbusWalk | mf14 | Peak Transfers skim for Bus walk mode |
-| put_daily_skim.omx | In-vehicle time PuT | 1, then 2 | ivTimeoffPeakbusWalk | mf9 | Off-peak In-vehicle time skim for Bus walk mode |
-| put_daily_skim.omx | Walk time PuT | 5, then 6 | walkTimeoffPeakbusWalk | mf10 | Off-peak Walk time skim for Bus walk mode |
-| put_daily_skim.omx | Origin wait time PuT | 3, then 4 | waitTimeAoffPeakbusWalk | mf11 | Off-peak First wait time skim for Bus walk mode |
-| put_daily_skim.omx | Transfer wait time PuT | 4, then 5 | waitTimeBoffPeakbusWalk | mf12 | Off-peak Second (transfer) wait time skim for Bus walk mode |
-| put_daily_skim.omx | Number of transfers PuT | 8, then 9 | boardingsoffPeakbusWalk | mf14 | Off-peak Transfers skim for Bus walk mode |
+| daily_skim.omx | Trip Distance a | 3 in first iteration, then 5 | autoDist | mf21 | Auto distance skim |
+| daily_skim.omx | Journey distance PuT | 12, then 14 | tranDist | mf24 | Transit distance skim |
+| bike_skim.omx  | Trip distance Bike | 1 | bikeDist | mf23 | Bike distance skim |
+| walk_skim.omx  | Trip distance Walk | 1 | walkDist | mf22 | Walk distance skim |
+| peak_skim.omx | tCur a | 2, then 4 | autoTimepeakdriveAlone, autoTimepeakdrivePass, autoTimepeakpass | mf20 | Peak Auto time  |
+| daily_skim.omx | tCur a | 2, then 4 | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak Auto time  |
+| peak_skim.omx | In-vehicle time PuT | 4, then 6 | ivTimepeakbusWalk | mf9 | Peak In-vehicle time skim for Bus walk mode |
+| peak_skim.omx | Walk time PuT | 8, then 10 | walkTimepeakbusWalk | mf10 | Peak Walk time skim for Bus walk mode |
+| peak_skim.omx | Origin wait time PuT | 6, then 8 | waitTimeApeakbusWalk | mf11 | Peak First wait time skim for Bus walk mode |
+| peak_skim.omx | Transfer wait time PuT | 7, then 9 | waitTimeBpeakbusWalk | mf12 | Peak Second (transfer) wait time skim for Bus walk mode |
+| peak_skim.omx | Number of transfers PuT | 11, then 13 | boardingspeakbusWalk | mf14 | Peak Transfers skim for Bus walk mode |
+| daily_skim.omx | In-vehicle time PuT | 4, then 6 | ivTimeoffPeakbusWalk | mf9 | Off-peak In-vehicle time skim for Bus walk mode |
+| daily_skim.omx | Walk time PuT | 8, then 10 | walkTimeoffPeakbusWalk | mf10 | Off-peak Walk time skim for Bus walk mode |
+| daily_skim.omx | Origin wait time PuT | 6, then 8 | waitTimeAoffPeakbusWalk | mf11 | Off-peak First wait time skim for Bus walk mode |
+| daily_skim.omx | Transfer wait time PuT | 7, then 9 | waitTimeBoffPeakbusWalk | mf12 | Off-peak Second (transfer) wait time skim for Bus walk mode |
+| daily_skim.omx | Number of transfers PuT | 11, then 13 | boardingsoffPeakbusWalk | mf14 | Off-peak Transfers skim for Bus walk mode |
 
 Because the peak and off-peak Emme matrix numbers are the same for both transit time period skims, the off-peak (daily) skims will overwrite the peak skims for the University model.
 
@@ -51,8 +51,8 @@ The University model outputs in CSV format can be found in `/unimodel/outputs`. 
 
 | File | Description | Data Dictionary |
 |------|-------------|-----------------|
-| householdsOut.csv | stores the University model's synthetic population household table | [Link](#university-household-table) |
-| personsOut.csv | describes each person in each synthetic household | [Link](#university-person-table) |
+| householdsOut.csv | stores the University model's output household table | [Link](#university-households-out-table) |
+| personsOut.csv | describes each person in each synthetic household | [Link](#university-persons-out-table) |
 | workersByOccupationAndTAZ.csv | lists the total employment by occupation for each TAZ | [Link](#university-workers-by-occupation-table) |
 | trips.csv | lists each trip generated by the model | [Link](#university-trips-table) |
 | tours.csv | lists all tours generated by the model | [Link](#university-tours-table) |
@@ -69,8 +69,14 @@ To calculate total model mode share with trips from the University model, the nu
 
 ## Loaded VISUM Networks
 
-VISUM output networks are located in `/outputs/networks` and include auto and transit assignments by time of day, depending on settings. Model results from assignment are stored in these VISUM objects:
+VISUM output networks are located in `/outputs/networks` and include auto and transit assignments by time of day, depending on settings:
 
+-  `Assignment_daily.ver` contains Auto and Transit assignment results for the full day ("off-peak" transit if runPeakOffPeakTransitAssignment setting is enabled)
+-  `Assignment_peak.ver` always contains peak Auto assignment results for the PM Peak period. It will also contain peak Transit assignment results if runPeakOffPeakTransitAssignment setting is enabled.
+
+The output version files contain these commonly used outputs:
+- Demand and Skim matrices
+- Flow bundles for auto and transit assignments
 - Links: Auto volumes, transit volumes by link, link travel time and delay, VMT and VHT
 - Line Routes: transit boardings by line
 - Line Route Items: transit boardings by stop
@@ -79,11 +85,11 @@ VISUM output networks are located in `/outputs/networks` and include auto and tr
 
 R version 3.4.1 is an older version than what may be installed for general use. It is important to note that this version of R reads and writes an older format of RData files. R 3.5 and newer versions can read this older format, but do not write in this format by default. Therefore, modifying RData files in a newer version of R can cause errors if these are meant to be read in R 3.4.1.
 
-A workaround, if necessary, is to point RStudio to R 3.4.1 by clicking on **Tools > Global Options** in the top toolbar. Then click **Change** next to the R Version setting. In the dialog box, click the radio button for **Choose a specific version of R**, then click **Browse** and look for the dependencies folder. Select the R 3.4.1 folder.
+A workaround, if necessary, is to point RStudio to R version 3.4.1 by clicking on **Tools > Global Options** in the top toolbar. Then click **Change** next to the R Version setting. In the dialog box, click the radio button for **Choose a specific version of R**, then click **Browse** and look for the dependencies folder. Select the R 3.4.1 folder.
 
 ## Output File Data Dictionaries
 
-### University Household table
+### University Households Out table
 
 | Attribute | Definition |
 |-----------|------------|
@@ -100,7 +106,7 @@ A workaround, if necessary, is to point RStudio to R 3.4.1 by clicking on **Tool
 | expansionFactor | Household expansion factor |
 
 
-### University Person table
+### University Persons Out table
 
 | Attribute | Definition |
 |-----------|------------|

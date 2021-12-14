@@ -1,6 +1,12 @@
 The University model is a tour-based model representing the travel decisions of university students, faculty, and staff. It also models parking lot choice based on the number and costs of parking spaces allocated to students, staff, and visitors.
 
+## Model Flow
+
+The University model, if the RunUniversityModel setting is enabled, is run (in Java) from the JEMnR R scripts via a batch file, which specifies the model paths and launches the Java executable. [VISUM skims](Model-Outputs#skims-and-demand-matrices) in OMX format are first converted to ZMX format, which the University model can read without modifications, and saved to the `unimodel/emmemat` folder. The model outputs a trips table to `unimodel/outputs` in CSV format, which JEMnR then processes into a matrix and saves as an RData file.  
+
 ## Inputs and Parameters
+
+Prior to running the University model, JEMnR splits the model population into two sets: a university population, whose travel decisions are made by the university model, and a general population whose travel decisions are modeled by JEMnR. 
 
 The University model uses its own TAZ data file and several Utility Expression Calculator (UEC) files, which specify how matrix and zonal inputs are used in the model.
 
@@ -11,7 +17,6 @@ Skim matrices provided to the University model from VISUM and JEMnR are listed o
 For example, while looking into University model errors, we found that bike and walk distance skims were not used in calculating zone-to-zone bike and walk travel time in the University Model.
 
 ![](images/University-bike-walk-skim.png)
-
 
 Instead, the UEC entries above show skimmed auto distance is multiplied by the speed in minutes per mile to calculate travel time in minutes. (20 minutes per mile for a 3mph walk speed, 6 minutes per mile for a 10 mph bike speed)
 
@@ -45,11 +50,7 @@ This line was added to the University tab in `/unimodel/ctlfiles/UniversityTourM
 
 The calibrated values are the result of an iterative process. Initially, the values on this line are the natural log of the target mode share for University model trips (from the Emme model) divided by the current mode share. After updating the UEC, the model is run again and new adjustments are calculated using current mode shares from the latest run. The number used in the UEC is the sum of the adjustments from each iteration, so that the 2nd iteration uses the sum of adjustments from iterations 1 and 2 and so on.
 
-## Model Flow
 
-The University model, if enabled, is run from the JEMnR R scripts via a batch file, which specifies the model paths and launches the Java executable. [VISUM skims](Model-Outputs#skims-and-demand-matrices) in OMX format are first converted to ZMX format, which the University model can read without modifications, and saved to the `unimodel/emmemat` folder. The model outputs a trip table in CSV format, which is processed into a matrix and saved as an RData file.
-
-See the [model flow diagram](System-Design#model-flow) for the full model flow.  
 
 ## Documentation
 
