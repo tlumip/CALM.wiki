@@ -84,7 +84,7 @@ Select the **Lines** network object to make it active, then click the plus sign 
 
 VISUM asks whether to add a new Line or Line Route. Choose **Line** and click anywhere on the network to continue.
 
-![](images/VISUM-create-line-1.png)
+![](images/VISUM-transit-create-line-1.png)
 
 The Standard vehicle combination should be set to 1 bus.
 
@@ -96,15 +96,15 @@ To add a new Line Route in the opposite direction of an existing route, right-cl
 
 Right-click on the existing route and select **Create Opposite Direction**.
 
-![](images/VISUM-add-opposite-direction-1.png)
+![](images/VISUM-transit-add-opposite-direction-1.png)
 
 Give the new route a name and select the opposite up/down direction. Up follows stops in their original ascending order while down follows stops in reverse order. The option to copy vehicle journeys is not necessary in this case as vehicle journeys are not used in Headway-based assignment.
 
-![](images/VISUM-add-opposite-direction-2.png)
+![](images/VISUM-transit-add-opposite-direction-2.png)
 
 VISUM checks if links are open to the relevant transport system and reports any issues. This check could also indicate that the opposite route would run the wrong way on one-way links. Clicking OK will open links to the necessary transport system (b bus) anyway.
 
-![](images/VISUM-add-opposite-direction-3.png)
+![](images/VISUM-transit-add-opposite-direction-3.png)
 
 
 ### Add a Line Route
@@ -115,7 +115,7 @@ Select the **Lines** network object to make it active, then click the plus sign 
 
 VISUM asks whether to add a new Line or Line Route. Choose **Line Route** and click anywhere on the network to continue.
 
-![](images/VISUM-add-line-route-1.png)
+![](images/VISUM-transit-add-line-route-1.png)
 
 Select the desired Line name, fill in a name for the new Line Route, and select the desired route direction, then click OK.
 
@@ -123,7 +123,7 @@ VISUM opens the course editor window.
 
 To setup a route's course, click the stop point where the route will start and continue to click and drag the cursor along the route to the next stop(s). Click OK in the dialog box to save the route. VISUM may shift loops and turns to a more direct route, but this can be avoided by clicking to "fix" the last stop point, then continuing with the complex route.
 
-![](images/VISUM-add-line-route-2.png)
+![](images/VISUM-transit-add-line-route-2.png)
 
 ### Add Stop Points
 
@@ -141,19 +141,19 @@ Click on the **Stop Points** network object to activate it. In Edit mode (normal
 
 ### Add a Stop or Edit Route
 
-Adding a stop point along an existing line route will not automatically add this stop to the line route. Whether adding a stop along the same course or changing the course, follow these steps to update the course to add or remove stops from the route. As with adding a new route, add stop points and open the links used to the b bus transport system first. 
+Adding a stop point along an existing line route will not automatically add this stop to the line route. Whether adding a stop along the same course or changing the course, follow these steps to update the course to add or remove stops from the route. As with adding a new route, add stop points and open the links used to the b bus transport system first.
 
 Select the **Lines** network object to make it active. On the dialog box listing lines, choose the **Line Routes** radio button. Right-click on the line route and select **Edit Course**.
 
-![](images/VISUM-edit-line-route-1.png)
+![](images/VISUM-transit-edit-line-route-1.png)
 
 The line route course and stop points are highlighted in red.
 
-![](images/VISUM-edit-line-route-2.png)
+![](images/VISUM-transit-edit-line-route-2.png)
 
 Clicking and dragging on a given stop point might affect the entire course. To re-route a small section, click on a stop point to "fix" it in place before the re-route and click on another stop point to "fix" it in place after the re-route, then click and drag on the line between these points to adjust the course. This avoids unintended course edits. Click to finish the course edit.
 
-![](images/VISUM-edit-line-route-3.png)
+![](images/VISUM-transit-edit-line-route-3.png)
 
 
 ## PTV Training
