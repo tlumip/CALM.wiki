@@ -14,16 +14,6 @@ These attributes were transferred from Emme (or created) to replicate Emme's tra
  - **EMME_DWELL** - dwell time, in minutes, from Emme network for each [Line Route Item](#line-routes)
  - **EMME_TTF_FACTOR** - factor from Emme network for each [Line Route Item](#line-routes), used in [Transit Time Functions](#transit-time-functions)
 
-### Walk Connectors
-
-Walk connectors are used to create paths to and from transit stops. These are required to access the transit system from zones when VISUM assignment settings do not allow using other walk links to access transit stops.
-
-Walk speeds on these connectors are typically set at 3 mph, but [Centroid Connector times](Auto-Network#centroid-connector-times) may be updated manually per connector.
-
-As calibrated to match skimming and assignment in Emme, the CALM model currently does not allow walking between zones to access transit stops. This setting can be found in the general procedure sequence settings in `/visum/procedures/put_skim.xml` and `put_assignment.xml` under PuT Settings > Assignment > Walk Links.
-
-![](images/VISUM-transit-walk-links.png)
-
 ## Line Routes
 
 Line Routes define each transit route as an ordered list of stops and route points. Each line has at least one line route, but may have more than one. Line Routes have their own attributes, such as the name of the route, and a time profile. Additionally, Line Routes have items that are segments between stops. The Line Route Items hold information about dwell time, boardings, alightings, and continuing passengers.
@@ -63,6 +53,22 @@ Link run times (in seconds) are set by converting `t0forPuT` (in minutes) to sec
 Stop dwell times (in seconds) are set from the `EMME_DWELL` attribute.
 
 Although dwell times are likely represented in minutes, using `60 * EMME_DWELL` (converting to seconds) as the dwell time resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell times, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.
+
+## Walk Connectors and Walk Search
+
+Connectors open to the WalkToTransit (w) mode create direct paths to stop points from TAZs to access transit via the PuTWalk mode. If a connector between the zone and an adjacent stop point exists, the walk time to access that stop is zero. Walking to transit stop points on links is also allowed if the link is open to the WalkToTransit (w) mode. In this case, walk time is calculated using the link distance and a walk speed of 3 mph.
+
+![](images/VISUM-transit-walk-connectors.png)
+
+Relevant walk settings are found in the general procedure sequence settings under PuT Settings > Assignment > Walk Links.
+
+![](images/VISUM-transit-walk-links.png)
+
+As calibrated to match skimming and assignment in Emme, the CALM model currently does not allow walking between zones (without boarding any transit) via the WalkToTransit mode. Setting this to **Walk links between zones not permitted** prevents ideal walk trips from being allocated to the transit mode. Instead, the PuT skim reflects the best path using transit and the Walk skim reflects the best walking path.
+
+Links open to the WalkToTransit mode also permit transfers between transit stop points. At minimum, WalkToTransit should be permitted on links that connect stops within downtown transit hubs or where multiple transit lines are accessible within a few blocks. All links that allow the Walk mode are currently also set to allow WalkToTransit. If WalkToTransit is not allowed on links, transfers can only occur at stop points (nodes) served by multiple line routes.
+
+The **Walk links within a stop** setting applies to transfers between stop areas of the same stop. The **Search without restrictions** setting allows Visum to search for all possible paths between the stops, including using access nodes. **Do not permit search via access node** searches for walk paths without using access nodes. Access nodes are typically used for transit systems that do not use the street network. A third option, **No search, use the matrix as specified** uses an asserted matrix of transfer times between stops rather than searching the network.
 
 ## Adding a New Line or Route
 
