@@ -56,7 +56,7 @@ Although dwell times are likely represented in minutes, using `60 * EMME_DWELL` 
 
 ## Walk Connectors and Walk Search
 
-Connectors open to the WalkToTransit (w) mode create direct paths to stop points from TAZs to access transit via the PuTWalk mode. If a connector between the zone and an adjacent stop point exists, the walk time to access that stop is zero. Walking to transit stop points on links is also allowed if the link is open to the WalkToTransit (w) mode. In this case, walk time is calculated using the link distance and a walk speed of 3 mph.
+Connectors open to the WalkToTransit (w) mode create direct paths to stop points from TAZs to access transit via the PuTWalk mode. Walking to transit stop points on links is also allowed if the link is open to the WalkToTransit (w) mode. Walk times on connectors and links are calculated using the link distance and a walk speed of 3 mph.
 
 This image shows connectors (red) and links (black) where WalkToTransit is allowed:
 
