@@ -43,7 +43,6 @@ Loaded networks by time period are saved to:
  ```
  /scenario/outputs/networks/Assignment_daily.ver
  /scenario/outputs/networks/Assignment_peak.ver - Always auto, transit if enabled
- /scenario/outputs/networks/Assignment_offpeak.ver - Transit if enabled
  ```
 
 ## JEMnR
@@ -56,7 +55,7 @@ The [Commercial Vehicle Model](Commercial-Vehicle-Model) is responsible for mode
 
 ## University Model
 
-The [University Model](University-Model) is a Java-based program implemented in the CT-RAMP framework run from within the JEMnR R scripts. It is a tour-based model that estimates the travel behavior of OSU students, faculty, and staff.
+The [University Model](University-Model) is a Java-based program implemented with the Common Modeling Framework run from within the JEMnR R scripts. It is a tour-based model that estimates the travel behavior of OSU students, faculty, and staff.
 
 ## External Model
 
