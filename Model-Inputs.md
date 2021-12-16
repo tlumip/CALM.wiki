@@ -55,14 +55,14 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 
 ## University Model Inputs
 
-| File Name              | Description              | Folder Location | File Type | Data Dictionary |
-|:----------------------:|:------------------------:|:---------------:|:---------:|:---------------:|
-|ss11pRVMPOwithzeros.csv |2011 ACS PUMS Person File | unimodel/       | CSV       | [Link](#university-pums-files)         |
-|ss11hRVMPOwithzeros.csv |2011 ACS PUMS Household File | unimodel/       | CSV       | [Link](#university-pums-files)             |
-|persons.csv             |Synthetic population person file | unimodel/       | CSV       | [Link](#university-person-file)            |
-|households.csv          |Synthetic population household file | unimodel/       | CSV       | [Link](#university-household-file)             |
-|tazData.csv             |University model TAZs | unimodel/       | CSV       | [Link](#university-taz-data-dictionary)    |
-|Parking_Capacity.csv    |Parking Capacity data file | unimodel/       | CSV       | [Link](#university-parking-capacity-data-dictionary) |
+| File Name              | File Name Property | Description              | Folder Location | File Type | Data Dictionary |
+|:----------------------:|:----:|:------------------------:|:---------------:|:---------:|:---------------:|
+|ss11pRVMPOwithzeros.csv |GroupQuartersPopulation.PUMS.PersonFile|2011 ACS PUMS Person File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. | unimodel/       | CSV       | [Link](#pums-person-file-fields)         |
+|ss11hRVMPOwithzeros.csv |GroupQuartersPopulation.PUMS.HouseholdFile|2011 ACS PUMS Household File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. | unimodel/       | CSV       | [Link](#pums-household-file-fields)             |
+|persons.csv             ||Synthetic population person file; year-specific or land-use scenario specific. | unimodel/       | CSV       | [Link](#university-synthetic-person-output-file)            |
+|households.csv          ||Synthetic population household file; year-specific or land-use scenario specific. | unimodel/       | CSV       | [Link](#university-synthetic-household-output-file)             |
+|tazData.csv             ||University model TAZs | unimodel/       | CSV       | [Link](#university-taz-data-dictionary)    |
+|Parking_Capacity.csv    ||Parking Capacity data file | unimodel/       | CSV       | [Link](#university-parking-capacity-data-dictionary) |
 
 ## Commercial Vehicle Model Inputs
 
@@ -240,57 +240,96 @@ Directional/time-of-day factors for park-and-ride vehicle mode class by trip pur
 
 Daily (or peak and off-peak) park-and-ride trips are multiplied by these factors to create PA and AP vehicle matrices. The `/peaking/<ToD>pandrBusVehicle` matrix is the sum of the PA and transposed AP matrix. Daily AP + PA factors equal 1, but PM peak (pm1) do not sum to 1. PM trips are a subset of daily trips.
 
-### University PUMS Files
+### PUMS Household File Fields
+The following table describes the format of the PUMS household table which is an input to the CALM university model. Note that only the fields used by the model have been described in this table.
 
-The University model requires both disaggregate households and persons files created by an outside population synthesis model (PopSynIII) plus PUMS files used to generate the group quarters and university faculty/staff population.
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|SERIALNO	  |Original serial number in the PUMS sample |                             |
+|TYPE	      |Type of unit | 1=Housing unit, 2=Institutional group quarters, 3=Non-institutional group quarters. This file is used to create the non-institutional group quarters population. Therefore, only TYPE=3 records are used by the University Model. The user can choose to perform this filtering beforehand|
+|VEH	      |Number of autos  |                             |
 
-The PUMS person and household files are for Public Use Microdata Area (PUMA) 600, Linn and Benton counties in Oregon. PUMS data files, variables, and codes can be found at the Census Bureau [PUMS website](https://www.census.gov/programs-surveys/acs/microdata/documentation.html).
 
-The file path to the person and household files are stored in the [University model properties file](https://github.com/tlumip/CALM/blob/0e9a1d70e1d5be602596a5fe22053a8715c363e3/template/unimodel/ctlfiles/tpau_tbm.properties#L71-L72), which should be updated if these file names change.
+### PUMS Person File Fields
+The following table describes the format of the PUMS person table which is an input to the CALM university model. Note that these are the mandatory fields required for a successful model run. Adding more fields besides these, does not affect the model results.
 
-### University Person File
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|SERIALNO	  |Original serial number in the PUMS sample |                             |
+|RELP	      |Relationship to the reference person | 0=Reference person, 1=Husband/wife, 2=Son/daughter, 3=Brother/sister, 4=Father/mother, 5=Grandchild, 6=In-law, 7=Other relative, 8=Roomer,boarder, 9=Housemate,roommate, 10=Unmarried partner, 11=Foster child, 12=Other nonrelative, 13=Institutionalized group quarters population, 14=Noninstitutionalized group quarters population|
+|PINCP	      |Total person's income (signed) in 2010 dollars|                             |
+|PWGTP	      |Person's weight              |                             |
+|AGEP	      |Person age                   |Number of years              |
+|ESR	      |Employment status recode (1,2,4,5 identify worker) |0=less than 16 years old/did not work, 1=Civilian employed, at work, 2 =Civilian employed, with a job but not at work, 3=Unemployed, 4=Armed forces, at work, 5=Armed forces, with a job but not at work, 6=Not in labor force |
+|SEX	      |Gender                       |1=male, 2=female             |
+|SCHG	      |School grade attending       |0=under 3 years or not enrolled, 1=Nursery school or preschool, 2=Kindergarten, 3=Grade 1 to grade 4, 4=Grade 5 to grade 8, 5=Grade 9 to grade 12, 6=College undergraduate, 7=Graduate or professional school                             |
+|WKHP	      |Hours worked per week        |Number of hours. Note that worker with WKHP > 30 are tagged as full-time workers  |
 
-The University disaggregate persons file comes from an outside population synthesis process (PopSynIII).
+### University Synthetic Person Output File
 
-| Attribute | Definition |
-|-----------|------------|
-|HHID | Unique household ID |
-|PERID | Unique person ID |
-|TEMPID | Unexpanded household ID |
-|REGION | District code (MPO Region) in which HH is located |
-|PUMA | PUMA code for HH record |
-|TAZ | TAZ code in which HH is located (Non-Sequential JEMnR TAZ) |
-|MAZ | MAZ code in which HH is located (Sequential JEMnR TAZ) |
-|WGTP | Housing Weight |
-|FINALPUMSID | Person ID generated during population synthesis |
-|FINALWEIGHT | Identical to FINALWEIGHT in household file (not used) |
-|N | Identical to N in household file (not used) |
-|SPORDER | Person number in HH |
-|EMPLOYED | Is person employed 0 = not employed, 1 = employed |
-|OCCP | Occupation code for this person (see Table F-16) |
-|UofOTag | University student record identifier |
-| * | _Other PUMS Person fields specified in PopSyn SQL scripts_ |
+The University disaggregate persons file comes from an outside population synthesis process (PopSynIII). The fields marked with an asterisk are produced by the Population Synthesizer software but not read by the CALM university model.
 
-### University Household File
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|tempId*      |Temporary household ID of the unexpanded household sample |                             |
+|REGION*      |Region ID                    | 1                           |
+|PUMA*        |PUMA ID                      | 600                         |
+|taz          |CALM TAZ ID                  | Total 930 zones. IDs go from 100 to 1293                 |
+|maz          |MAZ IDs are a copy of sequential TAZ IDs used in CALM Population Synthesizer| Sequential IDs go from 1 to 930   |
+|WGTP*        |Initial PUMS weight of the household in the PUMS sample |                             |
+|finalPumsId* |Temporary Population Synthesizer household ID |                             |
+|finalweight* |Final Population Synthesizer weight |                             |
+|sporder      |Person number within a household |                             |
+|agep         |Person age                   |Number of years              |
+|relp         |Relationship to the reference person | 0=Reference person, 1=Husband/wife, 2=Son/daughter, 3=Brother/sister, 4=Father/mother, 5=Grandchild, 6=In-law, 7=Other relative, 8=Roomer,boarder, 9=Housemate,roommate, 10=Unmarried partner, 11=Foster child, 12=Other nonrelative |
+|employed     |Recoded from ESR             |0=unemployed, 1=employed     |
+|occp         |Person occupation class      |1=Management of business, science, and the arts; 2=White collar jobs; 3=Blue collar; 4=Sales and Office; 5=Natural resource extraction, construction, and maintenance; 6=Production, transportation, material moving; 7=Military occupation; 8=Protective service occupations |
+|sex          |Gender                       |1=male, 2=female             |
+|esr          |Employment status recode (1,2,4,5 identify worker) | -9=less than 16 years old/did not work, 1=Civilian employed, at work, 2 =Civilian employed, with a job but not at work, 3=Unemployed, 4=Armed forces, at work, 5=Armed forces, with a job but not at work, 6=Not in labor force                            |
+|wkw          |Weeks worked in past 12 months (less than 27 is part-time)|-9= less than 16 years old/did not work, 1=50 to 52, 2=48 to 49, 3 =40 to 47, 4=27 to 39, 5=14 to 26, 6=less than 14 |
+|wkhp         |Hours worked per week (less than 35 is part-time) |Number of hours   |
+|mil          |Military indicator           |-9 = less than 17 years old, 1 = Yes, now on active duty, 2 = Yes, on active duty during the last 12 months, but not now, 3 = Yes, on active duty in the past, but not during the last 12 months, 4 = No, training for Reserves/National Guard only, 5 = No, never served in the military                             |
+|schg         |School grade attending       |-9=under 3 years or not enrolled, 1=Nursery school or preschool, 2=Kindergarten, 3=Grade 1 to grade 4, 4=Grade 5 to grade 8, 5=Grade 9 to grade 12, 6=College undergraduate, 7=Graduate or professional school     |
+|schl         |Educational attainment       | -9=Under 3 years,1=No schooling completed, 2=Nursery school to 4th grade, 3=5th grade or 6th grade, 4=7th grade or 8th grade, 5=9th grade, 6=10th grade, 7=11th grade, 8=12th grade, no diploma, 9=High school graduate, 10=Some college, but less than 1 year,11=One or more years of college, no degree, 12=Associate degree, 13=Bachelor’s degree,14=Master’s degree, 15=Professional degree, 16=Doctorate degree |
+|UofOTag      |University of Oregon tag     |0: Not a student, >0: Major university student  |
+|indp02*      |Industry 2002 recode         |                             |
+|indp07*      |Industry 2002 recode         |                             |
+|occp02*      |Occupation 2002 recode       |                             |
+|occp10*      |Occupation 2010 recode       |                             |
+|n*       	  |Expansion ID of household    |1 - final weight of unexpanded household record |
+|PERID        |Final sequential person ID   |                             |
+|HHID         |Final sequential household ID|                             |
+|tract*       |Tract ID. Sequential Tract ID used in CALM Population Synthesizer. |  Goes from 1 to 35 |
 
-The University disaggregate households file comes from an outside population synthesis process (PopSynIII).
+### University Synthetic Household Output File
 
-| Attribute | Definition |
-|-----------|------------|
-|HHID | Unique household ID |
-|TEMPID | Unexpanded household ID |
-|REGION | District code (MPO Region) in which HH is located |
-|PUMA | PUMA code for HH record |
-|TAZ | TAZ code in which HH is located (Non-sequential JEMnR TAZ) |
-|MAZ | MAZ code in which HH is located (Sequential JEMnR TAZ) |
-|WGTP | Initial PUMS Housing Weight (not used) |
-|FINALPUMSID | HH ID generated during population synthesis |
-|FINALWEIGHT | Final HH weight generated during population synthesis (not used) |
-|SERIALNO | Unique housing PUMS record identifier |
-|N | Used to expand households after synthesis to create final synthetic population (not used) |
-|NWRKRS_ESR | Number of workers in the household |
-|HHINCADJ | Household income in 2010 inflation adjusted dollars |
-|* | _Other PUMS HH fields specified in PopSyn SQL scripts_ |
+The University disaggregate households file comes from an outside population synthesis process (PopSynIII). The fields marked with an asterisk are produced by the Population Synthesizer software but not read by the CALM university model.
+
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|tempId*      |Temporary household ID of the unexpanded household sample |                             |
+|REGION*      |Region ID                    | 1                           |
+|PUMA*        |PUMA ID                      | 600                         |
+|taz          |TAZ number                   | 100-1293                    |
+|maz          |MAZ number                   | 1-930                       |
+|WGTP*        |Initial PUMS weight of the household in the PUMS sample  | > 0                            |
+|finalPumsId* |Temporary Population Synthesizer household ID |                             |
+|finalweight* |Final Population Synthesizer weight |                             |
+|serialno*    |Original serial number in the PUMS sample |                             |
+|np           |Household size               |1-12          |
+|nwrkrs_esr   |Number of workers            |number of workers (ESR in [1,2,4,5])   |
+|hincp*       |Unadjusted household income  |In year of PUMS record       |
+|hhincAdj     |Household income             |In $2010 dollars             |
+|adjinc*      |PUMS Income adjustment factor |                             |
+|veh          |Number of autos in PUMS sample |                             |
+|hht          |Household/family type        |1=Married-couple family household, 2=Other family hh, Male householder, no wife,3=Other family hh, Female householder, no husband, 4=Nonfamily hh, Male householder, living alone, 5=Nonfamily hh, Male householder, not living alone,6=Nonfamily hh, Female householder, living alone, 7=Nonfamily hh, Female householder, not living alone |
+|bld          |units in structure           |1=Mobile home or trailer, 2=One-family house detached, 3=One-family house attached, 4=2 Apartments, 5=3-4 Apartments, 6=5-9 Apartments, 7=10-19 Apartments, 8=20-49 Apartments, 9=50 or more apartments, 10=Boat, RV, van, etc. |
+|type         |Type of unit                 |1=Housing unit, 2=Institutional group quarters, 3=Noninstitutional group quarters  |
+|npf          |Number of persons in family (unweighted) |-9=N/A (GQ/vacant/non-family household), 2-20 |
+|agehoh       |Age of household head        | >17                         |
+|n*       	  |Expansion ID of household    |1 - final weight of unexpanded household record |
+|HHID         |Final sequential household ID |                             |
+|tract*       |Tract ID. Sequential Tract ID used in CALM Population Synthesizer.  |  Goes from 1 to 35  |
 
 
 ### University TAZ Data Dictionary
@@ -336,7 +375,7 @@ Source: _[JEMnR Model User's Guide](https://github.com/tlumip/CALM/blob/main/_re
 
 ### University Parking Capacity Data Dictionary
 
-University parking lots are coded in the Parking_Capacity.csv file. Each row defines spaces in a TAZ by lot type and space type. There can be multiple kinds of lots or spaces allocated to different groups in a TAZ (many rows to one TAZ).
+University parking lots are coded in the Parking_Capacity.csv file. Each row defines spaces in a TAZ by lot type and space type. There can be multiple kinds of lots or spaces allocated to different groups in a TAZ (many rows to one TAZ). Informal lots are on-street spaces in non-university zones, to allow parking in a nearby neighborhood.
 
 | Attribute | Definition |
 |-----------|------------|
@@ -345,6 +384,16 @@ University parking lots are coded in the Parking_Capacity.csv file. Each row def
 | spaceType | 0 - Faculty/Staff<br/> 1 - Students<br/> 2 - Visitors  |
 | spaces | Number of Spaces |
 | terminalTime | Terminal Time (in minutes) |
+
+### University Parking Capacity Example
+
+| TAZ | informalLot | spaceType | spaces | terminalTime |
+|-----|-------------|-----------|--------|--------------|
+| 813 | 0           | 0         | 0      | 0.5          |
+| 813 | 0           | 1         | 0      | 0.5          |
+| 813 | 0           | 2         | 3000   | 0.5          |
+| 859 | 0           | 0         | 100    | 1.5          |
+| 859 | 0           | 1         | 100    | 1.5          |
 
 ### Commercial Vehicle Trip Production and Attraction Rates
 

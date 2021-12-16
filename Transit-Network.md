@@ -52,7 +52,7 @@ Link run times (in seconds) are set by converting `t0forPuT` (in minutes) to sec
 
 Stop dwell times (in seconds) are set from the `EMME_DWELL` attribute.
 
-Although dwell times are likely represented in minutes, using `60 * EMME_DWELL` (converting to seconds) as the dwell time resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell times, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.
+Although `EMME_DWELL` is likely in minutes, using `60 * EMME_DWELL` to convert to seconds resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell time, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.
 
 ## Walk Connectors and Walk Search
 
