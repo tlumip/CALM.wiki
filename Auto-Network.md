@@ -69,7 +69,7 @@ VISUM offers a global speed setting for centroid connector links with a default 
 In the centroid connectors list, the `Emme_Data1` variable is the connector speed in miles per hour transferred from Emme. The Connector Times procedure calculates connector times in seconds using this speed for autos:
 
 ```
-Auto connector speed = ([LENGTH]/[EMME_DATA1])*60*60
+Auto connector t0 = ([LENGTH]/[EMME_DATA1])*60*60
 ```
 
 Length (in miles) divided by speed (in miles per hour) yields travel time in hours, which is then multiplied by 60&times;60 to yield time in seconds.
