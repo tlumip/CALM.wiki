@@ -5,8 +5,13 @@ The following are critical link attributes the user must be aware of:
  - **TSysSet** - set of [allowed transportation systems/modes](#transport-systems-tsys)
  - **NumLanes** - number of lanes (in the direction of travel)
  - **PlanNo** - Visum's "Planning Number" attribute is used to hold the Functional Classification tag.  The following are the function classes used in JEMnR / CALM;
-    1. Interstate
-    2. Principle Arterial
+    - 1. Interstate
+    - 2. Principle Arterial
+    - 3. Minor Arterial
+    - 4. Collector
+    - 5. Local
+    - 30. Ramp
+    - 100. Non-Auto (bike/ped) link connection
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
  - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#capacity-capprt) from hourly per-lane capacity and number of lanes (NumLanes) as CapPrt is a cross-sectional capacity.
  - **CAPPERLANE** - Hourly per lane capacity.  Users update this field for scenarios that involve changes to capacity.  This field will update CapPrt as is described [below](#capacity-capprt).
