@@ -7,20 +7,10 @@ VISUM links have the following built-in attributes:
  - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes and determines the [VDF](#volume-delay-functions)
  - **TSysSet** - set of [allowed transportation systems/modes](#transport-systems-tsys)
  - **NumLanes** - number of lanes (in the direction of travel)
- - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#capacity-capprt) from hourly per-lane capacity.
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
-
-### Emme Attributes
-Some Emme attributes are carried over from the Emme network as VISUM user-defined attributes.
-
-| VISUM Attribute | Alias | Calculation |
-|-----------------|-------|-------------|
-| Emme_Data1 | FreeFlowSpeed | Auto connector speed = (Link Length/Emme_Data1)*60*60 (connectors only) |
-| Emme_Data2 | DailyPerLaneCap | _not used_ |
-| Emme_Data3 | PeakPerLaneCap | _not used_ |
-| CAPPERLANE | CAPPERLANE | [Capacity Calculation](#capacity-capprt) |
-
-VISUM connectors don't have a built-in speed attribute (V<sub>0</sub>PrT on links), so we use the Emme auto free-flow speed (Emme_Data1) in the `connector_times.xml` procedure.
+ - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#capacity-capprt) from hourly per-lane capacity and number of lanes (NumLanes) as CapPrt is a cross-sectional capacity.
+ - **CAPPERLANE** - Hourly per lane capacity.  Users update this field for scenarios that involve changes to capacity.  This field will update CapPrt as is described [below](#capacity-capprt).
+ - **T0ForPuT** - This is a user input that specifies a different (longer) link travel time for buses than autos - taking into account number of stops and dwell times.  In general this value should be the link travel time at auto speeds plus additional time penalties.  More instruction will be provided on this input in the future.
 
 ## Transport Systems (TSys)
 
@@ -64,7 +54,7 @@ In VISUM, VDFs are stored alongside the skimming and assignment procedure sequen
 
 ## Centroid Connector Times
 
-VISUM offers a global speed setting for centroid connector links with a default speed of 31 mph. Centroid connectors had individually-set custom speeds in the Emme implementation of CALM. To replicate this in VISUM, connector times (t0) can be calculated based on a per-connector speed variable.
+VISUM connectors don't have a built-in speed attribute (V<sub>0</sub>PrT on links), the treatment in Visum is to assume a global speed setting for centroid connector links (the default speed starts at 31 mph, but can be set at anything, typically 25 mph for Oregon models).  The the case of the Emme implementation of CALM, Centroid connectors have individually-set custom speeds. To replicate this in VISUM, connector times (t0) can be calculated based on a per-connector speed variable.
 
 In the centroid connectors list, the `Emme_Data1` variable is the connector speed in miles per hour transferred from Emme. The Connector Times procedure calculates connector times in seconds using this speed for autos:
 
