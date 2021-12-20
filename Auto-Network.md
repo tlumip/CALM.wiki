@@ -1,12 +1,12 @@
-The CALM auto network was [transferred from Emme](Network-Changes) to VISUM and contains 5,396 links representing Interstates, highways, and arterial roads in the region.
-
-## VISUM Link Attributes
-
-VISUM links have the following built-in attributes:
+## Link Attributes
+The following are critical link attributes the user must be aware of:
 
  - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes and determines the [VDF](#volume-delay-functions)
  - **TSysSet** - set of [allowed transportation systems/modes](#transport-systems-tsys)
  - **NumLanes** - number of lanes (in the direction of travel)
+ - **PlanNo** - Visum's "Planning Number" attribute is used to hold the Functional Classification tag.  The following are the function classes used in JEMnR / CALM;
+    1. Interstate
+    2. Principle Arterial
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
  - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#capacity-capprt) from hourly per-lane capacity and number of lanes (NumLanes) as CapPrt is a cross-sectional capacity.
  - **CAPPERLANE** - Hourly per lane capacity.  Users update this field for scenarios that involve changes to capacity.  This field will update CapPrt as is described [below](#capacity-capprt).
@@ -72,3 +72,7 @@ Walk and WalkToTransit connectors: t0 = ([LENGTH]/3)*60*60
 ```
 
 If `setConnectorTimes` in the [Settings file](Properties#Added-settings) is TRUE, the [connector_times.xml](https://github.com/RSGInc/CALM/blob/main/template/visum/procedures/connector_times.xml) procedure will run before skimming and assignment. The procedure can also be run on the input version file or times can be updated manually. If this is the case, disable the automated procedure by setting `setConnectorTimes` to FALSE.
+
+## Historic Network Build Context
+
+The CALM auto network was [transferred from Emme](Network-Changes) to VISUM and contains 5,396 links representing Interstates, highways, and arterial roads in the region.
