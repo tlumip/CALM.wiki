@@ -1,5 +1,3 @@
-The CALM transit network was [transferred from Emme](Network-Changes) to VISUM and contains 19 routes with 837 total stops.
-
 ## VISUM Transit Network Attributes
 VISUM links have the following built-in attributes that affect transit routing:
 
@@ -163,6 +161,9 @@ Clicking and dragging on a given stop point might affect the entire course. To r
 
 ![](images/VISUM-transit-edit-line-route-3.png)
 
+## Historic Network Build Context
+
+The CALM transit network was [transferred from Emme](Network-Changes) to VISUM and contains 19 routes with 837 total stops.
 
 ## PTV Training
 
