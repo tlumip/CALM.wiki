@@ -1,23 +1,32 @@
-## Visum Transit Network Attributes
-Visum offers several methods for implementing transit networks within travel demand models. The CALM implementation uses bus routes that run on model links and uses the Headway-based assignment method.
+## Visum Transit Modeling
 
-In Visum, transit lines and their [line routes](#line-routes) define the paths taken by transit vehicles. Transit travel times are determined by travel times on the links used by each route. Stops are defined by stop points at nodes along the route, which determines transit accessibility for each zone. Service frequency is determined by the headway between vehicle runs for each route, which influences wait times. Dwell time at each stop, which also affects in-vehicle time and total transit run times can also be provided as a constant or formula. Wait times are influenced by the headway and a selection of algorithms modeling various levels of user knowledge and behavior, such as the availability of real-time transit arrival information.
+Visum offers several methods for modeling public transit networks within travel demand models. The CALM implementation routes buses on model links and uses the Headway-based assignment method.
 
-Visum determines optimal paths between zones using transit routes, assigns the transit demand segment to transit modes, and stores detailed path leg information.
+In Visum, transit lines and their [line routes](#line-routes) define the paths taken by transit vehicles. Transit travel times are determined by travel times on the links used by each route.
+
+Stops are defined by stop points at nodes along the route. The density of stops and the number of available routes impact transit accessibility for each model zone.
+
+Service frequency is determined by the headway between vehicle runs for each route, which influences wait times. Dwell time at each stop, which also affects in-vehicle time and total transit run times is provided to the model as a constant or formula. Wait times are influenced by the headway and a selection of algorithms modeling various levels of user knowledge and behavior, such as the availability of real-time transit arrival information.
+
+Visum uses these time and accessibility components to determine optimal paths between zones using transit routes, then the software assigns the transit demand segment to transit modes and stores detailed path leg information.
 
 To migrate CALM to Visum, some Emme attributes and model behavior were transferred to Visum, as described in [Replicating Emme Transit Assignment](#replicating-emme-transit-assignment) below.
 
 The Visum transit network objects as they apply to CALM are described here. Instructions on [adding or modifying transit lines](#adding-a-new-line-or-route) and stops can be found below.
 
+## Link Attributes
+
 For transit service to run in Visum for CALM, link **TSysSet** must be open to the bus mode on links used by transit. Paths between the origin zone and the nearest useful transit stop utilize connectors and links where PuT Walk mode(s) are allowed. The destination zone should also be accessible via this mode. This is also a consideration at transit points where it is possible to walk between multiple transit stops or stop points.  
 
 ## Line Routes
 
-Line Routes define each transit route as an ordered list of stops and route points. Each line has at least one line route, but may have more than one. Line Routes have their own attributes, such as the name of the route, and a time profile. Additionally, Line Routes have items that are segments between stops. The Line Route Items hold information about dwell time, boardings, alightings, and continuing passengers.
+Line Routes define each transit route as an ordered list of stops and route points. Each line has at least one line route, but may have more than one. Line Routes have their own attributes, such as the name of the route, and a time profile. Additionally, Line Routes have items that are segments between stops. The Line Route Items hold information about dwell time (**EMME_DWELL** in CALM) and store the number of boarding, alighting, and continuing passengers after assignment.
 
 ## Time Profiles
 
-Time Profiles hold temporal attributes for line routes. The Time Profile in this network contains the headway attribute. Time Profiles also have items for each stop, holding the arrival and departure times at each stop.
+Time Profiles hold temporal attributes for line routes. The Time Profile in this network contains the headway attribute. Time Profiles also have items for each stop, holding the arrival and departure times at each stop. In CALM, the headway is set by reading the **EMME_HEADWAY** attribute of the Time Profile.
+
+The dwell time and headway attributes are applied to transit run times by the **Set Run and Dwell Times** procedure, which sets up the assignment parameters before transit skimming and assignment.
 
 ## Walk Connectors and Walk Search
 
