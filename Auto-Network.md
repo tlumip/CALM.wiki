@@ -24,8 +24,8 @@ The following are critical link attributes the user must be aware of:
 | a | Auto | Used for private autos and commercial vehicles in highway assignment. Links are open to the `a` TSys in the direction where motor vehicle traffic is allowed. Most connectors are open to autos, except transit connectors. |
 | b | Bus | Links are open to the `b` TSys where bus routes operate. |
 | w | WalkToTransit | Links are open to the `w` TSys where walking should be allowed between transit stops. This is especially important where multiple bus routes operate in close proximity. |
-| Walk | Walk | All links should be open to the `walk` TSys except where prohibited, such as freeways and Interstates. The walk demand segment is not assigned, but available walk paths are skimmed in VISUM. |
-| Bike | Bike | Most surface street links should be open to the `bike` TSys except in the prohibited direction on one-way streets and where prohibited, such as freeways and Interstates. Like walk demand, the bike demand segment is not assigned, but available bike paths are skimmed in VISUM. |
+| Walk | Walk | All links should be open to the `walk` TSys except where prohibited, such as freeways and Interstates. The walk demand segment is not assigned, but available walk paths are skimmed in Visum. |
+| Bike | Bike | Most surface street links should be open to the `bike` TSys except in the prohibited direction on one-way streets and where prohibited, such as freeways and Interstates. Like walk demand, the bike demand segment is not assigned, but available bike paths are skimmed in Visum. |
 
 ## Capacity (CapPrT)
 
@@ -33,7 +33,7 @@ Link capacities are calculated on-the-fly from the per-lane hourly capacity, `CA
 
 ## Volume Delay Functions
 
-There are 5 VDFs in use for auto assignment in VISUM. The VDF used in assignment is determined by the link's Type Number. Links with Type 1 use VDF number 1. The equations based on the standard Bureau of Public Roads (BPR) function are defined in the table below:
+There are 5 VDFs in use for auto assignment in Visum. The VDF used in assignment is determined by the link's Type Number. Links with Type 1 use VDF number 1. The equations based on the standard Bureau of Public Roads (BPR) function are defined in the table below:
 
 | VDF No | Function                                                                       |
 |--------|--------------------------------------------------------------------------------|
@@ -45,10 +45,10 @@ There are 5 VDFs in use for auto assignment in VISUM. The VDF used in assignment
 
   where  **t<sub>cur</sub>** is the congested travel time, **t<sub>0</sub>** is the free-flow travel time, and **v/c** is the volume-to-capacity ratio.
 
-In VISUM, VDFs are stored alongside the skimming and assignment procedure sequence definitions. Follow these steps to verify and/or modify the VDFs used in assignment:
+In Visum, VDFs are stored alongside the skimming and assignment procedure sequence definitions. Follow these steps to verify and/or modify the VDFs used in assignment:
 
-1. Open the input version file (typically in the `/visum` folder) in VISUM.
-2. Open the procedure sequence window, which is a way of creating macros in VISUM's GUI for repeated tasks or to implement a complete demand and assignment model. The sequence is empty in the input file.
+1. Open the input version file (typically in the `/visum` folder) in Visum.
+2. Open the procedure sequence window, which is a way of creating macros in Visum's GUI for repeated tasks or to implement a complete demand and assignment model. The sequence is empty in the input file.
   - ![](images/VISUM-procedure-sequence.png)
 3. Click on the Open folder icon to open the auto assignment procedure file, located at `/visum/procedures/prt_assignment.xml`.
 4. Click on the General Procedure Settings icon to open the dialog box.
@@ -59,7 +59,7 @@ In VISUM, VDFs are stored alongside the skimming and assignment procedure sequen
 
 ## Centroid Connector Times
 
-VISUM connectors don't have a built-in speed attribute (V<sub>0</sub>PrT on links), the treatment in Visum is to assume a global speed setting for centroid connector links (the default speed starts at 31 mph, but can be set at anything, typically 25 mph for Oregon models).  The the case of the Emme implementation of CALM, Centroid connectors have individually-set custom speeds. To replicate this in VISUM, connector times (t0) can be calculated based on a per-connector speed variable.
+Visum connectors don't have a built-in speed attribute (V<sub>0</sub>PrT on links), the treatment in Visum is to assume a global speed setting for centroid connector links (the default speed starts at 31 mph, but can be set at anything, typically 25 mph for Oregon models).  The the case of the Emme implementation of CALM, Centroid connectors have individually-set custom speeds. To replicate this in Visum, connector times (t0) can be calculated based on a per-connector speed variable.
 
 In the centroid connectors list, the `Emme_Data1` variable is the connector speed in miles per hour transferred from Emme. The Connector Times procedure calculates connector times in seconds using this speed for autos:
 
@@ -80,4 +80,4 @@ If `setConnectorTimes` in the [Settings file](Properties#Added-settings) is TRUE
 
 ## Historic Network Build Context
 
-The CALM auto network was [transferred from Emme](Network-Changes) to VISUM and contains 5,396 links representing Interstates, highways, and arterial roads in the region.
+The CALM auto network was [transferred from Emme](Network-Changes) to Visum and contains 5,396 links representing Interstates, highways, and arterial roads in the region.

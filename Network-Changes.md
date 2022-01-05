@@ -1,12 +1,12 @@
-ODOT delivered a VISUM version file containing links, nodes, zone centroids, connectors, and transit routes from Emme. No geographic edits were made to links/nodes. The following attributes and settings were modified:
+ODOT delivered a Visum version file containing links, nodes, zone centroids, connectors, and transit routes from Emme. No geographic edits were made to links/nodes. The following attributes and settings were modified:
 
 ## Geographic Projection
 
-The network had already been projected in the OGIC coordinate system. The VISUM projection setting was updated to reflect this.
+The network had already been projected in the OGIC coordinate system. The Visum projection setting was updated to reflect this.
 
 ## Transport Systems (Modes)
 
-The `TSysSet` field in VISUM specifies which, if any, transportation modes are allowed to use a particular link. Most links allow a (auto), b (bus), Walk, and Bike modes. Some links provide connectivity to transit nodes, which is represented by the w (walk to transit) mode. The a, b, and w modes are preserved from Emme while the Walk and Bike modes allow for non-motorized skimming in VISUM. Walk is allowed regardless of one-way vehicle operation on non-freeway links. Similarly, Bike is allowed on most auto links in the allowed direction, but not on freeway links.
+The `TSysSet` field in Visum specifies which, if any, transportation modes are allowed to use a particular link. Most links allow a (auto), b (bus), Walk, and Bike modes. Some links provide connectivity to transit nodes, which is represented by the w (walk to transit) mode. The a, b, and w modes are preserved from Emme while the Walk and Bike modes allow for non-motorized skimming in Visum. Walk is allowed regardless of one-way vehicle operation on non-freeway links. Similarly, Bike is allowed on most auto links in the allowed direction, but not on freeway links.
 
 ## Link Types
 
@@ -14,7 +14,7 @@ Modified [Volume Delay Functions](Auto-Network#volume-delay-functions) (each lin
 
 ## Link Attributes
 
-Auto capacities (`CapPrT`) are calculated before assignment in a procedure sequence, which converts the Emme per-lane capacity to directional capacity for VISUM.
+Auto capacities (`CapPrT`) are calculated before assignment in a procedure sequence, which converts the Emme per-lane capacity to directional capacity for Visum.
 
 `t0forPuT` is a procedure-calculated attribute for transit speed. See [Transit Skim/Assignment Settings](#transit-skimassignment-settings).
 
@@ -22,7 +22,7 @@ Auto capacities (`CapPrT`) are calculated before assignment in a procedure seque
 
 ## Additional Links
 
-In VISUM, all links have a complementary link in the opposite direction, regardless of whether that link is needed in the network. Transport systems should be removed from these links if necessary. There are 410 of these links added in the VISUM network:
+In Visum, all links have a complementary link in the opposite direction, regardless of whether that link is needed in the network. Transport systems should be removed from these links if necessary. There are 410 of these links added in the Visum network:
 
 - 307 walk to transit links, which allow walking connections in downtown transit hubs
 - 38 freeway links, which are wrong-way I-5 links
@@ -53,11 +53,11 @@ Connector free-flow times (`t0`) were updated using connector speeds from the Em
 
 These settings are held in the skimming and assignment procedure sequences.
 
-Transit skimming and assignment uses VISUM's **Headway** method. Each line's time profile has an `EMME_HEADWAY` attribute that stores the headway length in minutes. Emme assumes an average wait time of half the headway, while VISUM applies one of a set of user strategies to minimize wait time. This accounts for actual behavior of people using transit, such as knowing scheduled times and coordinating transfers. The amount of information available to riders is a setting for transit skimming and assignment.
+Transit skimming and assignment uses Visum's **Headway** method. Each line's time profile has an `EMME_HEADWAY` attribute that stores the headway length in minutes. Emme assumes an average wait time of half the headway, while Visum applies one of a set of user strategies to minimize wait time. This accounts for actual behavior of people using transit, such as knowing scheduled times and coordinating transfers. The amount of information available to riders is a setting for transit skimming and assignment.
 
 ![](images/VISUM-transit-headway-assignment.png)
 
-We tried multiple combinations of settings and passenger strategies, including the "constant headways" option. "None - Optimal strategies" matched Emme skim results best. This means that passengers do not have information about their expected wait and headways are exponentially distributed rather than being constant, according to the VISUM 2020 Manual. A property of this is "memorylessness", meaning in this case that the expected wait time is not dependent on the last arrival.
+We tried multiple combinations of settings and passenger strategies, including the "constant headways" option. "None - Optimal strategies" matched Emme skim results best. This means that passengers do not have information about their expected wait and headways are exponentially distributed rather than being constant, according to the Visum 2020 Manual. A property of this is "memorylessness", meaning in this case that the expected wait time is not dependent on the last arrival.
 
 The network in Emme relied on transit time factors to calculate transit run times on links. The transit run time is meant to include dwell times, per the JEMnR documentation, by increasing time and decreasing speed for the transit mode:
 

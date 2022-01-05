@@ -1,6 +1,6 @@
 The CALM model is a collection of different travel modeling components.  The core components of the model system are:
   - JEMnR – ODOT’s trip-based household travel demand model, implemented in R.
-  - VISUM and Python – Zone and network data management, as well as network skimming and assignment procedures.
+  - Visum and Python – Zone and network data management, as well as network skimming and assignment procedures.
   - University model - a tour-based model implemented in Java, using the CT-RAMP Common Modeling Framework (CMF) library of tools.
   - Commercial vehicle model (CVM) – ODOT’s trip-based commercial vehicle model implemented in R.
   - External model – ODOT’s external travel model based on select link analysis flows from SWIM at each model external station location, implemented in R.
@@ -9,13 +9,13 @@ The model system is run from a DOS batch program, [RunModel.bat](RunModel-batch-
 
 ### Hardware Requirements
 
-The modeling machine must be capable of running VISUM, but this model does not otherwise require extensive machine resources.
+The modeling machine must be capable of running Visum, but this model does not otherwise require extensive machine resources.
 
 ### Software Requirements
-The model is configured to run on Windows, and uses VISUM, Python, Java, and R.  To ease installation and setup, complete installations of Python, Java, and R are included in a [software dependency package](#Software-Dependencies) and are used when running the model.
+The model is configured to run on Windows, and uses Visum, Python, Java, and R.  To ease installation and setup, complete installations of Python, Java, and R are included in a [software dependency package](#Software-Dependencies) and are used when running the model.
 
-* Python is VISUM’s preferred scripting tool, Java is used for the University model, and R is used for JEMnR, the commercial vehicle model, and the external model.  The software dependency package includes the required third-party libraries as well.  
-* VISUM is a commercial transport modeling software package developed by PTV.
+* Python is Visum’s preferred scripting tool, Java is used for the University model, and R is used for JEMnR, the commercial vehicle model, and the external model.  The software dependency package includes the required third-party libraries as well.  
+* Visum is a commercial transport modeling software package developed by PTV.
 
 ## Model Setup
 
@@ -79,7 +79,7 @@ root/
 ├── template/
 |   ├── RunModel.bat – Script used to run model
 |   ├── modelRunner.R - Script for running JEMnR model components
-|   ├── VISUM_Runner.py - Script for skimming and assignment via VISUM API
+|   ├── VISUM_Runner.py - Script for skimming and assignment via Visum API
 |   ├── functiontable.csv - List of R scripts to source for necessary JEMnR functions
 |   ├── modelReport.html - JEMnR HTML model report
 |   ├── access/ - JEMnR intermediate files for accessibilities
@@ -91,9 +91,9 @@ root/
 |   |   └── utilities/ - CSV files containing coefficients, factors, generation rates, or utilities for several model steps      
 |   ├── modec/ - JEMnR intermediate files for mode choice
 |   |   └── ... contains output folders for each trip purpose, plus a common folder
-|   ├── outputs/ - skims, demand matrices, and loaded VISUM networks
+|   ├── outputs/ - skims, demand matrices, and loaded Visum networks
 |   |   ├── matrices/ - OMX skim and demand matrices
-|   |   └── networks/ - loaded VISUM networks for daily and peak periods
+|   |   └── networks/ - loaded Visum networks for daily and peak periods
 |   ├── peaking/ - JEMnR intermediate files for P-A to O-D and TOD
 |   |   └── ... contains output folders for each trip purpose plus cvm and trip matrices in RData format
 |   ├── pregen/ - contains output household workers, children, and car ownership RData files
@@ -166,7 +166,7 @@ To create and run a new model scenario (run), do the following:
 1. Ensure the required dependencies folder is in place. See [Software Dependencies](#software-dependencies) for details.
 2. Create a scenario folder by duplicating the `template` folder and renaming the new folder. Every scenario is contained within its own folder, with a unique name. The dependencies folder must be at the same directory level as the template and scenario folder(s). This allows several scenario runs to make use of a single dependencies folder.
 3. Edit the necessary input files for the scenario, which at a high level can be thought of as Network and Land Use changes:
-   1. Network – If there are network revisions for the scenario, edit the input version file in VISUM.
+   1. Network – If there are network revisions for the scenario, edit the input version file in Visum.
    2. If any edits are made in the version file, the user should ensure that the revised version file passes all relevant Network checks under the Calculate -> Network check function in Visum.  All checks may not be necessary. Typically the user should be able to ensure the follow checks complete without issue:
       - Isolated nodes
       - Zones not connected for PrT

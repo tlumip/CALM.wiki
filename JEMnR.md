@@ -1,5 +1,5 @@
 ## Description
-Joint Estimation Model in R (JEMnR) is a trip-based travel demand model implemented in the R language. The model originally used skims from the Emme software and CSV inputs to produce demand outputs in RData files and Emme matrices. The model was updated to use VISUM skims in OMX format and write out OMX demand matrices.
+Joint Estimation Model in R (JEMnR) is a trip-based travel demand model implemented in the R language. The model originally used skims from the Emme software and CSV inputs to produce demand outputs in RData files and Emme matrices. The model was updated to use Visum skims in OMX format and write out OMX demand matrices.
 
 ## Inputs
 

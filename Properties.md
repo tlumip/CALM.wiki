@@ -31,7 +31,7 @@ JEMnR settings are stored in a CSV file in [inputs/settings.csv](https://github.
 |setting| **Setting Name** |
 |value| **Setting Value** |
 |Units|String, Integer, Boolean, or Numeric (float) type <br/>Others include "mph" and "minutes" |
-|RCodeUse|Files using the setting. Multiple files are enclosed in quotes and separated with a comma.|
+|RCodeUse|Files using the setting. Multiple files are separated with a comma and enclosed in quotes.|
 |group|Group or process the setting is part of|
 |Notes|Notes and additional description|
 
@@ -45,7 +45,13 @@ The same is true for strings, integers, and real numbers.
 
 These two components (setting name and value) are thus especially important while the other fields are for reference. The RCodeUse field must be enclosed with quotes if it contains commas.
 
-## Important Settings
+Several important settings and those settings added as part of the migration to Visum are described below.
+
+### File Paths
+
+`visumInputFile` is the relative path (string) to the input Visum Version (.ver) file from the `/template` or `/scenario-name` folder, such as "visum/CALM.ver".
+
+The 7-Zip program is an additional dependency for converting OMX files to ZMX files that can be read by the University model. `path7zipexe` points to the 7-Zip executable as a full file path (string), such as "C:/Program Files/7-Zip/7z.exe".
 
 ### Enable/Disable Model Components
 
@@ -53,35 +59,27 @@ These two components (setting name and value) are thus especially important whil
 
 `runCommercialVehicleModel` should be set to TRUE to run the Commercial Vehicle Model.
 
-`runPeakOffPeakTransitAssignment` may be set to TRUE for separate peak and off-peak (daily) transit demand outputs
+`runPeakOffPeakTransitAssignment` may be set to TRUE for separate peak and off-peak (daily) transit demand outputs.
 
 `runUniversityModel` should be set to TRUE to run the University model component.
 
+### Skimming and Assignment
+
+`setConnectorTimes` enables or disables automated calculation of centroid connector travel times in Visum based on the user-defined speed attribute on connectors.
+
+`autoTimeoffPeak_matNum` and subsequent `*_matNum` entries contain the Emme matrix number associated with each model skim. Although Emme is no longer used, the matrix numbers are required to prepare ZMX matrix files for the University model, which still uses these file names.
+
+`autoTimeoffPeak_omxName` and subsequent `*_omxName` entries contain the name of the associated skim in Visum. These names are used in the OMX files produced by Visum and are needed here to read skim matrices into JEMnR.  
+
 ### Model Reporting
 
-`referenceRun` defines the baseline result in the model reporting component. If this path is not set to the directory of a completed model run, the reporting component will fail.
+`referenceRun` defines the baseline result in the model reporting component. If this path is not set to the directory of a completed model run, the reporting component will fail at the end of the model run.
 
 ### Convergence Check
 
 `absTTChange` and `maxRMSE` are used to check model convergence.
 
-## Added Settings
-The input VISUM Version file is specified in the Settings.csv file as a relative path (string) to the .ver file from the `/template` or `/scenario-name` folder.
 
-```
-98,visumInputFile,"visum/CALM.ver",string,VISUM_Runner.py,Visum,relative path to input version file
-```
-The 7-Zip program is an additional dependency for converting OMX files to ZMX files that can be read by the University model. The path to the 7-Zip executable is specified in the Settings.csv file as a full path (string).
-
-```
-99,path7zipexe,"C:/Program Files/7-Zip/7z.exe",string,ZMX.r,university.r,path to 7-zip executable
-```
-
-Also, calculation of centroid connector times in VISUM can be enabled or disabled in Settings.csv. This setting is read in Python, but follows R conventions for consistency. A value of "TRUE" will evaluate to Python True and other values including "FALSE" will evaluate to Python False.
-
-```
-100,setConnectorTimes,TRUE,Boolean,VISUM_Runner.py,Visum,Enable/disable connector times procedure
-```
 ## University Model settings file
 
 The University model uses a properties file (`unimodel/ctlfiles/tpau_tbm.properties`) to store file paths, UEC definitions, and constants.
@@ -94,7 +92,7 @@ Any changes to file paths (input file name, for example) should be updated in th
 
 For an example of calibrating a Utility Expression Calculator (UEC) file, see the [University Model page](University-Model#uec-calibration).
 
-## VISUM Assignment Settings
+## Visum Assignment Settings
 
 ### Auto Assignment
 

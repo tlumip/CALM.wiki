@@ -1,12 +1,12 @@
-The CALM model mixes the JEMnR demand model with the turnkey model design from Southern Oregon Activity-based Model (SOABM) utilizing PTV VISUM for the network supply model. A single batch file runs all model components.
+The CALM model mixes the JEMnR demand model with the turnkey model design from Southern Oregon Activity-based Model (SOABM) utilizing PTV Visum for the network supply model. A single batch file runs all model components.
 
 ## Model Flow
 
-As shown in this diagram, the [batch file](RunModel-batch-file) coordinates model flow across software and manages the feedback loop. The VISUM Python API is used by the VISUM Runner script to run VISUM procedures and an R Model Runner script is used to run components of the JEMnR model. Matrix data is written to OMX, which can be read into VISUM.
+As shown in this diagram, the [batch file](RunModel-batch-file) coordinates model flow across software and manages the feedback loop. The Visum Python API is used by the Visum Runner script to run Visum procedures and an R Model Runner script is used to run components of the JEMnR model. Matrix data is written to OMX, which can be read into Visum.
 
 ![](images/CALM-flowchart.png)
 
-1. The batch file first gets initial skims using the VISUM Runner. Skims are saved as OMX files in `outputs/matrices`.
+1. The batch file first gets initial skims using the Visum Runner. Skims are saved as OMX files in `outputs/matrices`.
 2. The batch file begins the feedback loop and launches JEMnR (modelModules.R).
 3. JEMnR reads in input files, settings, and the OMX skims.
 4. If enabled, the University model is called.
@@ -15,7 +15,7 @@ As shown in this diagram, the [batch file](RunModel-batch-file) coordinates mode
 7. The household trip generation, distribution, and mode choice steps are run.
 8. The external model is run, with inputs from SWIM if enabled.
 9. Demand matrices (RData files) are written to OMX. (writeToOMX.R)
-10. VISUM reads in the demand matrices and performs assignment by time period (daily and PM peak).
+10. Visum reads in the demand matrices and performs assignment by time period (daily and PM peak).
 11. If the model is not converged and the maximum number of iterations have not yet run, the loop begins again (#3) using the congested travel time skims.
 12. After the final iteration, the JEMnR Reporting script is run.
 
@@ -35,9 +35,9 @@ Instructions for obtaining the dependencies are in the [Getting Started guide](G
 
 **7-zip** is required to be installed in order to generate ZMX matrix files for the University model. The path to the 7-zip executable is specified in the [Settings.csv](Properties#added-settings) file.
 
-## VISUM Version Files
+## Visum Version Files
 
-All VISUM operations start with the input version file, which contains all network objects but has no matrices or procedures loaded. When needed by the VISUM Runner script, procedure sequences for skimming and assignment are loaded from XML files and matrices are loaded from OMX files.
+All Visum operations start with the input version file, which contains all network objects but has no matrices or procedures loaded. When needed by the Visum Runner script, procedure sequences for skimming and assignment are loaded from XML files and matrices are loaded from OMX files.
 
 Loaded networks by time period are saved to:
  ```

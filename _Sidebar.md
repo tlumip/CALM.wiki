@@ -6,7 +6,7 @@
  - [RunModel batch file](RunModel-batch-file)
  - [Auto Network](Auto-network)
  - [Transit Network](Transit-network)
- - [Emme to VISUM Network Changes](Network-Changes)
+ - [Emme to Visum Network Changes](Network-Changes)
 
 ## Model Description
 

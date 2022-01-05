@@ -5,14 +5,14 @@
 
   - Introduction, overview and purpose of the model.
   - Brief model development history
-  - Motivation for moving from Emme to VISUM software framework
+  - Motivation for moving from Emme to Visum software framework
 
 ## Getting Started
 
   - Complete guide to getting started with the model. Includes the following:
     - Brief description of model components
     - Hardware requirements: the model was tested on Windows Server 2019 Standard build 1809, 2x 2.6 GHz Intel Xenon processors, 224 GB RAM
-    - Software requirements: VISUM, R Python, etc.
+    - Software requirements: Visum, R Python, etc.
     - Model setup: how to download the model, set up dependencies, directory structure
     - Running the model: how to start a model run
     - Creating and running scenarios: instructions on setting up scenarios. Include 5 examples
@@ -21,7 +21,7 @@
 
   - Overview of model components and how they interact with each other
     - Model flowchart
-    - VISUM version file
+    - Visum version file
     - JEMnR
     - CVM
     - University Model
@@ -61,7 +61,7 @@
     - JEMnR settings file
     - University Model settings file
     - VDFs
-    - VISUM assignment/skimming settings
+    - Visum assignment/skimming settings
       - Highway
       - Transit
       - Non-motorized

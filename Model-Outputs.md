@@ -6,28 +6,30 @@ Skims and demand matrices in OMX format are located in `/outputs/matrices`. Dema
 
 ### Skims used by JEMnR and the University Model
 
-Skims are exported from VISUM by saving all matrices to a single OMX file for each mode and time period, if applicable, in `/outputs/matrices`. Each skim matrix is listed in the table below along with it's OMX file name, VISUM matrix name and number, JEMnR variable name (also the name of the matrix RData file in `/inputs/RData`), Emme matrix number (used to save matrices for the University model in `/unimodel/emmemat`).
+Skims are exported from Visum by saving all matrices to a single OMX file for each mode and time period, if applicable, in `/outputs/matrices`. Each skim matrix is listed in the table below along with it's OMX file name, Visum matrix name and number, JEMnR variable name (also the name of the matrix RData file in `/inputs/RData`), Emme matrix number (used to save matrices for the University model in `/unimodel/emmemat`).
 
-OMX matrices from VISUM are identified by a matrix number, which shifts from the first iteration (where there is no demand matrix) to subsequent iterations, when a demand matrix exists in VISUM.
+OMX matrices from Visum are identified by a matrix number, which shifts from the first iteration (where there is no demand matrix) to subsequent iterations, when a demand matrix exists in Visum.
 
-| OMX File | VISUM Skim Name | OMX Matrix Number | JEMnR Matrix | Emme Matrix Number | Description |
-|:--------:|:---:|:---------------:|:--:|:------------------:|:-----------:|
-| daily_skim.omx | Trip Distance a | 3 in first iteration, then 5 | autoDist | mf21 | Auto distance skim |
-| daily_skim.omx | Journey distance PuT | 12, then 14 | tranDist | mf24 | Transit distance skim |
-| bike_skim.omx  | Trip distance Bike | 1 | bikeDist | mf23 | Bike distance skim |
-| walk_skim.omx  | Trip distance Walk | 1 | walkDist | mf22 | Walk distance skim |
-| peak_skim.omx | tCur a | 2, then 4 | autoTimepeakdriveAlone, autoTimepeakdrivePass, autoTimepeakpass | mf20 | Peak Auto time  |
-| daily_skim.omx | tCur a | 2, then 4 | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak Auto time  |
-| peak_skim.omx | In-vehicle time PuT | 4, then 6 | ivTimepeakbusWalk | mf9 | Peak In-vehicle time skim for Bus walk mode |
-| peak_skim.omx | Walk time PuT | 8, then 10 | walkTimepeakbusWalk | mf10 | Peak Walk time skim for Bus walk mode |
-| peak_skim.omx | Origin wait time PuT | 6, then 8 | waitTimeApeakbusWalk | mf11 | Peak First wait time skim for Bus walk mode |
-| peak_skim.omx | Transfer wait time PuT | 7, then 9 | waitTimeBpeakbusWalk | mf12 | Peak Second (transfer) wait time skim for Bus walk mode |
-| peak_skim.omx | Number of transfers PuT | 11, then 13 | boardingspeakbusWalk | mf14 | Peak Transfers skim for Bus walk mode |
-| daily_skim.omx | In-vehicle time PuT | 4, then 6 | ivTimeoffPeakbusWalk | mf9 | Off-peak In-vehicle time skim for Bus walk mode |
-| daily_skim.omx | Walk time PuT | 8, then 10 | walkTimeoffPeakbusWalk | mf10 | Off-peak Walk time skim for Bus walk mode |
-| daily_skim.omx | Origin wait time PuT | 6, then 8 | waitTimeAoffPeakbusWalk | mf11 | Off-peak First wait time skim for Bus walk mode |
-| daily_skim.omx | Transfer wait time PuT | 7, then 9 | waitTimeBoffPeakbusWalk | mf12 | Off-peak Second (transfer) wait time skim for Bus walk mode |
-| daily_skim.omx | Number of transfers PuT | 11, then 13 | boardingsoffPeakbusWalk | mf14 | Off-peak Transfers skim for Bus walk mode |
+| OMX File | Visum/OMX Matrix Name | JEMnR Matrix | Emme Matrix Number | Description |
+|:--------:|:---------------:|:------------:|:------------------:|:-----------:|
+| daily_skim.omx | tCur a | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak Auto time  |
+| daily_skim.omx | tCur a | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak Auto time  |
+| daily_skim.omx | Trip distance a | autoDist | mf21 | Auto distance skim |
+| daily_skim.omx | In-vehicle time PuT | ivTimeoffPeakbusWalk | mf9 | Off-peak In-vehicle time skim for Bus walk mode |
+| daily_skim.omx | Origin wait time PuT | waitTimeAoffPeakbusWalk | mf11 | Off-peak First wait time skim for Bus walk mode |
+| daily_skim.omx | Transfer wait time PuT | waitTimeBoffPeakbusWalk | mf12 | Off-peak Second (transfer) wait time skim for Bus walk mode |
+| daily_skim.omx | Walk time PuT | walkTimeoffPeakbusWalk | mf10 | Off-peak Walk time skim for Bus walk mode |
+| daily_skim.omx | Number of transfers PuT | boardingsoffPeakbusWalk | mf14 | Off-peak Transfers skim for Bus walk mode |
+| daily_skim.omx | Journey distance PuT | tranDist | mf24 | Transit distance skim |
+| peak_skim.omx | tCur a | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf20 | Peak Auto time  |
+| peak_skim.omx | tCur a | autoTimepeakdriveAlone, autoTimepeakdrivePass, autoTimepeakpass | mf20 | Peak Auto time  |
+| peak_skim.omx | In-vehicle time PuT | ivTimepeakbusWalk | mf9 | Peak In-vehicle time skim for Bus walk mode |
+| peak_skim.omx | Walk time PuT | walkTimepeakbusWalk | mf10 | Peak Walk time skim for Bus walk mode |
+| peak_skim.omx | Origin wait time PuT | waitTimeApeakbusWalk | mf11 | Peak First wait time skim for Bus walk mode |
+| peak_skim.omx | Transfer wait time PuT | waitTimeBpeakbusWalk | mf12 | Peak Second (transfer) wait time skim for Bus walk mode |
+| peak_skim.omx | Number of transfers PuT | boardingspeakbusWalk | mf14 | Peak Transfers skim for Bus walk mode |
+| bike_skim.omx | Trip distance Bike | bikeDist | mf23 | Bike distance skim |
+| walk_skim.omx | Trip distance Walk | walkDist | mf22 | Walk distance skim |
 
 Because the peak and off-peak Emme matrix numbers are the same for both transit time period skims, the off-peak (daily) skims will overwrite the peak skims for the University model.
 
@@ -67,9 +69,9 @@ The JEMnR scripts generate an HTML report (`/modelReport.html`) from the JEMnR d
 
 To calculate total model mode share with trips from the University model, the number of trips using each mode in JEMnR and the University model should be added together. An [R script](https://github.com/tlumip/CALM/blob/main/_resources/scripts/CALM_mode_choice.R) is available to help make this calculation.
 
-## Loaded VISUM Networks
+## Loaded Visum Networks
 
-VISUM output networks are located in `/outputs/networks` and include auto and transit assignments by time of day, depending on settings:
+Visum output networks are located in `/outputs/networks` and include auto and transit assignments by time of day, depending on settings:
 
 -  `Assignment_daily.ver` contains Auto and Transit assignment results for the full day ("off-peak" transit if runPeakOffPeakTransitAssignment setting is enabled)
 -  `Assignment_peak.ver` always contains peak Auto assignment results for the PM Peak period. It will also contain peak Transit assignment results if runPeakOffPeakTransitAssignment setting is enabled.

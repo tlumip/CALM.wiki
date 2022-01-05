@@ -45,7 +45,7 @@ ECHO PROJECT_DIRECTORY_FORWARD: %PROJECT_DIRECTORY_FORWARD%
 ```
 ## Model Tokens
 
-The RunModel.bat file calls either the the Model Runner (modelRunner.R) or VISUM Runner (VISUM_Runner.py) scripts to execute a model step. Both the scripts have been designed to accept a token as an argument for which component to run. The VISUM runner scripts runs a specific VISUM-based modeling task while the Model Runner script launches a JEMnR or demand specific model step. The table below shows the list of entry point tokens and the modeling task it triggers.
+The RunModel.bat file calls either the the Model Runner (modelRunner.R) or Visum Runner (VISUM_Runner.py) scripts to execute a model step. Both the scripts have been designed to accept a token as an argument for which component to run. The Visum runner scripts runs a specific Visum-based modeling task while the Model Runner script launches a JEMnR or demand specific model step. The table below shows the list of entry point tokens and the modeling task it triggers.
 
 | Runner | Token | Component |
 |--------|-------|-----------|
@@ -58,7 +58,7 @@ The RunModel.bat file calls either the the Model Runner (modelRunner.R) or VISUM
 
 ## Skimming
 
-The initial auto, transit, bike, and walk skims are generated in VISUM by passing the `skims` argument to the VISUM runner Python script:
+The initial auto, transit, bike, and walk skims are generated in Visum by passing the `skims` argument to the Visum runner Python script:
 
 ```
 :: -------------------------------------------------------------------------------------------------
@@ -93,7 +93,7 @@ JEMnR stores its intermediate and final trip vectors and matrices in RData files
 
 ```
 :: -------------------------------------------------------------------------------------------------
-:: Build, load, and assign trip matrices into VISUM
+:: Build, load, and assign trip matrices into Visum
 :: -------------------------------------------------------------------------------------------------
 
 rem # write JEMNR demand to OMX
@@ -101,7 +101,7 @@ rem # write JEMNR demand to OMX
 IF %ERRORLEVEL% NEQ 0 GOTO MODEL_ERROR
 ```
 
-Next, auto and transit demand is assigned in VISUM by passing the `assignment` argument to the VISUM runner:
+Next, auto and transit demand is assigned in Visum by passing the `assignment` argument to the Visum runner:
 
 ```
 rem # assign JEMNR demand

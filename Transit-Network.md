@@ -1,16 +1,15 @@
-## VISUM Transit Network Attributes
-VISUM links have the following built-in attributes that affect transit routing:
+## Visum Transit Network Attributes
+Visum offers several methods for implementing transit networks within travel demand models. The CALM implementation uses bus routes that run on model links and uses the Headway-based assignment method.
 
- - **TSysSet** - set of allowed transportation systems/modes
- - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
+In Visum, transit lines and their [line routes](#line-routes) define the paths taken by transit vehicles. Transit travel times are determined by travel times on the links used by each route. Stops are defined by stop points at nodes along the route, which determines transit accessibility for each zone. Service frequency is determined by the headway between vehicle runs for each route, which influences wait times. Dwell time at each stop, which also affects in-vehicle time and total transit run times can also be provided as a constant or formula. Wait times are influenced by the headway and a selection of algorithms modeling various levels of user knowledge and behavior, such as the availability of real-time transit arrival information.
 
-### Emme Attributes
+Visum determines optimal paths between zones using transit routes, assigns the transit demand segment to transit modes, and stores detailed path leg information.
 
-These attributes were transferred from Emme (or created) to replicate Emme's transit implementation in VISUM:
+To migrate CALM to Visum, some Emme attributes and model behavior were transferred to Visum, as described in [Replicating Emme Transit Assignment](#replicating-emme-transit-assignment) below.
 
- - **EMME_HEADWAY** - headway, in minutes, from Emme network used in [Time Profiles](#time-profiles)
- - **EMME_DWELL** - dwell time, in minutes, from Emme network for each [Line Route Item](#line-routes)
- - **EMME_TTF_FACTOR** - factor from Emme network for each [Line Route Item](#line-routes), used in [Transit Time Functions](#transit-time-functions)
+The Visum transit network objects as they apply to CALM are described here. Instructions on [adding or modifying transit lines](#adding-a-new-line-or-route) and stops can be found below.
+
+For transit service to run in Visum for CALM, link **TSysSet** must be open to the bus mode on links used by transit. Paths between the origin zone and the nearest useful transit stop utilize connectors and links where PuT Walk mode(s) are allowed. The destination zone should also be accessible via this mode. This is also a consideration at transit points where it is possible to walk between multiple transit stops or stop points.  
 
 ## Line Routes
 
@@ -20,9 +19,39 @@ Line Routes define each transit route as an ordered list of stops and route poin
 
 Time Profiles hold temporal attributes for line routes. The Time Profile in this network contains the headway attribute. Time Profiles also have items for each stop, holding the arrival and departure times at each stop.
 
+## Walk Connectors and Walk Search
+
+Connectors open to the WalkToTransit (w) mode create direct paths to stop points from TAZs to access transit via the PuTWalk mode. Walking to transit stop points on links is also allowed if the link is open to the WalkToTransit (w) mode. Walk times on connectors and links are calculated using the link distance and a walk speed of 3 mph.
+
+This image shows connectors (red) and links (black) where WalkToTransit is allowed:
+
+![](images/VISUM-transit-walk-connectors.png)
+
+Relevant walk settings are found in the general procedure sequence settings under PuT Settings > Assignment > Walk Links.
+
+![](images/VISUM-transit-walk-links.png)
+
+As calibrated to match skimming and assignment in Emme, the CALM model currently does not allow walking between zones (without boarding any transit) via the WalkToTransit mode. Setting this to **Walk links between zones not permitted** prevents ideal walk trips from being allocated to the transit mode. Instead, the PuT skim reflects the best path using transit and the Walk skim reflects the best walking path.
+
+Links open to the WalkToTransit mode also permit transfers between transit stop points. At minimum, WalkToTransit should be permitted on links that connect stops within downtown transit hubs or where multiple transit lines are accessible within a few blocks. All links that allow the Walk mode are currently also set to allow WalkToTransit. If WalkToTransit is not allowed on links, transfers can only occur at stop points (nodes) served by multiple line routes.
+
+The **Walk links within a stop** setting applies to transfers between stop areas of the same stop. This situation does not occur in the current network where each stop has only one stop area and one stop point. The **Search without restrictions** setting allows Visum to search for all possible paths between the stops, including using access nodes. **Do not permit search via access node** searches for walk paths without using access nodes. Access nodes are typically used for transit systems that do not use the street network. A third option, **No search, use the matrix as specified** uses an asserted matrix of transfer times between stops rather than searching the network.
+
+## Replicating Emme Transit Assignment
+
+Emme uses a simpler approach than Visum, particularly in terms of wait times and routing between zones. Emme also uses a user-supplied factor to increase transit travel times to match observed conditions.
+
+To transfer Emme's network attributes and modeling approach to Visum, the imported (user-defined) headway and dwell time attributes were brought into Visums' transit network objects.
+
+These attributes were transferred from Emme (or created) to replicate Emme's transit implementation in Visum:
+
+ - **EMME_HEADWAY** - headway, in minutes, from Emme network used in [Time Profiles](#time-profiles)
+ - **EMME_DWELL** - dwell time, in minutes, from Emme network for each [Line Route Item](#line-routes)
+ - **EMME_TTF_FACTOR** - factor from Emme network for each [Line Route Item](#line-routes), used in [Transit Time Functions](#transit-time-functions)
+
 ### Transit Time Functions
 
-Transit time functions have been transferred from Emme to VISUM. These functions increase transit travel time on links by a fixed factor to account for reduced vehicle speeds and dwell time at bus stops. This is implemented in the PuT skim and assignment procedures using the formula `([LENGTH] / [V0PRT]) * 60) / [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR]` for links where the `EMME_TTF_FACTOR` attribute is defined. The result is stored in the `t0forPuT` attribute. The TTF is defined in the Line Route Items list, accessible by right-clicking on **Lines**, then Lists, then Line Route Items.
+Transit time functions have been transferred from Emme to Visum. These functions increase transit travel time on links by a fixed factor to account for reduced vehicle speeds and dwell time at bus stops. This is implemented in the PuT skim and assignment procedures using the formula `([LENGTH] / [V0PRT]) * 60) / [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR]` for links where the `EMME_TTF_FACTOR` attribute is defined. The result is stored in the `t0forPuT` attribute. The TTF is defined in the Line Route Items list, accessible by right-clicking on **Lines**, then Lists, then Line Route Items.
 
 There are two factors in use:
 
@@ -52,33 +81,15 @@ Stop dwell times (in seconds) are set from the `EMME_DWELL` attribute.
 
 Although `EMME_DWELL` is likely in minutes, using `60 * EMME_DWELL` to convert to seconds resulted in longer than expected run times for transit routes. Since the TTFs are meant to include dwell time, either the TTFs should be used without added dwell time or the TTFs should not be used and meaningful dwell times should be added.
 
-## Walk Connectors and Walk Search
-
-Connectors open to the WalkToTransit (w) mode create direct paths to stop points from TAZs to access transit via the PuTWalk mode. Walking to transit stop points on links is also allowed if the link is open to the WalkToTransit (w) mode. Walk times on connectors and links are calculated using the link distance and a walk speed of 3 mph.
-
-This image shows connectors (red) and links (black) where WalkToTransit is allowed:
-
-![](images/VISUM-transit-walk-connectors.png)
-
-Relevant walk settings are found in the general procedure sequence settings under PuT Settings > Assignment > Walk Links.
-
-![](images/VISUM-transit-walk-links.png)
-
-As calibrated to match skimming and assignment in Emme, the CALM model currently does not allow walking between zones (without boarding any transit) via the WalkToTransit mode. Setting this to **Walk links between zones not permitted** prevents ideal walk trips from being allocated to the transit mode. Instead, the PuT skim reflects the best path using transit and the Walk skim reflects the best walking path.
-
-Links open to the WalkToTransit mode also permit transfers between transit stop points. At minimum, WalkToTransit should be permitted on links that connect stops within downtown transit hubs or where multiple transit lines are accessible within a few blocks. All links that allow the Walk mode are currently also set to allow WalkToTransit. If WalkToTransit is not allowed on links, transfers can only occur at stop points (nodes) served by multiple line routes.
-
-The **Walk links within a stop** setting applies to transfers between stop areas of the same stop. This situation does not occur in the current network where each stop has only one stop area and one stop point. The **Search without restrictions** setting allows Visum to search for all possible paths between the stops, including using access nodes. **Do not permit search via access node** searches for walk paths without using access nodes. Access nodes are typically used for transit systems that do not use the street network. A third option, **No search, use the matrix as specified** uses an asserted matrix of transfer times between stops rather than searching the network.
-
 ## Adding a New Line or Route
 
-In VISUM, bus transit systems are based on an ordered list of stops along a route. Each bus route needs a Line object to set the course along network links to each stop. A line can have multiple line routes, which can be used to create 2 separate routes running in opposite directions (e.g., Northbound and Southbound). Lines can also have a single line route describing a full round trip.
+In Visum, bus transit systems are based on an ordered list of stops along a route. Each bus route needs a Line object to set the course along network links to each stop. A line can have multiple line routes, which can be used to create 2 separate routes running in opposite directions (e.g., Northbound and Southbound). Lines can also have a single line route describing a full round trip.
 
 Open the input version file from the `template` or scenario folder. It is recommended to make a backup copy of the current version file when making network edits.
 
 When adding a new line or route, first ensure that the links on which the line will run exist in the network. Links along the route need to be open to the `b bus` transport system. Then add any necessary [stop points](#add-stop-points) along the new line or route. Stop points are the basis for creating line routes and need to exist before a new line route is added.
 
-There are a few way to add new line routes to a network:
+There are a few ways to add new line routes to a network:
 
 1. [Add a completely new Line](#add-a-line)
 2. [Create a new Line Route in the opposite direction of an existing route](#add-opposite-direction)
@@ -88,7 +99,7 @@ There are a few way to add new line routes to a network:
 
 Select the **Lines** network object to make it active, then click the plus sign in the Network Editor for Insert mode.
 
-VISUM asks whether to add a new Line or Line Route. Choose **Line** and click anywhere on the network to continue.
+Visum asks whether to add a new Line or Line Route. Choose **Line** and click anywhere on the network to continue.
 
 ![](images/VISUM-transit-create-line-1.png)
 
@@ -108,7 +119,7 @@ Give the new route a name and select the opposite up/down direction. Up follows 
 
 ![](images/VISUM-transit-add-opposite-direction-2.png)
 
-VISUM checks if links are open to the relevant transport system and reports any issues. This check could also indicate that the opposite route would run the wrong way on one-way links. Clicking OK will open links to the necessary transport system (b bus) anyway.
+Visum checks if links are open to the relevant transport system and reports any issues. This check could also indicate that the opposite route would run the wrong way on one-way links. Clicking OK will open links to the necessary transport system (b bus) anyway.
 
 ![](images/VISUM-transit-add-opposite-direction-3.png)
 
@@ -119,15 +130,15 @@ Check that necessary [stop points](#add-stop-points) exist before adding a new l
 
 Select the **Lines** network object to make it active, then click the plus sign in the Network Editor for Insert mode.
 
-VISUM asks whether to add a new Line or Line Route. Choose **Line Route** and click anywhere on the network to continue.
+Visum asks whether to add a new Line or Line Route. Choose **Line Route** and click anywhere on the network to continue.
 
 ![](images/VISUM-transit-add-line-route-1.png)
 
 Select the desired Line name, fill in a name for the new Line Route, and select the desired route direction, then click OK.
 
-VISUM opens the course editor window.
+Visum opens the course editor window.
 
-To setup a route's course, click the stop point where the route will start and continue to click and drag the cursor along the route to the next stop(s). Click OK in the dialog box to save the route. VISUM may shift loops and turns to a more direct route, but this can be avoided by clicking to "fix" the last stop point, then continuing with the complex route.
+To setup a route's course, click the stop point where the route will start and continue to click and drag the cursor along the route to the next stop(s). Click OK in the dialog box to save the route. Visum may shift loops and turns to a more direct route, but this can be avoided by clicking to "fix" the last stop point, then continuing with the complex route.
 
 ![](images/VISUM-transit-add-line-route-2.png)
 
@@ -135,15 +146,15 @@ To setup a route's course, click the stop point where the route will start and c
 
 To add Stop Points, click the **Stop Points** network object to make it active, then click the plus sign in the Network Editor for Insert mode.
 
-Click on any node or along any link to add a stop point. Stop points on nodes are sufficient for a travel demand modeling application. The b bus transport system should be allowed at the stop by default. No other attributes are necessary. VISUM automatically creates a stop area and a stop object associated with the new stop point.
+Click on any node or along any link to add a stop point. Stop points on nodes are sufficient for a travel demand modeling application. The b bus transport system should be allowed at the stop by default. No other attributes are necessary. Visum automatically creates a stop area and a stop object associated with the new stop point.
 
-Link-based stop points can be placed on the near- or far-side of intersections, even to a specified distance from the intersection. This specificity is only necessary for transit operations planning or when the user plans to export the transit network for GPS or GTFS applications where the exact stop location is needed. Additionally, the VISUM manual recommends starting and ending line routes at stop points on nodes.
+Link-based stop points can be placed on the near- or far-side of intersections, even to a specified distance from the intersection. This specificity is only necessary for transit operations planning or when the user plans to export the transit network for GPS or GTFS applications where the exact stop location is needed. Additionally, the Visum manual recommends starting and ending line routes at stop points on nodes.
 
 ## Modifying existing Lines and Stops
 
 ### Delete a Stop Point
 
-Click on the **Stop Points** network object to activate it. In Edit mode (normal cursor), right-click a stop point and select Delete. VISUM will warn the user if this change will affect a line route that allows boarding/alighting at this stop point.
+Click on the **Stop Points** network object to activate it. In Edit mode (normal cursor), right-click a stop point and select Delete. Visum will warn the user if this change will affect a line route that allows boarding/alighting at this stop point.
 
 ### Add a Stop or Edit Route
 
@@ -163,7 +174,7 @@ Clicking and dragging on a given stop point might affect the entire course. To r
 
 ## Historic Network Build Context
 
-The CALM transit network was [transferred from Emme](Network-Changes) to VISUM and contains 19 routes with 837 total stops.
+The CALM transit network was [transferred from Emme](Network-Changes) to Visum and contains 19 routes with 837 total stops.
 
 ## PTV Training
 

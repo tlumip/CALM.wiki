@@ -41,7 +41,7 @@ Traffic Analysis Zone (TAZ) data is stored in 3 CSV files:
 
 ## Networks
 
-The [highway network](Auto-Network) and [transit routes](Transit-Network) are stored in the input VISUM version file.
+The [highway network](Auto-Network) and [transit routes](Transit-Network) are stored in the input Visum version file.
 
 ## JEMnR Inputs
 
@@ -90,7 +90,7 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 
 ## Skims
 
-Skimmed network distances and travel times from VISUM are an input to the demand model. Skim matrices are stored in `outputs/matrices` in files named by mode and time of day. See the [Model Outputs](Model-Outputs#skims-and-demand-matrices) page for details.
+Skimmed network distances and travel times from Visum are an input to the demand model. Skim matrices are stored in `outputs/matrices` in files named by mode and time of day. See the [Model Outputs](Model-Outputs#skims-and-demand-matrices) page for details.
 
 ## Input File Data Dictionaries
 
