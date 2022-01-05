@@ -8,12 +8,11 @@ Skims and demand matrices in OMX format are located in `/outputs/matrices`. Dema
 
 Skims are exported from Visum according to the skim procedures in `/visum/procedures`. Auto and Transit skims are saved to one OMX file per time period, while bike and walk distance skims are saved to separate OMX files. Each skim matrix is listed in the table below along with it's OMX file name, Visum matrix name (also used in OMX), JEMnR variable name (also the name of the matrix RData file in `/inputs/RData`), Emme matrix number (used to save matrices for the University model in `/unimodel/emmemat`).
 
-OMX matrices from Visum are identified by their name, which includes the skim description and mode name. If the mode name is changed or a different skim is to be used, the mapping of Visum skims to JEMnR matrices can be changed in the [Settings.csv](Properties#skimming-and-assignment) file. 
+OMX matrices from Visum are identified by their name, which includes the skim description and mode name. If the mode name is changed or a different skim is to be used, the mapping of Visum skims to JEMnR matrices can be changed in the [Settings.csv](Properties#skimming-and-assignment) file.
 
 | OMX File | Visum/OMX Matrix Name | JEMnR Matrix | Emme Matrix Number | Description |
 |:--------:|:---------------:|:------------:|:------------------:|:-----------:|
-| daily_skim.omx | tCur a | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak Auto time  |
-| daily_skim.omx | tCur a | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak Auto time  |
+| daily_skim.omx | tCur a | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf19 | Off-peak congested Auto travel time  |
 | daily_skim.omx | Trip distance a | autoDist | mf21 | Auto distance skim |
 | daily_skim.omx | In-vehicle time PuT | ivTimeoffPeakbusWalk | mf9 | Off-peak In-vehicle time skim for Bus walk mode |
 | daily_skim.omx | Origin wait time PuT | waitTimeAoffPeakbusWalk | mf11 | Off-peak First wait time skim for Bus walk mode |
@@ -21,8 +20,7 @@ OMX matrices from Visum are identified by their name, which includes the skim de
 | daily_skim.omx | Walk time PuT | walkTimeoffPeakbusWalk | mf10 | Off-peak Walk time skim for Bus walk mode |
 | daily_skim.omx | Number of transfers PuT | boardingsoffPeakbusWalk | mf14 | Off-peak Transfers skim for Bus walk mode |
 | daily_skim.omx | Journey distance PuT | tranDist | mf24 | Transit distance skim |
-| peak_skim.omx | tCur a | autoTimeOffPeakdriveAlone, autoTimeOffPeakdrivePass, autoTimeOffPeakpass | mf20 | Peak Auto time  |
-| peak_skim.omx | tCur a | autoTimepeakdriveAlone, autoTimepeakdrivePass, autoTimepeakpass | mf20 | Peak Auto time  |
+| peak_skim.omx | tCur a | autoTimepeakdriveAlone, autoTimepeakdrivePass, autoTimepeakpass | mf20 | Peak congested Auto travel time  |
 | peak_skim.omx | In-vehicle time PuT | ivTimepeakbusWalk | mf9 | Peak In-vehicle time skim for Bus walk mode |
 | peak_skim.omx | Walk time PuT | walkTimepeakbusWalk | mf10 | Peak Walk time skim for Bus walk mode |
 | peak_skim.omx | Origin wait time PuT | waitTimeApeakbusWalk | mf11 | Peak First wait time skim for Bus walk mode |
