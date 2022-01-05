@@ -6,9 +6,9 @@ Skims and demand matrices in OMX format are located in `/outputs/matrices`. Dema
 
 ### Skims used by JEMnR and the University Model
 
-Skims are exported from Visum by saving all matrices to a single OMX file for each mode and time period, if applicable, in `/outputs/matrices`. Each skim matrix is listed in the table below along with it's OMX file name, Visum matrix name and number, JEMnR variable name (also the name of the matrix RData file in `/inputs/RData`), Emme matrix number (used to save matrices for the University model in `/unimodel/emmemat`).
+Skims are exported from Visum according to the skim procedures in `/visum/procedures`. Auto and Transit skims are saved to one OMX file per time period, while bike and walk distance skims are saved to separate OMX files. Each skim matrix is listed in the table below along with it's OMX file name, Visum matrix name (also used in OMX), JEMnR variable name (also the name of the matrix RData file in `/inputs/RData`), Emme matrix number (used to save matrices for the University model in `/unimodel/emmemat`).
 
-OMX matrices from Visum are identified by a matrix number, which shifts from the first iteration (where there is no demand matrix) to subsequent iterations, when a demand matrix exists in Visum.
+OMX matrices from Visum are identified by their name, which includes the skim description and mode name. If the mode name is changed or a different skim is to be used, the mapping of Visum skims to JEMnR matrices can be changed in the [Settings.csv](Properties#skimming-and-assignment) file. 
 
 | OMX File | Visum/OMX Matrix Name | JEMnR Matrix | Emme Matrix Number | Description |
 |:--------:|:---------------:|:------------:|:------------------:|:-----------:|
