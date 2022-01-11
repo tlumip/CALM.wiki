@@ -59,8 +59,8 @@ The [highway network](Auto-Network) and [transit routes](Transit-Network) are st
 |:----------------------:|:----:|:------------------------:|:---------------:|:---------:|:---------------:|
 |ss11pRVMPOwithzeros.csv |GroupQuartersPopulation.PUMS.PersonFile|2011 ACS PUMS Person File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. | unimodel/       | CSV       | [Link](#pums-person-file-fields)         |
 |ss11hRVMPOwithzeros.csv |GroupQuartersPopulation.PUMS.HouseholdFile|2011 ACS PUMS Household File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. | unimodel/       | CSV       | [Link](#pums-household-file-fields)             |
-|persons.csv             ||Synthetic population person file; year-specific or land-use scenario specific. | unimodel/       | CSV       | [Link](#university-synthetic-person-output-file)            |
-|households.csv          ||Synthetic population household file; year-specific or land-use scenario specific. | unimodel/       | CSV       | [Link](#university-synthetic-household-output-file)             |
+|persons.csv             ||Synthetic population person file; year-specific or land-use scenario specific. | unimodel/       | CSV       | [Link](#university-synthetic-person-input-file)            |
+|households.csv          ||Synthetic population household file; year-specific or land-use scenario specific. | unimodel/       | CSV       | [Link](#university-synthetic-household-input-file)             |
 |tazData.csv             ||University model TAZs | unimodel/       | CSV       | [Link](#university-taz-data-dictionary)    |
 |Parking_Capacity.csv    ||Parking Capacity data file | unimodel/       | CSV       | [Link](#university-parking-capacity-data-dictionary) |
 
