@@ -265,7 +265,7 @@ The following table describes the format of the PUMS person table which is an in
 |SCHG	      |School grade attending       |0=under 3 years or not enrolled, 1=Nursery school or preschool, 2=Kindergarten, 3=Grade 1 to grade 4, 4=Grade 5 to grade 8, 5=Grade 9 to grade 12, 6=College undergraduate, 7=Graduate or professional school                             |
 |WKHP	      |Hours worked per week        |Number of hours. Note that worker with WKHP > 30 are tagged as full-time workers  |
 
-### University Synthetic Person Output File
+### University Synthetic Person Input File
 
 The University disaggregate persons file comes from an outside population synthesis process (PopSynIII). The fields marked with an asterisk are produced by the Population Synthesizer software but not read by the CALM university model.
 
@@ -301,7 +301,7 @@ The University disaggregate persons file comes from an outside population synthe
 |HHID         |Final sequential household ID|                             |
 |tract*       |Tract ID. Sequential Tract ID used in CALM Population Synthesizer. |  Goes from 1 to 35 |
 
-### University Synthetic Household Output File
+### University Synthetic Household Input File
 
 The University disaggregate households file comes from an outside population synthesis process (PopSynIII). The fields marked with an asterisk are produced by the Population Synthesizer software but not read by the CALM university model.
 
