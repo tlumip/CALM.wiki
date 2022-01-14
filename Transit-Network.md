@@ -60,15 +60,17 @@ These attributes were transferred from Emme (or created) to replicate Emme's tra
 
 ### Transit Time Functions
 
-Transit time functions have been transferred from Emme to Visum. These functions increase transit travel time on links by a fixed factor to account for reduced vehicle speeds and dwell time at bus stops. This is implemented in the PuT skim and assignment procedures using the formula `([LENGTH] / [V0PRT]) * 60) / [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR]` for links where the `EMME_TTF_FACTOR` attribute is defined. The result is stored in the `t0forPuT` attribute. The TTF is defined in the Line Route Items list, accessible by right-clicking on **Lines**, then Lists, then Line Route Items.
+Transit time functions have been transferred from Emme to Visum. These functions increase transit travel time on links by a fixed factor to account for reduced vehicle speeds and dwell time at bus stops. This is implemented in the PuT skim and assignment procedures using the formula `([LENGTH] / [V0PRT]) * 60) / [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR]` for links where the `EMME_TTF_FACTOR` attribute is defined. `EMME_TTF_FACTOR` is a formula attributed calculated using the value of `EMME_TTF_INDEX`. 
 
-There are two factors in use:
+The index corresponds to one of the two factors in use, 0.9 or 0.75:
 
 ```
   default - [Auto t0]
-  1 - [Auto t0] / 0.90
-  2 - [Auto t0] / 0.75
+  Index 1 - [Auto t0] / 0.90
+  Index 2 - [Auto t0] / 0.75
 ```
+
+The result (travel time) is stored in the `t0forPuT` attribute. The TTF is defined in the Line Route Items list, accessible by right-clicking on **Lines**, then Lists, then Line Route Items.
 
 This factor is applied by first calculating `t0forPuT` in minutes as `((miles / mph) * 60) / TTF`:
 
