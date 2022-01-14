@@ -62,7 +62,7 @@ These attributes were transferred from Emme (or created) to replicate Emme's tra
 
 Transit time functions have been transferred from Emme to Visum. These functions increase transit travel time on links by a fixed factor to account for reduced vehicle speeds and dwell time at bus stops. This is implemented in the PuT skim and assignment procedures using the formula `([LENGTH] / [V0PRT]) * 60) / [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR]` for links where the `EMME_TTF_FACTOR` attribute is defined. `EMME_TTF_FACTOR` is a formula attributed calculated using the value of `EMME_TTF_INDEX`. 
 
-The index corresponds to one of the two factors in use, 0.9 or 0.75:
+The EMME_TTR_INDEX input is set to either 0, 1, or 2 as follows:
 
 ```
   default - [Auto t0]
