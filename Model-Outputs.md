@@ -81,6 +81,8 @@ The output version files contain these commonly used outputs:
 - Line Routes: transit boardings by line
 - Line Route Items: transit boardings by stop
 
+Unlike SOABM, there are no calculations or re-naming of attributes needed in the output files following assignment. Daily and peak assignments are performed independently and all contents of the version file after assignment are saved to their respective output file name.
+
 ## Note about RData Files
 
 R version 3.4.1 is an older version than what may be installed for general use. It is important to note that this version of R reads and writes an older format of RData files. R 3.5 and newer versions can read this older format, but do not write in this format by default. Therefore, modifying RData files in a newer version of R can cause errors if these are meant to be read in R 3.4.1.
