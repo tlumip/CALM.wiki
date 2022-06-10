@@ -35,13 +35,13 @@ Link capacities are calculated on-the-fly from the per-lane hourly capacity, `CA
 
 There are 5 VDFs in use for auto assignment in Visum. The VDF used in assignment is determined by the link's Type Number. Links with Type 1 use VDF number 1. The equations based on the standard Bureau of Public Roads (BPR) function are defined in the table below:
 
-| VDF No | Function                                                                       |
-|--------|--------------------------------------------------------------------------------|
-|   1    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.05 &times; (v/c)<sup>10</sup>)  |
-|   2    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.83 &times; (v/c)<sup>5.5</sup>) |
-|   3    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.56 &times; (v/c)<sup>3.6</sup>) |
-|   4    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.83 &times; (v/c)<sup>2.7</sup>) |
-|   5    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.71 &times; (v/c)<sup>2.1</sup>) |
+| VDF No | Function                                                                       |  Segment Function | 
+|--------|--------------------------------------------------------------------------------|------------------|
+|   1    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.05 &times; (v/c)<sup>10</sup>)  | Signalized |
+|   2    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.83 &times; (v/c)<sup>5.5</sup>) | Interstate |
+|   3    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.56 &times; (v/c)<sup>3.6</sup>) | Ramp |
+|   4    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.83 &times; (v/c)<sup>2.7</sup>) | Principle Arterial |
+|   5    | t<sub>cur</sub> = t<sub>0</sub> &times; (1 + 0.71 &times; (v/c)<sup>2.1</sup>) | Other Facilities |
 
   where  **t<sub>cur</sub>** is the congested travel time, **t<sub>0</sub>** is the free-flow travel time, and **v/c** is the volume-to-capacity ratio.
 
