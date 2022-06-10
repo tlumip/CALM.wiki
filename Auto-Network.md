@@ -6,7 +6,7 @@ The following are critical link attributes the user must be aware of:
  - **NumLanes** - number of lanes (in the direction of travel)
  - **PlanNo** - Visum's "Planning Number" attribute is used to hold the Functional Classification tag.  The following are the function classes used in JEMnR / CALM;
     - Interstate = 1
-    - Principle Arterial = 2
+    - Principal Arterial = 2
     - Minor Arterial = 3
     - Collector = 4
     - Local = 5
