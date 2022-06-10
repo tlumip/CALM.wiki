@@ -65,9 +65,9 @@ Transit time functions have been transferred from Emme to Visum. These functions
 The EMME_TTR_INDEX input is set to either 0, 1, or 2 as follows:
 
 ```
-  default - [Auto t0]
-  Index 1 - [Auto t0] / 0.90
-  Index 2 - [Auto t0] / 0.75
+  default - [Auto t0]  # Used in CALM for lower speed segments with stops at every intersection
+  Index 1 - [Auto t0] / 0.90  # Used for high speed segments with few to no stops
+  Index 2 - [Auto t0] / 0.75 # Used in BRM lower speed, lower functional class segments (all others that are not Index 1)
 ```
 
 The result (travel time) is stored in the `t0forPuT` attribute. The TTF is defined in the Line Route Items list, accessible by right-clicking on **Lines**, then Lists, then Line Route Items.
