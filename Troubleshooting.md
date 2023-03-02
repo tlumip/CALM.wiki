@@ -17,6 +17,7 @@ The command line will show a "Model Failed" error, along with any error messages
 | Visum throws an error or behaves unexpectedly | Check for unnecessary matrices or procedure sequence items in the input version file<br/> Check Visum license<br/> Check for skim and demand matrices in `outputs/matrices` |
 | The model run ends earlier than expected | Check max. iterations in the batch file |
 | The reporting component fails | Check that [referenceRun](Properties#model-reporting) has been set |
+| Visum Transit Assignment produces a "No Time Series Allocated" Warning | This issue can crop up when importing in net files that might change the model "Demand data" structure in Visum. To correct -<br /> Go to Demand -> Demand data -> Demand segments<br/> Then review the "Demand time series" column<br/> Each of the non-auto values should be "1 Default"<br/> Click in the Demand time series blank window/field and choose "Default"<br/><br/>This should correct the issue and allow transit assignment to complete. |
 
 ## Warnings
 
