@@ -1,3 +1,5 @@
+**Important Note - the User only edits the network inputs in the Visum version file in the "Visum" input folder.  The name of that version file is specified in inputs\settings.csv.**
+
 ## Visum Transit Modeling
 
 Visum offers several methods for modeling public transit networks within travel demand models. The CALM implementation routes buses on model links and uses the Headway-based assignment method.
