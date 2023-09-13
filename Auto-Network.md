@@ -1,4 +1,5 @@
 ## Link Attributes
+**Important Note - the User only edits the network inputs in the Visum version file in the "Visum" input folder.  The name of that version file is specified in inputs\settings.csv.**
 The following are critical link attributes the user must be aware of:
 
  - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes and determines the [VDF](#volume-delay-functions)
