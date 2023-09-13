@@ -2,7 +2,7 @@ The CALM model mixes the JEMnR demand model with the turnkey model design from S
 
 ## Model Flow
 
-As shown in this diagram, the [batch file](RunModel-batch-file) coordinates model flow across software and manages the feedback loop. The Visum Python API is used by the Visum Runner script to run Visum procedures and an R Model Runner script is used to run components of the JEMnR model. Matrix data is written to OMX, which can be read into Visum.
+As shown in this diagram, the [batch file](RunModel-batch-file) coordinates model flow across software and manages the feedback loop. The Visum Python API is used by the Visum Runner script (VISUM_Runner.py) to run Visum procedures and an R Model Runner script is used to run components of the JEMnR model. Matrix data is written to OMX, which can be read into Visum.
 
 ![](images/CALM-flowchart.png)
 
