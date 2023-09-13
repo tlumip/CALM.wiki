@@ -1,11 +1,14 @@
 ## Link Attributes
 **Important Note - the User only edits the network inputs in the Visum version file in the "Visum" input folder.  The name of that version file is specified in inputs\settings.csv.**
+
 The following are critical link attributes the user must be aware of:
 
  - **TypeNo** - type number, which can be used to set attributes of all links with the same type to avoid mistakes and determines the [VDF](#volume-delay-functions)
  - **TSysSet** - set of [allowed transportation systems/modes](#transport-systems-tsys)
  - **NumLanes** - number of lanes (in the direction of travel)
- - **PlanNo** - Visum's "Planning Number" attribute is used to hold the Functional Classification tag.  The following are the function classes used in JEMnR / CALM;
+ - **Length** - the user input length of link segment (should almost always be the geometric length, but this is a user input field that is not required by the software to be the actual length of the link, so the user needs to be intentional and review these lengths for correctness).
+ - **TypeNo** - Volume delay function number.
+ - **PlanNo** - Visum's "Planning Number" attribute is used to hold the Functional Classification tag.  The following are the function classes used in JEMnR;
     - Interstate = 1
     - Principal Arterial = 2
     - Minor Arterial = 3
@@ -31,6 +34,10 @@ The following are critical link attributes the user must be aware of:
 ## Capacity (CapPrT)
 
 Link capacities are calculated on-the-fly from the per-lane hourly capacity, `CAPPERLANE`, and are set by running either `set_daily_capprt.xml` or `set_peak_capprt.xml` procedure before assignment. For peak period skim and assignment procedures, the CapPrT is set to `CAPPERLANE` &times; `NUMLANES`. For daily skim and assignment procedures, CapPrT is set to `CAPPERLANE` &times; `NUMLANES` &times; 16.
+
+## Turn Moves (Restrictions)
+
+Note: Each turn move need to have a TSYSSET(s) designated to it otherwise that turn will be closed to that mode. 
 
 ## Volume Delay Functions
 
@@ -59,6 +66,8 @@ In Visum, VDFs are stored alongside the skimming and assignment procedure sequen
 6. Save any changes to the _procedure sequence_ by clicking on the save icon within the procedure sequence window. Generally, ensure that settings are the same between skimming and assignment procedures. **Do not save the version file.** The procedure sequence within the version file should remain empty to avoid issues with future model runs and prevent accidental modifications to output files, such as accidentally running an assignment procedure.
 
 ## Centroid Connector Times
+
+**Note - similar to turn moves, connectors can only be used for the TSYSSET (modes) identified".  Modes can be turned on or off at the connector level.**
 
 Visum connectors don't have a built-in speed attribute (V<sub>0</sub>PrT on links), the treatment in Visum is to assume a global speed setting for centroid connector links (the default speed starts at 31 mph, but can be set at anything, typically 25 mph for Oregon models).  The the case of the Emme implementation of CALM, Centroid connectors have individually-set custom speeds. To replicate this in Visum, connector times (t0) can be calculated based on a per-connector speed variable.
 
