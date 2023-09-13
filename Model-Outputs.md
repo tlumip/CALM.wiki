@@ -1,4 +1,9 @@
+## Network Results
 
+The key outputs of primary interest will be the two version files under outputs\networks; one version file containing the daily results and one containing the pm peak results.  Some additional important notes:
+ - These files contain the link volumes for the respective assignment period (daily or PM peak) in the attribute: “VolVehPrT(AP)”, along with the path data (results) for that assignment.
+ - The contain the appropriate skims (peak and daily) for the version file.  These include auto and transit.  Bike and Walk (for Walk purpose) are not present as they are not assigned.  These can be found in the file outputs/omx/bike_skim.omx and walk_skim.omx as matrices.  The distance skim is not the shortest path distance, but the distance of the peak or daily auto path.
+ - Contains Transit and auto assignment path files (used in making flow bundles (select links).
 
 ## Skims and Demand Matrices
 
