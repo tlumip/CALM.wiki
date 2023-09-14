@@ -17,9 +17,9 @@ The following are critical link attributes the user must be aware of:
     - Ramp = 30
     - Non-Auto (bike/ped) link connection = 100
  - **V0PrT** - free-flow speed for private transport systems (non-transit vehicles)
- - **CapPrT** - directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#capacity-capprt) from hourly per-lane capacity and number of lanes (NumLanes) as CapPrt is a cross-sectional capacity.
+ - **CapPrT - [Calculated in Code - not a user input]** Directional capacity for private transport systems (non-transit vehicles). The directional capacity is [calculated](#capacity-capprt) from hourly per-lane capacity and number of lanes (NumLanes) as CapPrt is a cross-sectional capacity.
  - **CAPPERLANE** - Hourly per lane capacity.  Users update this field for scenarios that involve changes to capacity.  This field will update CapPrt as is described [below](#capacity-capprt).
- - **T0ForPuT** - This is a user input that specifies a different (longer) link travel time for buses than autos - taking into account number of stops and dwell times.  In general this value should be the link travel time at auto speeds plus additional time penalties.  More instruction will be provided on this input in the future.
+ - **T0ForPuT - [Calculated in Code - not a user input]** This field holds a different (longer) link travel time for buses than autos - taking into account number of stops and dwell times.  This field is calculated with the following visum equation: IF([MAX:LINEROUTEITEMS\EMME_TTF_FACTOR] > 0,(([LENGTH] / [V0PRT]) * 60) / [MAX:LINEROUTEITEMS\EMME_TTF_FACTOR],([LENGTH] / [V0PRT]) * 60)
 
 ## Transport Systems (TSys)
 
