@@ -66,9 +66,9 @@ In Visum, VDFs are stored as part of the skimming and assignment procedure seque
 
 ## Centroid Connector Times
 
-**Note - similar to turn moves, connectors can only be used for the TSYSSET (modes) identified".  Modes can be turned on or off at the connector level.**
+**Note - similar to turn moves, connectors can only be used for the TSYSSET (modes) identified.  Modes can be turned on or off at the connector level.**
 
-Visum connectors don't have a built-in speed attribute (V<sub>0</sub>PrT on links), the treatment in Visum is to assume a global speed setting for centroid connector links (the default speed starts at 31 mph, but can be set at anything, typically 25 mph for Oregon models).  The the case of the Emme implementation of CALM, Centroid connectors have individually-set custom speeds. To replicate this in Visum, connector times (t0) can be calculated based on a per-connector speed variable.
+Centroid connector times are calculated by the procedure; connector_times.xml. This sequence uses the connector attributes LENGTH and SPEED (auto link).  Bike and walk connectors use default speeds of 10mph and 3 mph respectively.  For auto modes, the treatment in Visum is to assume a global speed setting for centroid connector links (the default speed starts at 31 mph, but can be set at anything, typically 25 mph for Oregon models).  In the Emme implementation of CALM, Centroid connectors have individually-set custom speeds. To replicate this in Visum, connector times (t0) can be calculated based on a per-connector speed variable.
 
 In the centroid connectors list, the `Emme_Data1` variable is the connector speed in miles per hour transferred from Emme. The Connector Times procedure calculates connector times in seconds using this speed for autos:
 
@@ -89,4 +89,4 @@ If `setConnectorTimes` in the [Settings file](Properties#Added-settings) is TRUE
 
 ## Historic Network Build Context
 
-The CALM auto network was [transferred from Emme](Network-Changes) to Visum and contains 5,396 links representing Interstates, highways, and arterial roads in the region.
+The CALM auto network, representing Interstate, highways, and arterial roads in the region, was [transferred from Emme](Network-Changes) to Visum use the import function in Visum. 
