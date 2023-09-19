@@ -92,12 +92,31 @@ Any changes to file paths (input file name, for example) should be updated in th
 
 For an example of calibrating a Utility Expression Calculator (UEC) file, see the [University Model page](University-Model#uec-calibration).
 
+## Procedure Files
+
+All procedure Files are stored under the folder "Visum\Procedure" 
+  - connector_times.xml - optional set of steps to update connector times (optional setting to run in the Settings.csv file)
+  - set_daily_capprt.xml and set_peak_capprt.xml - procedures run before assignment to establish the correct CapPrT value from CAPPERLANE and NUMLANES link attributes, and the multiplier for the given assignment period (1 pm peak, 16 for daily)
+  - prt_assignment.xml - runs auto assignment
+  - put_assignment.xml - runs transit assignment
+
+Skimming procedures:
+  - prt_daily_skim.xml
+  - prt_peak_skim.xml
+  - put_skim.xml
+  - walk_skim.xml
+  - bike_skim.xml
+
 ## Visum Assignment Settings
 
 ### Auto Assignment
 
 See [Volume Delay Functions](Auto-Network#volume-delay-functions)
 
+The assignment procedure, prt_assignment.xml, and the skimming procedures, prt_daily_skim.xml and prt_peak_skim.xml are used to produce link volumes and travel time and distances corresponding to the assigned paths for peak hour and daily trips. The trip distance corresponds to the travel path of the assigned volume.  Be aware that these are likely different from each other and the shortest distance path.
+
 ### Transit Assignment
 
 See [Transit Assignment settings](Network-Changes#transit-skimassignment-settings) and [Transit Run and Dwell Time calculations](Transit-Network#transit-time-functions)
+
+
