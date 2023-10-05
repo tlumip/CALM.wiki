@@ -21,4 +21,5 @@
 
 ## Appendix
 
+- [Auto Operating Cost Assumptions](Auto-Operating-Cost-Assumptions)
 - [Updating Visum](Updating-Visum)
